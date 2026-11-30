@@ -1,6 +1,6 @@
 # Prove2Me research results
 
-86 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
+90 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
 
 ## Main results
 
@@ -35,8 +35,12 @@ The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5
 * [Lemma 2.2 — automorphisms of the associahedron are polygon symmetries](https://prove2.me/theorems/81c34601-b19a-4c9b-a5ca-78b25d7b8b26) · [accepted submission](https://prove2.me/submissions/b79312cc-5ba5-479e-ab85-d2eb65ab4148)
 * [Proof of Theorem 1.7 — detailed balance implies Kolmogorov's cycle condition](https://prove2.me/theorems/9e651987-4401-4502-b1c8-6432c5ff25d3) · [accepted submission](https://prove2.me/submissions/67b75d7d-7758-4297-895e-8feef907d8e9)
 * [Proof of Theorem 1.7 — the potential does not depend on the path](https://prove2.me/theorems/519b6fff-808a-4815-88fa-378ee8a12ff6) · [accepted submission](https://prove2.me/submissions/36bb0b1c-c351-4931-8f9a-71a25d38ce91)
+* [Massless coefficient of the Møller beam-normal asymmetry](https://prove2.me/theorems/316fcfdc-fc28-5724-9275-4e409e796737) · [accepted submission](https://prove2.me/submissions/c5a1ce97-90bf-478f-b2bc-f32e18cf85f5)
 * [Positivity of the finite-mass Møller angular denominator](https://prove2.me/theorems/ec760351-b67a-458a-935f-d09c032839ac) · [accepted submission](https://prove2.me/submissions/eded248c-eaf1-40e7-815f-c8fbf7b503a4)
+* [Fixed-angle high-energy limit of the Møller beam-normal asymmetry](https://prove2.me/theorems/5cf4a09e-c650-55ac-b3c0-dce9d1667aec) · [accepted submission](https://prove2.me/submissions/87b2f7d5-4e95-4dbb-bceb-37deb5fcaeda)
+* [The leading Møller beam-normal asymmetry vanishes at ninety degrees](https://prove2.me/theorems/36606ca9-9cfc-5ec3-85ac-9c8f23e3c68b) · [accepted submission](https://prove2.me/submissions/af386ea6-3650-4978-b110-2fa0b83270b0)
 * [Reflection reverses the leading beam-normal Møller asymmetry](https://prove2.me/theorems/3974d702-ee50-56e5-bed7-e179f2a6fab3) · [accepted submission](https://prove2.me/submissions/d6f37304-abcc-4f59-aeed-887829a54453)
+* [Reflection reverses the high-energy Møller spin-asymmetry coefficient](https://prove2.me/theorems/710fd9bb-ccda-5110-a91e-675e4af773a7) · [accepted submission](https://prove2.me/submissions/4d2f57b2-f95a-4071-8115-e55d89c664f0)
 * [Shared-site rigidity propagates to all connected finite-order coefficients](https://prove2.me/theorems/3f7ffd3a-409a-5483-b131-d583aa1a0b53) · [accepted submission](https://prove2.me/submissions/5830f999-13ae-4bca-bb96-1e6495c2ba4c)
 * [Finite signed on-shell calibration identifies the shared-site cubic model](https://prove2.me/theorems/9ceaa117-6a0c-5ab1-bcbd-8398b7d7b7d2) · [accepted submission](https://prove2.me/submissions/02dd99f8-b6bc-4697-a3d1-b6a55ff08203)
 * [The signed physical calibration determines every ordered tree current separately](https://prove2.me/theorems/9d31ae05-7302-505d-b04a-c48a8b094a38) · [accepted submission](https://prove2.me/submissions/7f4914f4-16f3-41f9-a430-78fc3cd314b5)

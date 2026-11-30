@@ -31,6 +31,15 @@
       "submission_id": "36bb0b1c-c351-4931-8f9a-71a25d38ce91"
     },
     {
+      "theorem_id": "316fcfdc-fc28-5724-9275-4e409e796737",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.G_zero",
+      "title": "Massless coefficient of the Møller beam-normal asymmetry",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L155-L183",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "c5a1ce97-90bf-478f-b2bc-f32e18cf85f5"
+    },
+    {
       "theorem_id": "ec760351-b67a-458a-935f-d09c032839ac",
       "platform_name": "MarkovScattering.BeamNormalAsymmetry.W_pos",
       "title": "Positivity of the finite-mass Møller angular denominator",
@@ -40,6 +49,24 @@
       "submission_id": "eded248c-eaf1-40e7-815f-c8fbf7b503a4"
     },
     {
+      "theorem_id": "5cf4a09e-c650-55ac-b3c0-dce9d1667aec",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.asym_div_highEnergy_tendsto",
+      "title": "Fixed-angle high-energy limit of the Møller beam-normal asymmetry",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L195-L213",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "87b2f7d5-4e95-4dbb-bceb-37deb5fcaeda"
+    },
+    {
+      "theorem_id": "36606ca9-9cfc-5ec3-85ac-9c8f23e3c68b",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.asym_pi_div_two",
+      "title": "The leading Møller beam-normal asymmetry vanishes at ninety degrees",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L121-L123",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "af386ea6-3650-4978-b110-2fa0b83270b0"
+    },
+    {
       "theorem_id": "3974d702-ee50-56e5-bed7-e179f2a6fab3",
       "platform_name": "MarkovScattering.BeamNormalAsymmetry.asym_pi_sub",
       "title": "Reflection reverses the leading beam-normal Møller asymmetry",
@@ -47,6 +74,15 @@
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
       "submission_id": "d6f37304-abcc-4f59-aeed-887829a54453"
+    },
+    {
+      "theorem_id": "710fd9bb-ccda-5110-a91e-675e4af773a7",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.h_pi_sub",
+      "title": "Reflection reverses the high-energy Møller spin-asymmetry coefficient",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L125-L134",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "4d2f57b2-f95a-4071-8115-e55d89c664f0"
     },
     {
       "theorem_id": "3f7ffd3a-409a-5483-b131-d583aa1a0b53",
