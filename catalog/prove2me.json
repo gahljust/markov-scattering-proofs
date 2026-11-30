@@ -357,6 +357,15 @@
       "submission_id": "eb97ad09-244a-40d9-9949-18173b70cab9"
     },
     {
+      "theorem_id": "6dfe245f-7e6d-5f19-9a6d-f3a7362d3c2b",
+      "platform_name": "MarkovScattering.ParticleRootMass.survey_spatialWilson_tendsto_maxwellJoint",
+      "title": "A measured electron–photon line from a joint Maxwell readout",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleRootMassPhotonJoint.lean#L59-L136",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "2d6fb1ec-234f-4b33-a9a8-d60bd3071a13"
+    },
+    {
       "theorem_id": "b1f89a38-f249-57a2-a54c-529874c3d7b2",
       "platform_name": "MarkovScattering.ParticleSpecies.compression_square_eq_iff_invariant",
       "title": "Two-insertion closure characterizes an invariant measured subspace",
@@ -1062,6 +1071,38 @@
       "platform_name": "MarkovScatteringJoint_NativeSupport_17",
       "title": "Native electron–photon support from ParticleDiracLineSourceObservation",
       "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleDiracLineSourceObservation.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "4c74e9fa-7269-5c78-9885-e71024b6d599",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_18",
+      "title": "Native electron–photon support from ParticleDiracLineExternal",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleDiracLineExternal.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "a321b25a-c2c7-4a42-ac34-9a2a4e919239",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_19",
+      "title": "Native electron–photon support from ParticlePhotonLimit",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticlePhotonLimit.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "cd0d103b-7f77-537a-8ffc-79b503baa862",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_20",
+      "title": "Native electron–photon support from ParticlePhotonPole",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticlePhotonPole.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "75b1b34a-881d-5d4e-b618-6ee928034b27",
+      "platform_name": "MarkovScatteringJoint_ParticleRootMassPhotonJoint",
+      "title": "Joint Maxwell readout for the measured electron line",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleRootMassPhotonJoint.lean#L17-L31",
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Definition"
     },

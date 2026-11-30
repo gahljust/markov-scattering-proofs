@@ -1,12 +1,13 @@
 # Prove2Me research results
 
-82 accepted proofs, 72 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
+83 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
 
 ## Main results
 
 * **[Planar scattering at every multiplicity](https://prove2.me/theorems/77f4cc2d-4a7e-51de-9231-58c21cf6fc21).** For every n ≥ 4 on the specified positive kinematic slice, the mean first return recovers the planar cubic scalar tree amplitude, defined independently as a sum over trees.
 * **[The Markov polytope section](https://prove2.me/theorems/b7695e4d-e952-56a6-89f3-ea30a518e34e).** Intersecting the affine word-kernel slice with the stochastic matrices gives the full closed kinematic region.
 * **[Reading the kinematics back](https://prove2.me/theorems/058edf03-fad5-41cf-9c09-460b6ad4b4e5).** One-letter erasure probabilities recover the individual kinematic coordinates.
+* **[The particle-to-scattering link](https://prove2.me/theorems/6dfe245f-7e6d-5f19-9a6d-f3a7362d3c2b).** A fixed family survey and the specified Wilson and Maxwell rules give a continuum limit for an electron line with any finite number of transferred photons at regular momenta.
 * **[Reconstructing a reversible cubic model](https://prove2.me/theorems/9ceaa117-6a0c-5ab1-bcbd-8398b7d7b7d2).** In a calibrated finite model, four-leg data determine the physical model up to site relabeling.
 * **[Connected perturbative coefficients](https://prove2.me/theorems/fa42bb48-7dd0-546b-b384-8aab96b21a33).** Calibrated data determine the connected coefficients of the specified finite model.
 * **[Measured particle families](https://prove2.me/theorems/016a1f9b-874a-5b4e-ba28-1b3709a6e827).** The specified charge and colour observations classify the four blocks of the finite D5 rest model under its covariance assumptions.
@@ -69,6 +70,7 @@ The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5
 * [Four family blocks classify the charge- and colour-equivariant D5 rest operator](https://prove2.me/theorems/016a1f9b-874a-5b4e-ba28-1b3709a6e827) · [accepted submission](https://prove2.me/submissions/6df22dca-e3ae-442b-a7a0-b6c2e0f3170e)
 * [Electric and diagonal colour readings separate all D5 doublet ports](https://prove2.me/theorems/ad1866b5-3ac7-58b8-b7f8-fb9d0d65aee6) · [accepted submission](https://prove2.me/submissions/45ae6397-315a-4997-835a-3d515770c91d)
 * [Weak-reflection invariance reduces four D5 family blocks to two](https://prove2.me/theorems/a8dd7bda-7d9e-5e28-a696-a5e96ce2da4f) · [accepted submission](https://prove2.me/submissions/eb97ad09-244a-40d9-9949-18173b70cab9)
+* [A measured electron–photon line from a joint Maxwell readout](https://prove2.me/theorems/6dfe245f-7e6d-5f19-9a6d-f3a7362d3c2b) · [accepted submission](https://prove2.me/submissions/2d6fb1ec-234f-4b33-a9a8-d60bd3071a13)
 * [Two-insertion closure characterizes an invariant measured subspace](https://prove2.me/theorems/b1f89a38-f249-57a2-a54c-529874c3d7b2) · [accepted submission](https://prove2.me/submissions/99f01b96-1dca-4602-bc8e-9ccda1ee605f)
 * [Two-insertion measurements quantify loss from a measured subspace](https://prove2.me/theorems/292cccb4-afce-5aa2-b7f4-eb4b888f0a81) · [accepted submission](https://prove2.me/submissions/8211b0e8-06ed-4ef8-8576-96ca7c586d64)
 * [Regroup the two-line photon exchange integrand by relative order](https://prove2.me/theorems/3ba90c41-a3c9-43f9-b7e2-0e8f58601e33) · [accepted submission](https://prove2.me/submissions/eb54bdd6-0d84-4e0e-b7b7-2ca6d7d170ca)
@@ -167,6 +169,10 @@ The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5
 * [Native electron–photon support from ParticlePhotonPolarization](https://prove2.me/theorems/67e3c110-4a3b-4726-a913-4e8290fbe7c2)
 * [Native electron–photon support from ParticleDiracLineResponse](https://prove2.me/theorems/7ef6f07f-1ff7-5add-8b9c-c4c8ee5897c8)
 * [Native electron–photon support from ParticleDiracLineSourceObservation](https://prove2.me/theorems/811397dd-ea02-53f0-a4dc-edc3d0fa7085)
+* [Native electron–photon support from ParticleDiracLineExternal](https://prove2.me/theorems/4c74e9fa-7269-5c78-9885-e71024b6d599)
+* [Native electron–photon support from ParticlePhotonLimit](https://prove2.me/theorems/a321b25a-c2c7-4a42-ac34-9a2a4e919239)
+* [Native electron–photon support from ParticlePhotonPole](https://prove2.me/theorems/cd0d103b-7f77-537a-8ffc-79b503baa862)
+* [Joint Maxwell readout for the measured electron line](https://prove2.me/theorems/75b1b34a-881d-5d4e-b618-6ee928034b27)
 * [Planar scattering definitions and support in Components](https://prove2.me/theorems/a392e80e-ae34-59c6-8364-431cdf3905e1)
 * [Planar scattering definitions and support in FiniteReturn](https://prove2.me/theorems/c302d648-24cf-5426-8592-2c0bf13c1fb3)
 * [Planar scattering definitions and support in FirstReturn](https://prove2.me/theorems/14ac4dc6-b4db-407c-852e-ca0609e68ff6)

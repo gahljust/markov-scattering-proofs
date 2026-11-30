@@ -5,7 +5,7 @@ The public proofs can be read immediately. The project’s own mission proposals
 | Our proposal | Main theorem | Proposal status |
 |---|---|---|
 | Planar cubic scalar tree amplitudes from Markov first returns | [Planar scalar tree amplitudes from mean first returns](https://prove2.me/theorems/77f4cc2d-4a7e-51de-9231-58c21cf6fc21) · Proved | Draft |
-| Measured mass and charge in electron-line photon scattering | Awaiting publication · Pending | Draft |
+| Measured mass and charge in electron-line photon scattering | [A measured electron–photon line from a joint Maxwell readout](https://prove2.me/theorems/6dfe245f-7e6d-5f19-9a6d-f3a7362d3c2b) · Proved | Draft |
 | Recovering a reversible cubic scattering model from calibrated amplitudes | [Signed real on-shell calibration determines every connected finite-regulator coefficient](https://prove2.me/theorems/fa42bb48-7dd0-546b-b384-8aab96b21a33) · Proved | Draft |
 | Testing closure of measured particle sectors | [Four family blocks classify the charge- and colour-equivariant D5 rest operator](https://prove2.me/theorems/016a1f9b-874a-5b4e-ba28-1b3709a6e827) · Proved | Draft |
 | Minkowski observer shells from tilted stochastic cycles | [The uniform axial two-phase observer reads the future mass shell in 3+1 dimensions](https://prove2.me/theorems/cb4fd0e5-129d-5558-99b7-f71cb47a4f08) · Proved | Draft |

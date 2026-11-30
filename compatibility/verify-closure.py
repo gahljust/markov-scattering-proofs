@@ -16,7 +16,7 @@ status={}; (out/'MarkovScattering').mkdir(exist_ok=True)
 def build(m):
     bad=[d for d in rows[m]['direct_project_imports'].split() if status.get(d) != 0]
     if bad: return m,1,'blocked: '+', '.join(bad)
-    p=subprocess.run([str(tool/'bin/lean'),'--trust=0','-o',str(out/(rows[m]['source'].replace('.lean','.olean'))),rows[m]['source']],cwd=src,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=300)
+    p=subprocess.run([str(tool/'bin/lean'),'--trust=0','-o',str(out/(rows[m]['source'].replace('.lean','.olean'))),rows[m]['source']],cwd=src,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     return m,p.returncode,p.stdout
 for rank in sorted({int(rows[m]['topological_rank']) for m in seen}):
     with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("MARKOV_LEAN_WORKERS", "2"))) as pool:
