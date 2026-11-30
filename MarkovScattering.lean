@@ -6,3 +6,5 @@ import MarkovScattering.ChebyshevChamberStencil
 import MarkovScattering.PhotonExchangeOrders
 import MarkovScattering.ChebyshevChamberCoefficients
 import MarkovScattering.ClockedTraceDet
+import MarkovScattering.ChebyshevChamberResidue
+import MarkovScattering.MollerSoftPencil
