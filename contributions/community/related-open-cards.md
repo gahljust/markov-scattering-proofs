@@ -1,0 +1,11 @@
+# Nearby open cards
+
+## Dirac gamma matrices
+
+The explicit four-dimensional gamma-family card had reached Proved before submission. A direct proof specializes the accepted Lorentz-vector anticommutator to coordinate basis vectors, includes the two diagonal metric signs that raise the indices, and transports the anticommutator through the algebra equivalence to complex matrices. Both cards use the Physlib 0df444a definition modules. [Gamma-family card](https://prove2.me/theorems/17a0f77a-17be-5b5e-81ca-79471ce5fb32) · [Accepted vector anticommutator](https://prove2.me/theorems/70c4a14b-5e5a-5bd3-8c13-ace01a57db2c) · [Upstream coordinate specialization](https://github.com/leanprover-community/physlib/blob/ef0190f1b59a6504b8e4f7815a24fecbcce7f90c/Physlib/Relativity/Fermions/Dirac/GammaMatrices.lean#L174-L181) · [Upstream matrix transport](https://github.com/leanprover-community/physlib/blob/ef0190f1b59a6504b8e4f7815a24fecbcce7f90c/PhyslibAlpha/Relativity/Fermions/Dirac/MinimalDimension.lean#L159-L160)
+
+## Global lattice Ward identity
+
+The exact card assumes weighted integrability of the observable and of the derivative of its weighted product. This controls the derivative of the product but leaves separate integrability of the weighted action-variation terms to establish. The proposed summation argument needs that step because the path integral uses Mathlib's totalized Bochner integral. [Exact open card](https://prove2.me/theorems/91cc4140-1a9d-418e-aa21-52b4cb45b763) · [Definitions](https://prove2.me/theorems/88936d32-fc29-447f-86c8-c2562058da80) · [Accepted local identity](https://prove2.me/theorems/f360f86f-d40c-4b21-9e9d-0273b57d4d82)
+
+A candidate obstruction uses three complex sites. Set \(R=\sum_j|z_j|^2\), \(S=e^R\operatorname{Re}(z_1\bar z_2)+\operatorname{Re}(z_2\bar z_3)\), and \(F=e^S\operatorname{Im}(z_2\bar z_3)e^{-R}\). The weighted observable is a polynomial times a Gaussian, as is its derivative. The first two local weighted action variations contain opposite nonintegrable polynomial terms. The third has a positive Gaussian integral of \(\operatorname{Im}(z_2\bar z_3)^2\). A formal counterexample would verify these integrability and strict positivity claims in the exact card's definitions.

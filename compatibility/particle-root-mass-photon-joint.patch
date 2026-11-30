@@ -1,0 +1,130 @@
+--- a/MarkovScattering/Orderings.lean
++++ b/MarkovScattering/Orderings.lean
+@@ -82,7 +82,7 @@
+     (∑ l ∈ orders S, f l) = ∑ a ∈ S, ∑ t ∈ orders (S.erase a), f (a :: t) := by
+   conv_lhs => rw [orders_eq_biUnion S hS]
+   rw [Finset.sum_biUnion]
+-  · simp only [Finset.sum_map, prependLetter, Function.Embedding.coeFn_mk]
++  · simp only [Finset.sum_map, prependLetter]
+     exact Finset.sum_attach S (fun a => ∑ t ∈ orders (S.erase a), f (a :: t))
+   · intro a _ b _ hab
+     rw [Function.onFun, Finset.disjoint_left]
+--- a/MarkovScattering/ParticleDiracLineMarkov.lean
++++ b/MarkovScattering/ParticleDiracLineMarkov.lean
+@@ -47,6 +47,7 @@
+   change Mᵀ *ᵥ pull v w = _
+   rw [Matrix.mulVec_transpose]
+ 
++set_option backward.isDefEq.respectTransparency false in
+ private theorem pull_append (v : Spinor) (l r : List SpinMatrix) :
+     pull v (l++r) = pull (pull v r) l := by simp only [pull,List.map_append,applyWord_append]
+ 
+@@ -66,6 +67,7 @@
+     change G i.succ *ᵥ (V i *ᵥ push u (incomingWord G V i.castSucc)) = _
+     rw [ih,incoming_succ]
+ 
++set_option backward.isDefEq.respectTransparency false in
+ private theorem pull_outgoingWord (H : Fin (n+1) → SpinMatrix) (V : Fin n → SpinMatrix) (v : Spinor)
+     (j : Fin (n+1)) : pull v (outgoingWord H V j) = outgoing H V v j := by
+   refine Fin.reverseInduction ?_ (fun i ih => ?_) j
+--- a/MarkovScattering/ParticleDiracLineSource.lean
++++ b/MarkovScattering/ParticleDiracLineSource.lean
+@@ -100,7 +100,7 @@
+     (hDG : ∀ S, D S * G S = 1) :
+     (sourcedKinetic D W)⁻¹ * sourcedKinetic D W = 1 := by
+   rw [sourcedKinetic_inv D G W hDG]
+-  exact Matrix.mul_eq_one_comm.mp (sourcedKinetic_mul_response D G W hDG)
++  exact mul_eq_one_comm.mp (sourcedKinetic_mul_response D G W hDG)
+ 
+ end
+ end MarkovScattering.ParticleDiracLine
+--- a/MarkovScattering/ParticleDiracLineSourceLimit.lean
++++ b/MarkovScattering/ParticleDiracLineSourceLimit.lean
+@@ -70,6 +70,7 @@
+   apply (finiteResponse_tendsto hG hW).congr'
+   exact hDG.mono (fun x hx => (sourcedKinetic_inv (D x) (G x) (W x) hx).symm)
+ 
++set_option backward.isDefEq.respectTransparency false in
+ /-- When the contact source limits to the affine single-photon source,
+ the continuum coefficient is the corresponding noncommutative permutation
+ sum. It is enough to keep exterior cells amputated and converge at the
+@@ -90,7 +91,8 @@
+     simp only [Matrix.mulVec,dotProduct]
+     apply continuous_finset_sum
+     intro j _
+-    exact ((continuous_apply j).comp (continuous_apply i)).mul continuous_const
++    change Continuous (fun Q : SourceMatrix J => Q i j * sourceBoundary (J := J) u j)
++    fun_prop
+   exact hf.continuousAt.tendsto.comp ht
+ 
+ end
+--- a/MarkovScattering/ParticleFamilyE8Matter.lean
++++ b/MarkovScattering/ParticleFamilyE8Matter.lean
+@@ -102,6 +102,7 @@
+   rw [W.communicates_iff_reaches, he, ← V.communicates_iff_reaches]
+   exact ParticleD5.communicates_iff_label rate pos _ _
+ 
++set_option backward.isDefEq.respectTransparency false in
+ theorem levi_class_size (hand : Bool) (label : ParticleD5.Matter) :
+     (Finset.univ.filter fun x : SpinBranch hand => matterLabel hand x = label).card =
+       ParticleD5.classSize label := by
+@@ -109,7 +110,7 @@
+   rw [← ParticleD5.class_sizes]
+   apply Finset.card_bij (fun x _ => spinEquiv hand x)
+   · intro x hx
+-    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hx
++    simpa only [Finset.mem_filter, Finset.mem_univ, true_and, matterLabel] using hx
+   · intro x _ y _
+     exact fun h => (spinEquiv hand).injective h
+   · intro y hy
+--- a/MarkovScattering/ParticlePhotonLimit.lean
++++ b/MarkovScattering/ParticlePhotonLimit.lean
+@@ -194,7 +194,7 @@
+   have hz : slash 0 = 0 := by
+     ext i j
+     fin_cases i <;> fin_cases j <;> simp [slash]
+-  simpa only [hz] using slash_continuous.continuousAt.tendsto.comp ht
++  simpa only [contactMatrix, Function.comp_def, hz] using slash_continuous.continuousAt.tendsto.comp ht
+ 
+ theorem contactMatrix_singleton (a : ℝ) (ha : a ≠ 0) (q : ℝ) (p : ParticlePhoton.Momentum)
+     (i : J) (k : J → ParticlePhoton.Momentum) (ε : J → Fin 3 → ℂ) :
+@@ -312,23 +312,23 @@
+     by_cases h : S = ∅ ∨ S = Finset.univ
+     · exact Filter.Eventually.of_forall (fun a => by simp [D,G,amputate,h])
+     · push_neg at h
+-      have he := (latticeVirtuality_eventually_regular (t S) m (p S) (hreg S h.1 h.2)).filter_mono
++      have he := (latticeVirtuality_eventually_regular (t S) m (p S) (hreg S h.1.ne_empty h.2)).filter_mono
+         (nhdsWithin_le_nhds : 𝓝[≠] (0 : ℝ) ≤ 𝓝 0)
+       filter_upwards [he] with a ha
+-      simpa [D,G,amputate,h.1,h.2] using (freePropagator_inverse _ _ ha).1
++      simpa [D,G,amputate,h.1.ne_empty,h.2] using (freePropagator_inverse _ _ ha).1
+   · intro S
+     by_cases h : S = ∅ ∨ S = Finset.univ
+     · simp [D,G,amputate,h]
+     · push_neg at h
+-      simpa [D,G,amputate,h.1,h.2] using (freePropagator_inverse _ _ (hreg S h.1 h.2)).1
++      simpa [D,G,amputate,h.1.ne_empty,h.2] using (freePropagator_inverse _ _ (hreg S h.1.ne_empty h.2)).1
+   · simp [D,amputate]
+   · intro S
+     by_cases h : S = ∅ ∨ S = Finset.univ
+     · simpa only [G,amputate,h,if_true] using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (1 : SpinMatrix))
+         (𝓝[≠] 0) (𝓝 1))
+     · push_neg at h
+-      simpa [G,amputate,h.1,h.2] using
+-        (latticePropagator_tendsto (t S) m (p S) (hreg S h.1 h.2)).mono_left
++      simpa [G,amputate,h.1.ne_empty,h.2] using
++        (latticePropagator_tendsto (t S) m (p S) (hreg S h.1.ne_empty h.2)).mono_left
+           (nhdsWithin_le_nhds : 𝓝[≠] (0 : ℝ) ≤ 𝓝 0)
+   · exact latticeSource_tendsto q p k ε
+ 
+--- a/MarkovScattering/ParticleRootMassPorts.lean
++++ b/MarkovScattering/ParticleRootMassPorts.lean
+@@ -5,6 +5,8 @@
+ /-! A neutral weak-port mass insertion on the two actual E8 half-spin branches.
+ It exchanges a doublet component and the conjugate of its singlet partner.
+ Spatial chirality is assigned separately by the Dirac hopping rule. -/
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace MarkovScattering.ParticleRootMass
+ 

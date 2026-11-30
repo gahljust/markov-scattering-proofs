@@ -1,14 +1,17 @@
 # Prove2Me research results
 
-71 accepted proofs, 39 published definitions and 1 open theorem card in this catalog. The proof count includes one corollary contributed to an existing community card.
+81 accepted proofs, 65 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
 
 ## Main results
 
 * **[Planar scattering at every multiplicity](https://prove2.me/theorems/77f4cc2d-4a7e-51de-9231-58c21cf6fc21).** For every n ≥ 4 on the specified positive kinematic slice, the mean first return recovers the planar cubic scalar tree amplitude, defined independently as a sum over trees.
 * **[The Markov polytope section](https://prove2.me/theorems/b7695e4d-e952-56a6-89f3-ea30a518e34e).** Intersecting the affine word-kernel slice with the stochastic matrices gives the full closed kinematic region.
 * **[Reading the kinematics back](https://prove2.me/theorems/058edf03-fad5-41cf-9c09-460b6ad4b4e5).** One-letter erasure probabilities recover the individual kinematic coordinates.
+* **[Reconstructing a reversible cubic model](https://prove2.me/theorems/9ceaa117-6a0c-5ab1-bcbd-8398b7d7b7d2).** In a calibrated finite model, four-leg data determine the physical model up to site relabeling.
+* **[Connected perturbative coefficients](https://prove2.me/theorems/fa42bb48-7dd0-546b-b384-8aab96b21a33).** Calibrated data determine the connected coefficients of the specified finite model.
 * **[Measured particle families](https://prove2.me/theorems/016a1f9b-874a-5b4e-ba28-1b3709a6e827).** The specified charge and colour observations classify the four blocks of the finite D5 rest model under its covariance assumptions.
 * **[The 3+1-dimensional mass shell](https://prove2.me/theorems/cb4fd0e5-129d-5558-99b7-f71cb47a4f08).** For the uniform axial two-phase velocity-jump model, a positive eigenpair exists exactly on the future mass shell.
+* **[What the four-leg table predicts tree by tree](https://prove2.me/theorems/9d31ae05-7302-505d-b04a-c48a8b094a38).** Within the finite shared-site model, two calibrated tables that agree give identical currents for every individual ordered tree at the supplied virtualities and external modes.
 * **[Gluing channel data](https://prove2.me/theorems/a241d6ac-89cf-56ae-b141-06a30cd284e9).** For three or more channel hyperplanes over a field with every three normals independent, polynomial restrictions fit one global numerator exactly when they agree on every pairwise intersection in the stated ideal sense.
 * **[Chebyshev chamber geometry](https://prove2.me/theorems/9304f34e-b50f-59a4-9e78-c804d65eb84e).** Two expressions for the proposed numerator agree at every supported degree. Local residue identities are also checked. A full canonical-form theorem would additionally identify and orient each chamber boundary.
 * **[Two-loop photon-exchange ordering](https://prove2.me/theorems/2c15f237-64f6-5a43-b0fa-354dd0eca405).** For a relabeling-invariant evaluation, the pure three-photon exchange sum for two distinguishable charged lines reduces to six relative orders. A full two-loop Møller spin amplitude also needs the other diagrams, identical-electron exchange and spin projection.
@@ -19,11 +22,23 @@
 
 The Santos corollary uses the existing [existence and uniqueness theorem](https://prove2.me/theorems/e82be7ae-b4eb-4c54-b5f0-f1e8d081e382). The [clocked trace determinant](https://prove2.me/theorems/89823151-6c7e-5a19-8956-9000a4adca0e) uses the platform’s [Schur determinant theorem](https://prove2.me/theorems/8f4f8d5b-cf28-41e3-ad9f-2e7e9703f483). The [geometry notes](geometry-program.md) identify prior results and the scope of the formal work. See the [platform geometry comparison](geometry-related-work.md) and [Markov and particle comparison](markov-related-work.md) for the existing statements and their relationship to ours.
 
+Existing community physics cards solved in their own formal definitions:
+
+* [Mass-energy equivalence: the energy-momentum relation (goal)](https://prove2.me/theorems/3708a7d0-9a6d-5d01-a788-c87b6ba82840) · [accepted proof](https://prove2.me/submissions/8ace42b8-ad9f-4359-ad4b-e498a3756457)
+* [The causal classification is frame-independent (light cones preserved)](https://prove2.me/theorems/6e92cc62-d11d-5667-862d-5ae74c34a725) · [accepted proof](https://prove2.me/submissions/b64f9eec-5ad9-4e18-bc15-2b30e2de1289)
+
+The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5-475a-919a-6b62868110e0) became an accepted proof after our [Young-diagram incidence identity](https://prove2.me/theorems/7dbe5496-5863-44c1-89ed-4ff9b8f5bc61) passed. The [detailed balance cycle product](https://prove2.me/theorems/9e651987-4401-4502-b1c8-6432c5ff25d3) is an accepted milestone of the Kolmogorov criterion mission. See the [community proof files](../contributions/community/).
+
 ## Accepted proofs
 
 * [Lemma 2.2 — automorphisms of the associahedron are polygon symmetries](https://prove2.me/theorems/81c34601-b19a-4c9b-a5ca-78b25d7b8b26) · [accepted submission](https://prove2.me/submissions/b79312cc-5ba5-479e-ab85-d2eb65ab4148)
+* [Proof of Theorem 1.7 — detailed balance implies Kolmogorov's cycle condition](https://prove2.me/theorems/9e651987-4401-4502-b1c8-6432c5ff25d3) · [accepted submission](https://prove2.me/submissions/67b75d7d-7758-4297-895e-8feef907d8e9)
 * [Positivity of the finite-mass Møller angular denominator](https://prove2.me/theorems/ec760351-b67a-458a-935f-d09c032839ac) · [accepted submission](https://prove2.me/submissions/eded248c-eaf1-40e7-815f-c8fbf7b503a4)
 * [Reflection reverses the leading beam-normal Møller asymmetry](https://prove2.me/theorems/3974d702-ee50-56e5-bed7-e179f2a6fab3) · [accepted submission](https://prove2.me/submissions/d6f37304-abcc-4f59-aeed-887829a54453)
+* [Shared-site rigidity propagates to all connected finite-order coefficients](https://prove2.me/theorems/3f7ffd3a-409a-5483-b131-d583aa1a0b53) · [accepted submission](https://prove2.me/submissions/5830f999-13ae-4bca-bb96-1e6495c2ba4c)
+* [Finite signed on-shell calibration identifies the shared-site cubic model](https://prove2.me/theorems/9ceaa117-6a0c-5ab1-bcbd-8398b7d7b7d2) · [accepted submission](https://prove2.me/submissions/02dd99f8-b6bc-4697-a3d1-b6a55ff08203)
+* [The signed physical calibration determines every ordered tree current separately](https://prove2.me/theorems/9d31ae05-7302-505d-b04a-c48a8b094a38) · [accepted submission](https://prove2.me/submissions/7f4914f4-16f3-41f9-a430-78fc3cd314b5)
+* [Signed real on-shell calibration determines every connected finite-regulator coefficient](https://prove2.me/theorems/fa42bb48-7dd0-546b-b384-8aab96b21a33) · [accepted submission](https://prove2.me/submissions/e2c668df-60d6-431d-8a9a-f31ce8ae0861)
 * [Four-neighbor sine factor in a Chebyshev chamber expansion](https://prove2.me/theorems/02ff888d-c153-45f0-8746-1a078bf1c1d6) · [accepted submission](https://prove2.me/submissions/007a1fc9-470b-4c95-8b46-5bfbc7d4c96b)
 * [The two numerator formulas for consecutive Chebyshev chambers agree](https://prove2.me/theorems/9304f34e-b50f-59a4-9e78-c804d65eb84e) · [accepted submission](https://prove2.me/submissions/3e56316d-d185-4a53-b9cb-9111a97c09d1)
 * [The Chebyshev normalization density is a single sine quotient](https://prove2.me/theorems/1463522b-7594-4fed-ae59-574edf543b72) · [accepted submission](https://prove2.me/submissions/431a8aa7-d3c8-420b-b866-c992348f740a)
@@ -90,8 +105,13 @@ The Santos corollary uses the existing [existence and uniqueness theorem](https:
 * [Decompose a sum over orders into sums over interleavings](https://prove2.me/theorems/b7f7f187-7d83-4f7c-b901-0f5694becd7b) · [accepted submission](https://prove2.me/submissions/640fb875-7391-4275-ac61-da50007cb188)
 * [Weighted interleavings factor for additive denominators](https://prove2.me/theorems/2ba4c9e1-4e59-57eb-98db-591b070ce0e6) · [accepted submission](https://prove2.me/submissions/d6cbc730-55b2-428a-820f-80740515113c)
 * [The empty-word trace return is the stationary window order sum](https://prove2.me/theorems/a60974df-a003-4519-8d1a-c0177e6fd8c7) · [accepted submission](https://prove2.me/submissions/9908c566-62b5-4fac-ab00-ef2b7e214e63)
+* [Corollary 24: physical matrix PSD from Gram identity](https://prove2.me/theorems/bb4e7a62-d4a5-4fb8-ac3e-f9f8dd3c6591) · [accepted submission](https://prove2.me/submissions/2f019689-4cf5-475a-919a-6b62868110e0)
+* [Remark 11: PSD of all physical principal restrictions](https://prove2.me/theorems/6e438dfb-2095-4b1f-bcdb-bfbc994330aa) · [accepted submission](https://prove2.me/submissions/3bfa309e-8514-4c2d-a49b-e9aed4a493ac)
+* [Theorem 23: teleportation matrix is the column Gram matrix](https://prove2.me/theorems/7dbe5496-5863-44c1-89ed-4ff9b8f5bc61) · [accepted submission](https://prove2.me/submissions/bb132de2-7407-42fe-ae0e-7993db7ee858)
 * [Bounds on the first two moments of a finite distribution on an interval](https://prove2.me/theorems/f021418b-3bd5-55c4-830d-4797e900d08c) · [accepted submission](https://prove2.me/submissions/b26eba9d-fccd-43dd-8e0a-7b1ea00f6f41)
 * [Every point of the interval moment region has a three-atom realization](https://prove2.me/theorems/f85641e2-40e1-46b7-b9c2-eb17143bbf07) · [accepted submission](https://prove2.me/submissions/457a2e2b-cc34-47d0-8e5c-79ea0f401501)
+* [Mass-energy equivalence: the energy-momentum relation (goal)](https://prove2.me/theorems/3708a7d0-9a6d-5d01-a788-c87b6ba82840) · [accepted submission](https://prove2.me/submissions/8ace42b8-ad9f-4359-ad4b-e498a3756457)
+* [The causal classification is frame-independent (light cones preserved)](https://prove2.me/theorems/6e92cc62-d11d-5667-862d-5ae74c34a725) · [accepted submission](https://prove2.me/submissions/b64f9eec-5ad9-4e18-bc15-2b30e2de1289)
 
 ## Open theorem cards
 
@@ -99,20 +119,46 @@ The Santos corollary uses the existing [existence and uniqueness theorem](https:
 
 ## Published definitions
 
+* [Shared-site coefficient context · ChargedSpectrumClosure](https://prove2.me/theorems/564c5f63-f68e-5f9c-b07d-40c51115c23e)
+* [Shared-site coefficient context · ChargedSpectrumConnected](https://prove2.me/theorems/25f8c222-a885-4122-a9c4-7f4daca3776b)
 * [Shared-site coefficient context · ChargedSpectrumFrame](https://prove2.me/theorems/05e9a993-2a66-4d77-8656-ac5b25ae46f7)
+* [Shared-site coefficient context · ChargedSpectrumNeutralProbe](https://prove2.me/theorems/f0772f90-7589-5225-b341-b6e104cab4db)
+* [Shared-site coefficient context · ChargedSpectrumPerturbation](https://prove2.me/theorems/71c14c18-b62f-449c-915b-4073f2deaade)
+* [Shared-site coefficient context · ChargedSpectrumPhysicalProbe](https://prove2.me/theorems/14e57493-f292-503d-91d7-dfc11999cdfb)
+* [Shared-site coefficient context · ChargedSpectrumRigidity](https://prove2.me/theorems/239d437e-ca64-55f3-bc4d-accffd42337d)
+* [Shared-site coefficient context · ChargedSpectrumSites](https://prove2.me/theorems/2341ada7-5785-54c8-b1f9-50e1c4929758)
 * [Shared-site coefficient context · Components](https://prove2.me/theorems/e979a4fe-3693-4d21-ad52-3dc893653b61)
 * [Shared-site coefficient context · FiniteReturn](https://prove2.me/theorems/b90917ab-7cb4-4fcc-8585-6626a076c5ac)
 * [Shared-site coefficient context · FourPhase](https://prove2.me/theorems/96d7cc29-942f-5d8e-81df-7f514111ecc9)
 * [Shared-site coefficient context · GraphMomentum](https://prove2.me/theorems/958025e6-5964-46be-a64f-b940294acb35)
 * [Shared-site coefficient context · GraphMomentumRouting](https://prove2.me/theorems/2bcfe997-0e6b-5855-9311-0b2c1cf5e78f)
+* [Shared-site coefficient context · GraphMomentumVertices](https://prove2.me/theorems/1223e866-add5-5425-82fc-ff61fce841ba)
+* [Shared-site coefficient context · GraphMomentumVerticesRegister](https://prove2.me/theorems/066d3804-81f8-4f12-beaf-38a5667e4016)
+* [Shared-site coefficient context · GraphRecursion](https://prove2.me/theorems/88e64167-3276-5d2c-9b94-d48313bd29fb)
 * [Shared-site coefficient context · InteractionSymmetryTrace](https://prove2.me/theorems/f055ed8a-e68f-55ec-a41f-3bccf5407c1e)
 * [Shared-site coefficient context · Interleavings](https://prove2.me/theorems/1ea91dee-9210-48a1-8caa-2f8a86a755e1)
 * [Shared-site coefficient context · Orderings](https://prove2.me/theorems/47386e70-fddd-4897-9f82-108aa9447250)
 * [Shared-site coefficient context · Shuffle](https://prove2.me/theorems/6ab5372c-e1d5-5cc1-9be9-8a0f0b57d95b)
 * [Shared-site coefficient context · ShuffleOrders](https://prove2.me/theorems/86ef508d-4ae8-5528-af3b-1c83ddf043cf)
+* [Shared-site coefficient context · SpeciesTree](https://prove2.me/theorems/c7797f8c-4c98-59cb-aa72-ca415c01d555)
+* [Shared-site coefficient context · SpeciesTreeMarkov](https://prove2.me/theorems/064e76a2-a0d8-5917-8154-13c259029c76)
+* [Shared-site coefficient context · SpeciesTreeWick](https://prove2.me/theorems/e9455e15-13b4-5049-af6b-6d61d0f49cdd)
 * [Shared-site coefficient context · TraceKernel](https://prove2.me/theorems/83b8d304-2236-5c4f-87c8-d1e1362bb1db)
 * [Shared-site coefficient context · WickTransfer](https://prove2.me/theorems/5a57e38d-00df-5903-963c-59573b66d7c2)
 * [Shared-site coefficient context · WordChain](https://prove2.me/theorems/2726da1c-9661-5e74-addc-7f863d2f58ed)
+* [Shared-site coefficient context · WordGeometry](https://prove2.me/theorems/891de758-6050-570f-9796-2f9c53c9c609)
+* [Shared-site coefficient context · WordPlanarTrees](https://prove2.me/theorems/e911c04c-7b96-5421-9ecf-091685556dca)
+* [Native electron–photon support from ParticleWalk](https://prove2.me/theorems/c71c6c82-570c-5e30-b41c-bcca61ceba46)
+* [Native electron–photon support from ParticleFamilyE8Data](https://prove2.me/theorems/6cc088ad-9ad3-5809-8dfb-3ed7237f45e1)
+* [Native electron–photon support from ParticleFamilyE8](https://prove2.me/theorems/de6618f9-5877-4671-8295-435a4c1a83d6)
+* [Native electron–photon support from ParticleFamilyE8Product](https://prove2.me/theorems/b1d193dc-8e55-4b83-9464-bdf24cde19a1)
+* [Native electron–photon support from ParticleFamilyE8Actions](https://prove2.me/theorems/f0347b6a-595b-53f1-bb42-5af62c0b3f0b)
+* [Native electron–photon support from ParticleFamilyProductWalk](https://prove2.me/theorems/d844e482-e9c5-57ba-834a-bb88dfad6583)
+* [Native electron–photon support from ParticleFamilyE8Matter](https://prove2.me/theorems/bacb5740-8b0d-5fd3-93b1-709974cca4a9)
+* [Native electron–photon support from ParticleRootMassPorts](https://prove2.me/theorems/20f2a28e-d6d9-5d2e-860b-5a80448ee14c)
+* [Native electron–photon support from SpacetimeCycle](https://prove2.me/theorems/03cd5d41-88c4-5235-82f1-cc411328d0d2)
+* [Native electron–photon support from SpacetimeCycleTrace](https://prove2.me/theorems/c269215f-77a4-57d3-8c6a-801fc5b1931c)
+* [Native electron–photon support from SpacetimeReflection](https://prove2.me/theorems/970fc466-a0bb-48fd-968f-5df885183ae6)
 * [Planar scattering definitions and support in Components](https://prove2.me/theorems/a392e80e-ae34-59c6-8364-431cdf3905e1)
 * [Planar scattering definitions and support in FiniteReturn](https://prove2.me/theorems/c302d648-24cf-5426-8592-2c0bf13c1fb3)
 * [Planar scattering definitions and support in FirstReturn](https://prove2.me/theorems/14ac4dc6-b4db-407c-852e-ca0609e68ff6)

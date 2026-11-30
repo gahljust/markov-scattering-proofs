@@ -65,10 +65,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalog", type=Path, nargs="?", default=Path(__file__).resolve().parents[2] / "catalog" / "prove2me.json")
     args = parser.parse_args()
-    rows = json.loads(args.catalog.read_text())["entries"]
+    catalog = json.loads(args.catalog.read_text())
+    rows = catalog["entries"]
     token = get_access_token()
     with ThreadPoolExecutor(max_workers=4) as pool:
         verified = list(pool.map(lambda row: verify(row, token), rows))
+    for item in catalog.get("reductions", []):
+        verdict = request("verify?submission_id=" + item["submission_id"], token)
+        if verdict["status"] not in {"SKETCH_ACCEPTED", "ACCEPTED"} or verdict["theorem_id"] != item["theorem_id"]:
+            raise ValueError("Reduction receipt does not match its target")
     for state in sorted(set(verified)):
         print(f"{state}: {verified.count(state)}")
 

@@ -1,0 +1,514 @@
+--- a/MarkovScattering/DeletionEvaluator.lean
++++ b/MarkovScattering/DeletionEvaluator.lean
+@@ -1,5 +1,6 @@
+ import MarkovScattering.GraphRecursion
+ import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting
++import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
+ 
+ open scoped BigOperators
+ 
+--- a/MarkovScattering/EmitterPortResponse.lean
++++ b/MarkovScattering/EmitterPortResponse.lean
+@@ -215,8 +215,8 @@
+ theorem conversionProbability_eq (t : ℂ) :
+     P.conversionProbability t =
+       4 * P.p0 * P.p1 * Complex.normSq (1 + t) / Complex.normSq (P.denominator t) := by
+-  have h0 : P.root 0 * P.root 0 = P.p0 := by simpa [pow_two] using P.root_sq 0
+-  have h1 : P.root 1 * P.root 1 = P.p1 := by simpa [pow_two] using P.root_sq 1
++  have h0 : P.root 0 * P.root 0 = P.p0 := by simpa [pow_two, weight] using P.root_sq 0
++  have h1 : P.root 1 * P.root 1 = P.p1 := by simpa [pow_two, weight] using P.root_sq 1
+   simp only [conversionProbability, scatteringMatrix, show (1 : Fin 2) ≠ 0 by decide,
+     if_false, neg_zero, zero_add, rankOneFactor, Complex.normSq_mul, Complex.normSq_div,
+     Complex.normSq_ofReal, Complex.normSq_ofNat, Fin.castSucc_one, Fin.castSucc_zero, h0, h1]
+@@ -242,7 +242,7 @@
+   constructor
+   · intro h
+     have hdiff : (P.p0 - P.p1) ^ 2 = 0 := by nlinarith only [h]
+-    exact sub_eq_zero.mp (pow_eq_zero hdiff)
++    exact sub_eq_zero.mp (eq_zero_of_pow_eq_zero hdiff)
+   · intro h
+     rw [h]
+     ring
+--- a/MarkovScattering/FiniteReturn.lean
++++ b/MarkovScattering/FiniteReturn.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+ import Mathlib.Topology.Instances.ENNReal.Lemmas
+ import Mathlib.Topology.Order.MonotoneConvergence
+ import Mathlib.Tactic.Linarith
+@@ -84,7 +85,7 @@
+     by_cases hx : x = r
+     · simp [killedStep, hx]
+     · simp only [killedStep, if_neg hx]
+-      exact tendsto_finset_sum _ fun a _ => (hlim a).mul_const _
++      exact tendsto_finsetSum _ fun a _ => (hlim a).mul_const _
+   have hroot : L r = 0 := by simpa [killedStep] using fixed r
+   have deficit (x) : 0 ≤ (∑ a, L a * P a x) - L x := by
+     by_cases hx : x = r
+--- a/MarkovScattering/FirstReturn.lean
++++ b/MarkovScattering/FirstReturn.lean
+@@ -46,7 +46,8 @@
+   have h := hasSum_sum (s := Finset.univ) (fun x (_ : x ∈ Finset.univ) =>
+     hasSum_beforeReturn M.root M.mass M.nonneg M.rowSum (fun z => (M.positive z).le)
+       (M.positive M.root) M.stationary M.toRoot x)
+-  simpa only [survival, div_eq_mul_inv, Finset.sum_mul] using h
++  change HasSum (fun n => ∑ x, beforeReturn M.P M.root n x) _
++  simpa only [div_eq_mul_inv, Finset.sum_mul] using h
+ 
+ theorem firstReturnMass_nonneg (n : ℕ) : 0 ≤ firstReturnMass M.P M.root n :=
+   Finset.sum_nonneg fun x _ => mul_nonneg (beforeReturn_nonneg M.nonneg _ n x) (M.nonneg _ _)
+--- a/MarkovScattering/FourLegBridge.lean
++++ b/MarkovScattering/FourLegBridge.lean
+@@ -31,7 +31,7 @@
+         fin_cases a
+         · exact ⟨.word1, rfl⟩
+         · exact ⟨.word2, rfl⟩
+-      | cons b l => simp at hl; omega
++      | cons b l => simp at hl
+ 
+ def stateEquiv : MollerChain.State ≃ WordChain.State 2 :=
+   Equiv.ofBijective word word_bijective
+--- a/MarkovScattering/GraphMomentumGrid.lean
++++ b/MarkovScattering/GraphMomentumGrid.lean
+@@ -9,7 +9,6 @@
+ noncomputable section
+ open MeasureTheory Filter Topology UnitAddTorus AddCircle
+ open scoped BigOperators
+-attribute [local instance] Real.fact_zero_lt_one
+ local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+ local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+@@ -46,10 +45,7 @@
+   rw [← Fintype.prod_sum (fun (i : d) (j : ZMod (k+1)) => fourier (z i) (ZMod.toAddCircle j))]
+   simp_rw [mode_sum]
+   split_ifs with h
+-  · simp [h,ZMod.card]
+-    apply div_self
+-    apply pow_ne_zero
+-    exact_mod_cast Nat.succ_ne_zero k
++  · simp [h,ZMod.card, show (k : ℂ) + 1 ≠ 0 by exact_mod_cast Nat.succ_ne_zero k]
+   · obtain ⟨i,hi⟩ := not_forall.mp h
+     rw [Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi),zero_div]
+ 
+--- a/MarkovScattering/GraphMomentumInverse.lean
++++ b/MarkovScattering/GraphMomentumInverse.lean
+@@ -124,6 +124,7 @@
+   intro a b h
+   simpa [incidence,hst] using congrFun h t
+ 
++set_option backward.isDefEq.respectTransparency false in
+ /-- A single nonzero momentum transfer identifies both incident vertex
+ registers, up to exchanging their labels. -/
+ theorem changed_sites [Fintype V] [DecidableEq K] {s t : V} (hst : s ≠ t) {q : K} (hq : q ≠ 0) :
+--- a/MarkovScattering/GraphMomentumLattice.lean
++++ b/MarkovScattering/GraphMomentumLattice.lean
+@@ -9,7 +9,6 @@
+ noncomputable section
+ open AddCircle
+ open scoped ComplexConjugate
+-attribute [local instance] Real.fact_zero_lt_one
+ variable {D : Type*} [Fintype D]
+ 
+ abbrev State (D : Type*) := Option (D × Bool)
+--- a/MarkovScattering/GraphMomentumLatticeScale.lean
++++ b/MarkovScattering/GraphMomentumLatticeScale.lean
+@@ -8,7 +8,6 @@
+ namespace MarkovScattering.GraphMomentum.Lattice
+ noncomputable section
+ open AddCircle Filter Topology
+-attribute [local instance] Real.fact_zero_lt_one
+ variable {D : Type*} [Fintype D]
+ 
+ /-- A wave of physical momentum k has phase a*k per lattice step. -/
+--- a/MarkovScattering/GraphMomentumTorusBox.lean
++++ b/MarkovScattering/GraphMomentumTorusBox.lean
+@@ -12,7 +12,6 @@
+ open MeasureTheory Set
+ open scoped ENNReal BigOperators
+ 
+-attribute [local instance] Real.fact_zero_lt_one
+ 
+ private theorem scale_interval (b l u : ℝ) (hb : 0 < b) :
+     MeasurePreserving (b * ·) (ENNReal.ofReal b • (volume.restrict (Icc l u) : Measure ℝ))
+@@ -24,7 +23,7 @@
+     Measure.restrict_apply (hm hs), Measure.restrict_apply hs]
+   have he := congrArg (fun μ : Measure ℝ => μ (s ∩ Icc (b*l) (b*u)))
+     (Real.smul_map_volume_mul_left hb.ne')
+-  dsimp only at he
++  try dsimp only at he
+   rw [Measure.smul_apply, smul_eq_mul, abs_of_pos hb,
+     Measure.map_apply hm (hs.inter measurableSet_Icc), preimage_inter,
+     preimage_const_mul_Icc _ _ hb, mul_div_cancel_left₀ _ hb.ne',
+--- a/MarkovScattering/GraphMomentumVerticesEmbedded.lean
++++ b/MarkovScattering/GraphMomentumVerticesEmbedded.lean
+@@ -7,7 +7,6 @@
+ 
+ open Filter Topology MeasureTheory
+ 
+-attribute [local instance] Real.fact_zero_lt_one
+ local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+ local instance : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
+   inferInstanceAs (Measure.IsAddHaarMeasure AddCircle.haarAddCircle)
+--- a/MarkovScattering/Interleavings.lean
++++ b/MarkovScattering/Interleavings.lean
+@@ -29,7 +29,8 @@
+     (∑ l ∈ shuffles (a :: u) (b :: v), f l) =
+       (∑ l ∈ shuffles u (b :: v), f (a :: l)) + ∑ l ∈ shuffles (a :: u) v, f (b :: l) := by
+   rw [shuffles, Finset.sum_union]
+-  · simp only [Finset.sum_map, prependLetter, Function.Embedding.coeFn_mk]
++  · simp only [Finset.sum_map]
++    rfl
+   · rw [Finset.disjoint_left]
+     intro l hl hr
+     obtain ⟨t, _, ht⟩ := Finset.mem_map.mp hl
+@@ -108,11 +109,13 @@
+       · obtain ⟨t, ht, rfl⟩ := Finset.mem_map.mp hl
+         obtain ⟨hleft, hright⟩ :=
+           filters_of_mem_shuffles p u (b :: v) (fun x hx => hu x (by simp [hx])) hv ht
+-        simp [prependLetter, ha, hleft, hright]
++        change List.filter p (a :: t) = a :: u ∧ List.filter (fun x => !p x) (a :: t) = b :: v
++        simp [ha, hleft, hright]
+       · obtain ⟨t, ht, rfl⟩ := Finset.mem_map.mp hl
+         obtain ⟨hleft, hright⟩ :=
+           filters_of_mem_shuffles p (a :: u) v hu (fun x hx => hv x (by simp [hx])) ht
+-        simp [prependLetter, hb, hleft, hright]
++        change List.filter p (b :: t) = a :: u ∧ List.filter (fun x => !p x) (b :: t) = b :: v
++        simp [hb, hleft, hright]
+ termination_by u.length + v.length
+ 
+ /-- A merge of orders on disjoint supports recovers both orders by filtering. -/
+--- a/MarkovScattering/MollerMassive.lean
++++ b/MarkovScattering/MollerMassive.lean
+@@ -13,6 +13,7 @@
+ 
+ open MollerObservables
+ 
++set_option backward.isDefEq.respectTransparency false in
+ /-- The five kinds of helicity configuration `(h₁ h₂; h₃ h₄)`. -/
+ inductive Family
+   | same | kept | swapped | double | oneFlip
+--- a/MarkovScattering/Orderings.lean
++++ b/MarkovScattering/Orderings.lean
+@@ -82,7 +82,7 @@
+     (∑ l ∈ orders S, f l) = ∑ a ∈ S, ∑ t ∈ orders (S.erase a), f (a :: t) := by
+   conv_lhs => rw [orders_eq_biUnion S hS]
+   rw [Finset.sum_biUnion]
+-  · simp only [Finset.sum_map, prependLetter, Function.Embedding.coeFn_mk]
++  · simp only [Finset.sum_map, prependLetter]
+     exact Finset.sum_attach S (fun a => ∑ t ∈ orders (S.erase a), f (a :: t))
+   · intro a _ b _ hab
+     rw [Function.onFun, Finset.disjoint_left]
+--- a/MarkovScattering/ParticleDiracLineMarkov.lean
++++ b/MarkovScattering/ParticleDiracLineMarkov.lean
+@@ -47,6 +47,7 @@
+   change Mᵀ *ᵥ pull v w = _
+   rw [Matrix.mulVec_transpose]
+ 
++set_option backward.isDefEq.respectTransparency false in
+ private theorem pull_append (v : Spinor) (l r : List SpinMatrix) :
+     pull v (l++r) = pull (pull v r) l := by simp only [pull,List.map_append,applyWord_append]
+ 
+@@ -66,6 +67,7 @@
+     change G i.succ *ᵥ (V i *ᵥ push u (incomingWord G V i.castSucc)) = _
+     rw [ih,incoming_succ]
+ 
++set_option backward.isDefEq.respectTransparency false in
+ private theorem pull_outgoingWord (H : Fin (n+1) → SpinMatrix) (V : Fin n → SpinMatrix) (v : Spinor)
+     (j : Fin (n+1)) : pull v (outgoingWord H V j) = outgoing H V v j := by
+   refine Fin.reverseInduction ?_ (fun i ih => ?_) j
+--- a/MarkovScattering/ParticleDiracLineSource.lean
++++ b/MarkovScattering/ParticleDiracLineSource.lean
+@@ -100,7 +100,7 @@
+     (hDG : ∀ S, D S * G S = 1) :
+     (sourcedKinetic D W)⁻¹ * sourcedKinetic D W = 1 := by
+   rw [sourcedKinetic_inv D G W hDG]
+-  exact Matrix.mul_eq_one_comm.mp (sourcedKinetic_mul_response D G W hDG)
++  exact mul_eq_one_comm.mp (sourcedKinetic_mul_response D G W hDG)
+ 
+ end
+ end MarkovScattering.ParticleDiracLine
+--- a/MarkovScattering/ParticleFamilyE8Matter.lean
++++ b/MarkovScattering/ParticleFamilyE8Matter.lean
+@@ -102,6 +102,7 @@
+   rw [W.communicates_iff_reaches, he, ← V.communicates_iff_reaches]
+   exact ParticleD5.communicates_iff_label rate pos _ _
+ 
++set_option backward.isDefEq.respectTransparency false in
+ theorem levi_class_size (hand : Bool) (label : ParticleD5.Matter) :
+     (Finset.univ.filter fun x : SpinBranch hand => matterLabel hand x = label).card =
+       ParticleD5.classSize label := by
+@@ -109,7 +110,7 @@
+   rw [← ParticleD5.class_sizes]
+   apply Finset.card_bij (fun x _ => spinEquiv hand x)
+   · intro x hx
+-    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hx
++    simpa only [Finset.mem_filter, Finset.mem_univ, true_and, matterLabel] using hx
+   · intro x _ y _
+     exact fun h => (spinEquiv hand).injective h
+   · intro y hy
+--- a/MarkovScattering/ParticleRootMassPorts.lean
++++ b/MarkovScattering/ParticleRootMassPorts.lean
+@@ -5,6 +5,8 @@
+ /-! A neutral weak-port mass insertion on the two actual E8 half-spin branches.
+ It exchanges a doublet component and the conjugate of its singlet partner.
+ Spatial chirality is assigned separately by the Dirac hopping rule. -/
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace MarkovScattering.ParticleRootMass
+ 
+--- a/MarkovScattering/PortClockInterval.lean
++++ b/MarkovScattering/PortClockInterval.lean
+@@ -26,7 +26,7 @@
+   · rintro ⟨s, ⟨h₀, h₁⟩, rfl⟩
+     refine ⟨le_add_of_nonneg_right (mul_nonneg hq.le h₀), ?_⟩
+     rw [hspan]
+-    exact add_le_add_left (mul_le_of_le_one_right hq.le h₁) _
++    simpa [calibrate, add_comm] using add_le_add_left (mul_le_of_le_one_right hq.le h₁) (lower q)
+   · rintro ⟨h₀, h₁⟩
+     refine ⟨(u - lower q) / q, ⟨div_nonneg (sub_nonneg.mpr h₀) hq.le, ?_⟩, ?_⟩
+     · rw [div_le_iff₀ hq, one_mul]
+@@ -205,10 +205,11 @@
+   have h := (((hasDerivAt_id u).sub_const L).fun_div ((hasDerivAt_id u).const_sub U) hd).log
+     (div_ne_zero hn hd)
+   convert h using 1
+-  change (U - L) / ((u - L) * (U - u)) =
++  · rfl
++  · change (U - L) / ((u - L) * (U - u)) =
+     (1 * (U - u) - (u - L) * (-1)) / (U - u) ^ 2 / ((u - L) / (U - u))
+-  field_simp [hn, hd]
+-  ring
++    field_simp [hn, hd]
++    ring
+ 
+ end
+ end MarkovScattering.PortClockInterval
+--- a/MarkovScattering/PortParityMode.lean
++++ b/MarkovScattering/PortParityMode.lean
+@@ -47,7 +47,7 @@
+     rw [turn_sq_first_entry] at hc
+     change 2 * (1 - 2 * x) ^ 2 - 1 = -1 at hc
+     have hs : (1 - 2 * x) ^ 2 = 0 := by linarith only [hc]
+-    linarith only [pow_eq_zero hs]
++    linarith only [eq_zero_of_pow_eq_zero hs]
+   · rintro rfl
+     ext i j
+     fin_cases i <;> fin_cases j <;>
+@@ -74,7 +74,7 @@
+     change 1 - 32 * x * (1 - x) * (1 - 2 * x) ^ 2 = 1 at hc
+     have hm : 32 * x * (1 - x) * (1 - 2 * x) ^ 2 = 0 := by linarith only [hc]
+     have hn : 32 * x * (1 - x) ≠ 0 := (mul_pos (mul_pos (by norm_num) hx₀) (sub_pos.mpr hx₁)).ne'
+-    linarith only [pow_eq_zero ((mul_eq_zero.mp hm).resolve_left hn)]
++    linarith only [eq_zero_of_pow_eq_zero ((mul_eq_zero.mp hm).resolve_left hn)]
+   · intro h
+     exact turn_four_of_half x ((turn_sq_eq_neg_one_iff x).mpr h)
+ 
+--- a/MarkovScattering/PortReadoutBridge.lean
++++ b/MarkovScattering/PortReadoutBridge.lean
+@@ -98,7 +98,7 @@
+   rw [P.conversion_at_resonance_eq_one_sub_sq]
+   constructor
+   · intro h
+-    exact pow_eq_zero (show P.labelImbalance ^ 2 = 0 by linarith only [h])
++    exact eq_zero_of_pow_eq_zero (show P.labelImbalance ^ 2 = 0 by linarith only [h])
+   · intro h
+     simp [h]
+ 
+--- a/MarkovScattering/ProofAudit.lean
++++ b/MarkovScattering/ProofAudit.lean
+@@ -14,9 +14,9 @@
+     if (`MarkovScattering).isPrefixOf moduleName && (info matches .thmInfo _ | .axiomInfo _) then
+       claims := claims.push name
+   if claims.isEmpty then throwError "The proof audit found no project theorems"
+-  let (_, result) := ((claims.forM CollectAxioms.collect).run env).run {}
+   let foundations := #[``propext, ``Classical.choice, ``Quot.sound]
+-  for dependency in result.axioms do
+-    unless foundations.contains dependency do
+-      throwError "Project proofs depend on the extra axiom {dependency}"
++  for claim in claims do
++    for dependency in (← Lean.collectAxioms claim) do
++      unless foundations.contains dependency do
++        throwError "Project proofs depend on the extra axiom {dependency}"
+   logInfo m!"Audited {claims.size} theorem and axiom declarations, including private and generated lemmas."
+--- a/MarkovScattering/SevenPortWard.lean
++++ b/MarkovScattering/SevenPortWard.lean
+@@ -143,7 +143,7 @@
+   · simp [reading_apply, lower_apply, hy]
+ 
+ lemma sgn_isUnit (y : Fin n → Bool) (A : Fin n) : IsUnit (sgn R y A) :=
+-  isUnit_of_mul_eq_one _ _ (sgn_mul_self y A)
++  IsUnit.of_mul_eq_one _ (sgn_mul_self y A)
+ 
+ /-- Criterion for readings (S12, S8 reading): a reading commutes with `raise A + c • lower A`,
+ for a unit `c`, if and only if it does not depend on port `A`. Taking `c = 1` or `c = -1` gives
+--- a/MarkovScattering/SpeciesTreeMarkov.lean
++++ b/MarkovScattering/SpeciesTreeMarkov.lean
+@@ -98,7 +98,10 @@
+       diagramCurrent d T i a := by
+   classical
+   induction T generalizing i a with
+-  | tip => simp [Config,output,localFactors,diagramCurrent]
++  | tip =>
++    simp [Config,output,localFactors,diagramCurrent]
++    intro h
++    exact (h (Finset.mem_univ a)).elim
+   | node j L R ihL ihR =>
+     rw [diagramCurrent_node]
+     change (∑ q : (A × A × A) × (Config A L × Config A R),
+--- a/MarkovScattering/ThreeWalkerExchange.lean
++++ b/MarkovScattering/ThreeWalkerExchange.lean
+@@ -56,7 +56,7 @@
+       exact ⟨fun h => lt_or_gt_of_ne h, fun h => h.elim ne_of_lt ne_of_gt⟩
+     · unfold pairs; rw [Finset.disjoint_filter]; intro p _ h1 h2; exact absurd h1 (not_lt.2 h2.le)
+   have h3 : (univ.filter fun p : Fin k × Fin k => p.1 ≠ p.2).card = k * k - k := by
+-    have := Finset.filter_card_add_filter_neg_card_eq_card (s := (univ : Finset (Fin k × Fin k)))
++    have := Finset.card_filter_add_card_filter_not (s := (univ : Finset (Fin k × Fin k)))
+       (fun p => p.1 = p.2)
+     have e1 : (univ.filter fun p : Fin k × Fin k => p.1 = p.2).card = k := by
+       rw [show (univ.filter fun p : Fin k × Fin k => p.1 = p.2) = univ.image (fun i => (i, i)) from
+--- a/MarkovScattering/TraceKernel.lean
++++ b/MarkovScattering/TraceKernel.lean
+@@ -112,7 +112,7 @@
+     M.hitting B x b = ∑ y, M.P x y * M.hitting B y b := by
+   apply tendsto_nhds_unique ((M.tendsto_hitting B x b).comp (tendsto_add_atTop_nat 1))
+   simpa only [Function.comp_def, hitWithin, if_neg hx] using
+-    tendsto_finset_sum Finset.univ (fun y _ => (M.tendsto_hitting B y b).const_mul (M.P x y))
++    tendsto_finsetSum Finset.univ (fun y _ => (M.tendsto_hitting B y b).const_mul (M.P x y))
+ 
+ theorem traceKernel_nonneg (a b : B) : 0 ≤ M.traceKernel B a b :=
+   Finset.sum_nonneg fun y _ => mul_nonneg (M.nonneg _ y) (M.hitting_nonneg B y b)
+@@ -127,7 +127,7 @@
+ theorem hitting_sum (hr : M.root ∈ B) (x : Ω) : (∑ b : B, M.hitting B x b) = 1 := by
+   let q (z : Ω) := ∑ b : B, M.hitting B z b
+   have hle (z) : q z ≤ 1 :=
+-    le_of_tendsto' (tendsto_finset_sum Finset.univ fun b _ => M.tendsto_hitting B z b)
++    le_of_tendsto' (tendsto_finsetSum Finset.univ fun b _ => M.tendsto_hitting B z b)
+       (fun n => M.hitWithin_sum_le_one B n z)
+   obtain ⟨z, _, min_at⟩ := Finset.exists_min_image Finset.univ q ⟨M.root, Finset.mem_univ _⟩
+   have hmin (v) : q z ≤ q v := min_at v (Finset.mem_univ _)
+--- a/MarkovScattering/TraceTower.lean
++++ b/MarkovScattering/TraceTower.lean
+@@ -84,12 +84,12 @@
+   apply T.harmonic_unique (inside A B) hr' (fun z => T.hitting (inside A B) z (nestedPoint hAB a))
+     (fun z => M.hitting A z.val a) _ _ _ x
+   · intro z hz
+-    dsimp only
++    try dsimp only
+     rw [T.hitting_visible _ z hz, M.hitting_visible A z.val ((mem_inside A B z).mp hz)]
+     simp [nestedPoint, Subtype.ext_iff]
+   · exact fun z hz => T.hitting_hidden _ z hz _
+   · intro z hz
+-    dsimp only
++    try dsimp only
+     rw [M.hitting_hidden A z.val (fun h => hz ((mem_inside A B z).mpr h)) a]
+     calc
+       _ = ∑ y, M.P z.val y * M.extend B (fun b => M.hitting A b.val a) y := by
+--- a/MarkovScattering/WordAffineSlice.lean
++++ b/MarkovScattering/WordAffineSlice.lean
+@@ -55,7 +55,7 @@
+ /-- The positive slice's affine hyperplane. -/
+ noncomputable def slice (c : Finset (Fin m) → K) : AffineSubspace K (Fin m → K) where
+   carrier := {y | ∑ a, y a = scale c}
+-  smul_vsub_vadd_mem t p q r hp hq hr := by
++  smul_vsub_vadd_mem' t p q r hp hq hr := by
+     change ∑ a, (t * (p a - q a) + r a) = scale c
+     change ∑ a, p a = scale c at hp
+     change ∑ a, q a = scale c at hq
+--- a/MarkovScattering/WordCanonicalFormVolume.lean
++++ b/MarkovScattering/WordCanonicalFormVolume.lean
+@@ -4,6 +4,8 @@
+ import Mathlib.LinearAlgebra.Matrix.ToLin
+ 
+ /-! # The oriented volume and the normal-first facet coordinate change -/
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace MarkovScattering.WordCanonicalForm
+ 
+--- a/MarkovScattering/WordChain.lean
++++ b/MarkovScattering/WordChain.lean
+@@ -381,7 +381,7 @@
+           ((div_le_one hC).mpr (hupper _ (letters_nonempty hw) (letters_ne_univ w)))
+       rw [if_neg hw]
+       split_ifs
+-      · apply (add_le_add_left hrate _).trans
++      · apply (add_le_add_right hrate _).trans
+         rw [← add_div]
+         apply (div_le_iff₀ hm).mpr
+         rw [one_mul, ← Nat.cast_one, ← Nat.cast_add]
+--- a/MarkovScattering/WordContraction.lean
++++ b/MarkovScattering/WordContraction.lean
+@@ -55,7 +55,7 @@
+     (hAdj : (lineGraph m).Adj (e i) (e j)) : (lineGraph k).Adj i j := by
+   apply adj_of_no_between
+   · intro h
+-    exact (lineGraph m).loopless _ (h ▸ hAdj)
++    exact (lineGraph m).loopless.irrefl _ (h ▸ hAdj)
+   · intro l
+     have he := e.strictMono
+     change (e i).val + 1 = (e j).val ∨ (e j).val + 1 = (e i).val at hAdj
+--- a/MarkovScattering/WordFacetWitness.lean
++++ b/MarkovScattering/WordFacetWitness.lean
+@@ -44,7 +44,7 @@
+ 
+ private theorem pair_card {a b : Fin m} (hAdj : (lineGraph m).Adj a b) :
+     ({a, b} : Finset (Fin m)).card = 2 := by
+-  have hn : a ≠ b := fun h => (lineGraph m).loopless a (h ▸ hAdj)
++  have hn : a ≠ b := fun h => (lineGraph m).loopless.irrefl a (h ▸ hAdj)
+   rw [Finset.card_insert_of_notMem (by simpa using hn), Finset.card_singleton]
+ 
+ private theorem interval_insert_of_adjacent {I : Finset (Fin m)} {a b : Fin m}
+--- a/MarkovScattering/WordGeometry.lean
++++ b/MarkovScattering/WordGeometry.lean
+@@ -10,8 +10,8 @@
+ /-- The path on the ordered gap labels. -/
+ def lineGraph (m : ℕ) : SimpleGraph (Fin m) where
+   Adj a b := a.val + 1 = b.val ∨ b.val + 1 = a.val
+-  symm := fun _ _ h => h.symm
+-  loopless := fun a h => by rcases h with h | h <;> omega
++  symm := ⟨fun _ _ h => h.symm⟩
++  loopless := ⟨fun a h => by rcases h with h | h <;> omega⟩
+ 
+ instance : DecidableRel (lineGraph m).Adj := fun _ _ =>
+   inferInstanceAs (Decidable (_ ∨ _))
+@@ -102,9 +102,7 @@
+       omega
+     exact (interval_reachable_le hS a c haPred).trans hadj.reachable
+ termination_by b.val.val
+-decreasing_by
+-  change b.val.val - 1 < b.val.val
+-  omega
++decreasing_by omega
+ 
+ private theorem interval_reachable {S : Finset (Fin m)} (hS : Interval S)
+     (a b : {v // v ∈ S}) :
+@@ -209,7 +207,7 @@
+       (right S x).Nonempty ∧ left S x ⊂ S ∧ right S x ⊂ S := by
+   classical
+   unfold Interval at h
+-  push_neg at h
++  push Not at h
+   obtain ⟨a, ha, b, hb, x, hax, hxb, hx⟩ := h
+   have hxl : a < x := lt_of_le_of_ne hax (fun he => hx (he ▸ ha))
+   have hxr : x < b := lt_of_le_of_ne hxb (fun he => hx (he.symm ▸ hb))
+--- a/MarkovScattering/WordPlanarTrees.lean
++++ b/MarkovScattering/WordPlanarTrees.lean
+@@ -209,7 +209,7 @@
+     (∑ T ∈ trees S, f T) =
+       ∑ a ∈ S, ∑ L ∈ trees (left S a), ∑ R ∈ trees (right S a), f (.node a L R) := by
+   rw [trees, if_pos hS, Finset.sum_biUnion]
+-  · simp only [Finset.sum_map, Finset.sum_product, nodeAt, Function.Embedding.coeFn_mk]
++  · simp only [Finset.sum_map, Finset.sum_product, nodeAt]
+     exact Finset.sum_attach S (fun a => ∑ L ∈ trees (left S a),
+       ∑ R ∈ trees (right S a), f (.node a L R))
+   · intro a _ b _ hab
+--- a/MarkovScattering/WordSixPointShape.lean
++++ b/MarkovScattering/WordSixPointShape.lean
+@@ -604,6 +604,7 @@
+       (Nat.cast_injective (congrArg (fun p : ℝ × ℝ × ℝ => p.2.1) h))
+       (Nat.cast_injective (congrArg (fun p : ℝ × ℝ × ℝ => p.2.2) h)))
+ 
++set_option backward.isDefEq.respectTransparency false in
+ /-- The geometric vertex count of the six-point stochastic section. -/
+ theorem extremePoints_card : (sectionRegion.extremePoints ℝ).ncard = 14 := by
+   rw [extremePoints_sectionRegion]

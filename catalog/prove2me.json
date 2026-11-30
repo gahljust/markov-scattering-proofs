@@ -10,6 +10,15 @@
       "submission_id": "b79312cc-5ba5-479e-ab85-d2eb65ab4148"
     },
     {
+      "theorem_id": "9e651987-4401-4502-b1c8-6432c5ff25d3",
+      "platform_name": "KellyKolmogorov.detailedBalance_kolmogorovCycle",
+      "title": "Proof of Theorem 1.7 — detailed balance implies Kolmogorov's cycle condition",
+      "source": "Kelly, Reversibility and Stochastic Networks (Wiley 1979), proof of Theorem 1.7, p. 22 (PDF p. 25), first paragraph; carried over to rates on p. 23",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "67b75d7d-7758-4297-895e-8feef907d8e9"
+    },
+    {
       "theorem_id": "ec760351-b67a-458a-935f-d09c032839ac",
       "platform_name": "MarkovScattering.BeamNormalAsymmetry.W_pos",
       "title": "Positivity of the finite-mass Møller angular denominator",
@@ -26,6 +35,42 @@
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
       "submission_id": "d6f37304-abcc-4f59-aeed-887829a54453"
+    },
+    {
+      "theorem_id": "3f7ffd3a-409a-5483-b131-d583aa1a0b53",
+      "platform_name": "MarkovScattering.ChargedSpectrum.Sites.physical_data_determine_connected",
+      "title": "Shared-site rigidity propagates to all connected finite-order coefficients",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumConnected.lean#L308-L333",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "5830f999-13ae-4bca-bb96-1e6495c2ba4c"
+    },
+    {
+      "theorem_id": "9ceaa117-6a0c-5ab1-bcbd-8398b7d7b7d2",
+      "platform_name": "MarkovScattering.ChargedSpectrum.Sites.physical_data_determine_model",
+      "title": "Finite signed on-shell calibration identifies the shared-site cubic model",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumClosure.lean#L27-L53",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "02dd99f8-b6bc-4697-a3d1-b6a55ff08203"
+    },
+    {
+      "theorem_id": "9d31ae05-7302-505d-b04a-c48a8b094a38",
+      "platform_name": "MarkovScattering.ChargedSpectrum.Sites.physical_data_determine_ordered_tree",
+      "title": "The signed physical calibration determines every ordered tree current separately",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/8dea73f898fb90c3991d351dbeddb240745d3e1a/compatibility/charged-spectrum/OrderedTreeCalibration.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "7f4914f4-16f3-41f9-a430-78fc3cd314b5"
+    },
+    {
+      "theorem_id": "fa42bb48-7dd0-546b-b384-8aab96b21a33",
+      "platform_name": "MarkovScattering.ChargedSpectrum.Sites.physical_on_shell_data_determine_connected",
+      "title": "Signed real on-shell calibration determines every connected finite-regulator coefficient",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumConnected.lean#L337-L352",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "e2c668df-60d6-431d-8a9a-f31ce8ae0861"
     },
     {
       "theorem_id": "02ff888d-c153-45f0-8746-1a078bf1c1d6",
@@ -630,10 +675,66 @@
       "submission_id": "9908c566-62b5-4fac-ab00-ef2b7e214e63"
     },
     {
+      "theorem_id": "564c5f63-f68e-5f9c-b07d-40c51115c23e",
+      "platform_name": "MarkovScatteringCharged_ChargedSpectrumClosure",
+      "title": "Shared-site coefficient context · ChargedSpectrumClosure",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumClosure.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "25f8c222-a885-4122-a9c4-7f4daca3776b",
+      "platform_name": "MarkovScatteringCharged_ChargedSpectrumConnected",
+      "title": "Shared-site coefficient context · ChargedSpectrumConnected",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumConnected.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
       "theorem_id": "05e9a993-2a66-4d77-8656-ac5b25ae46f7",
       "platform_name": "MarkovScatteringCharged_ChargedSpectrumFrame",
       "title": "Shared-site coefficient context · ChargedSpectrumFrame",
       "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumFrame.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "f0772f90-7589-5225-b341-b6e104cab4db",
+      "platform_name": "MarkovScatteringCharged_ChargedSpectrumNeutralProbe",
+      "title": "Shared-site coefficient context · ChargedSpectrumNeutralProbe",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumNeutralProbe.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "71c14c18-b62f-449c-915b-4073f2deaade",
+      "platform_name": "MarkovScatteringCharged_ChargedSpectrumPerturbation",
+      "title": "Shared-site coefficient context · ChargedSpectrumPerturbation",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumPerturbation.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "14e57493-f292-503d-91d7-dfc11999cdfb",
+      "platform_name": "MarkovScatteringCharged_ChargedSpectrumPhysicalProbe",
+      "title": "Shared-site coefficient context · ChargedSpectrumPhysicalProbe",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumPhysicalProbe.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "239d437e-ca64-55f3-bc4d-accffd42337d",
+      "platform_name": "MarkovScatteringCharged_ChargedSpectrumRigidity",
+      "title": "Shared-site coefficient context · ChargedSpectrumRigidity",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumRigidity.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "2341ada7-5785-54c8-b1f9-50e1c4929758",
+      "platform_name": "MarkovScatteringCharged_ChargedSpectrumSites",
+      "title": "Shared-site coefficient context · ChargedSpectrumSites",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumSites.lean",
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Definition"
     },
@@ -678,6 +779,30 @@
       "status": "Definition"
     },
     {
+      "theorem_id": "1223e866-add5-5425-82fc-ff61fce841ba",
+      "platform_name": "MarkovScatteringCharged_GraphMomentumVertices",
+      "title": "Shared-site coefficient context · GraphMomentumVertices",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/GraphMomentumVertices.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "066d3804-81f8-4f12-beaf-38a5667e4016",
+      "platform_name": "MarkovScatteringCharged_GraphMomentumVerticesRegister",
+      "title": "Shared-site coefficient context · GraphMomentumVerticesRegister",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/GraphMomentumVerticesRegister.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "88e64167-3276-5d2c-9b94-d48313bd29fb",
+      "platform_name": "MarkovScatteringCharged_GraphRecursion",
+      "title": "Shared-site coefficient context · GraphRecursion",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/GraphRecursion.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
       "theorem_id": "f055ed8a-e68f-55ec-a41f-3bccf5407c1e",
       "platform_name": "MarkovScatteringCharged_InteractionSymmetryTrace",
       "title": "Shared-site coefficient context · InteractionSymmetryTrace",
@@ -718,6 +843,30 @@
       "status": "Definition"
     },
     {
+      "theorem_id": "c7797f8c-4c98-59cb-aa72-ca415c01d555",
+      "platform_name": "MarkovScatteringCharged_SpeciesTree",
+      "title": "Shared-site coefficient context · SpeciesTree",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpeciesTree.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "064e76a2-a0d8-5917-8154-13c259029c76",
+      "platform_name": "MarkovScatteringCharged_SpeciesTreeMarkov",
+      "title": "Shared-site coefficient context · SpeciesTreeMarkov",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpeciesTreeMarkov.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "e9455e15-13b4-5049-af6b-6d61d0f49cdd",
+      "platform_name": "MarkovScatteringCharged_SpeciesTreeWick",
+      "title": "Shared-site coefficient context · SpeciesTreeWick",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpeciesTreeWick.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
       "theorem_id": "83b8d304-2236-5c4f-87c8-d1e1362bb1db",
       "platform_name": "MarkovScatteringCharged_TraceKernel",
       "title": "Shared-site coefficient context · TraceKernel",
@@ -738,6 +887,110 @@
       "platform_name": "MarkovScatteringCharged_WordChain",
       "title": "Shared-site coefficient context · WordChain",
       "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/WordChain.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "891de758-6050-570f-9796-2f9c53c9c609",
+      "platform_name": "MarkovScatteringCharged_WordGeometry",
+      "title": "Shared-site coefficient context · WordGeometry",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/WordGeometry.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "e911c04c-7b96-5421-9ecf-091685556dca",
+      "platform_name": "MarkovScatteringCharged_WordPlanarTrees",
+      "title": "Shared-site coefficient context · WordPlanarTrees",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/WordPlanarTrees.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "c71c6c82-570c-5e30-b41c-bcca61ceba46",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_01",
+      "title": "Native electron–photon support from ParticleWalk",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleWalk.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "6cc088ad-9ad3-5809-8dfb-3ed7237f45e1",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_02",
+      "title": "Native electron–photon support from ParticleFamilyE8Data",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleFamilyE8Data.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "de6618f9-5877-4671-8295-435a4c1a83d6",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_03",
+      "title": "Native electron–photon support from ParticleFamilyE8",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleFamilyE8.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "b1d193dc-8e55-4b83-9464-bdf24cde19a1",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_03B",
+      "title": "Native electron–photon support from ParticleFamilyE8Product",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleFamilyE8Product.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "f0347b6a-595b-53f1-bb42-5af62c0b3f0b",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_04",
+      "title": "Native electron–photon support from ParticleFamilyE8Actions",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleFamilyE8Actions.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "d844e482-e9c5-57ba-834a-bb88dfad6583",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_05",
+      "title": "Native electron–photon support from ParticleFamilyProductWalk",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleFamilyProductWalk.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "bacb5740-8b0d-5fd3-93b1-709974cca4a9",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_06",
+      "title": "Native electron–photon support from ParticleFamilyE8Matter",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleFamilyE8Matter.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "20f2a28e-d6d9-5d2e-860b-5a80448ee14c",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_07",
+      "title": "Native electron–photon support from ParticleRootMassPorts",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleRootMassPorts.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "03cd5d41-88c4-5235-82f1-cc411328d0d2",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_12",
+      "title": "Native electron–photon support from SpacetimeCycle",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "c269215f-77a4-57d3-8c6a-801fc5b1931c",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_13",
+      "title": "Native electron–photon support from SpacetimeCycleTrace",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycleTrace.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "970fc466-a0bb-48fd-968f-5df885183ae6",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_14",
+      "title": "Native electron–photon support from SpacetimeReflection",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeReflection.lean",
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Definition"
     },
@@ -942,6 +1195,33 @@
       "status": "Definition"
     },
     {
+      "theorem_id": "bb4e7a62-d4a5-4fb8-ac3e-f9f8dd3c6591",
+      "platform_name": "QAlgorithms.Papers.Independent.Extend50.P27.corollary24",
+      "title": "Corollary 24: physical matrix PSD from Gram identity",
+      "source": "Optimal Port-based Teleportation, arXiv:1707.08456v1, PDF p. 14, Corollary 24: physical matrix PSD from Gram identity",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "2f019689-4cf5-475a-919a-6b62868110e0"
+    },
+    {
+      "theorem_id": "6e438dfb-2095-4b1f-bcdb-bfbc994330aa",
+      "platform_name": "QAlgorithms.Papers.Independent.Extend50.P27.remark11",
+      "title": "Remark 11: PSD of all physical principal restrictions",
+      "source": "Optimal Port-based Teleportation, arXiv:1707.08456v1, PDF p. 12, Remark 11: PSD of all physical principal restrictions",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "3bfa309e-8514-4c2d-a49b-e9aed4a493ac"
+    },
+    {
+      "theorem_id": "7dbe5496-5863-44c1-89ed-4ff9b8f5bc61",
+      "platform_name": "QAlgorithms.Papers.Independent.Extend50.P27.theorem23",
+      "title": "Theorem 23: teleportation matrix is the column Gram matrix",
+      "source": "Optimal Port-based Teleportation, arXiv:1707.08456v1, PDF p. 14, Theorem 23: teleportation matrix is the column Gram matrix",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "bb132de2-7407-42fe-ae0e-7993db7ee858"
+    },
+    {
       "theorem_id": "f021418b-3bd5-55c4-830d-4797e900d08c",
       "platform_name": "ReturnMomentRegion.moment_bounds",
       "title": "Bounds on the first two moments of a finite distribution on an interval",
@@ -958,6 +1238,38 @@
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
       "submission_id": "457a2e2b-cc34-47d0-8e5c-79ea0f401501"
+    },
+    {
+      "theorem_id": "3708a7d0-9a6d-5d01-a788-c87b6ba82840",
+      "platform_name": "SpecialRelativity.mass_energy",
+      "title": "Mass-energy equivalence: the energy-momentum relation (goal)",
+      "source": "Wikipedia, Special relativity, https://en.wikipedia.org/wiki/Special_relativity (source of the quoted statements, reproduced verbatim in the definition file) (Mass-energy equivalence: 'E=mc2'; 'The energy and momentum ... form a four-vector in relativity'); A. Einstein, Ist die Traegheit eines Koerpers von seinem Energieinhalt abhaengig?, Annalen der Physik 18 (1905), 639-641; H. Minkowski (1908)",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "8ace42b8-ad9f-4359-ad4b-e498a3756457"
+    },
+    {
+      "theorem_id": "6e92cc62-d11d-5667-862d-5ae74c34a725",
+      "platform_name": "WorldLine.causal_type_invariant",
+      "title": "The causal classification is frame-independent (light cones preserved)",
+      "source": "Wikipedia, World line, https://en.wikipedia.org/wiki/World_line (source of the quoted statements, reproduced verbatim in the definition file) (curve types: 'light-like curves, having at each point the speed of light'; 'time-like curves, with a speed less than the speed of light'; 'the light cones are the same for all observers at a given spacetime event'); H. Minkowski, Raum und Zeit (1908)",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "b64f9eec-5ad9-4e18-bc15-2b30e2de1289"
+    }
+  ],
+  "reductions": [
+    {
+      "platform_name": "QAlgorithms.Papers.Independent.Extend50.P27.corollary24",
+      "theorem_id": "bb4e7a62-d4a5-4fb8-ac3e-f9f8dd3c6591",
+      "submission_id": "2f019689-4cf5-475a-919a-6b62868110e0",
+      "status": "ACCEPTED",
+      "children": [
+        {
+          "theorem_id": "7dbe5496-5863-44c1-89ed-4ff9b8f5bc61",
+          "name": "QAlgorithms.Papers.Independent.Extend50.P27.theorem23"
+        }
+      ]
     }
   ]
 }
