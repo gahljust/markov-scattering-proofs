@@ -1,6 +1,6 @@
 # Prove2Me research results
 
-81 accepted proofs, 65 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
+82 accepted proofs, 72 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
 
 ## Main results
 
@@ -33,6 +33,7 @@ The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5
 
 * [Lemma 2.2 — automorphisms of the associahedron are polygon symmetries](https://prove2.me/theorems/81c34601-b19a-4c9b-a5ca-78b25d7b8b26) · [accepted submission](https://prove2.me/submissions/b79312cc-5ba5-479e-ab85-d2eb65ab4148)
 * [Proof of Theorem 1.7 — detailed balance implies Kolmogorov's cycle condition](https://prove2.me/theorems/9e651987-4401-4502-b1c8-6432c5ff25d3) · [accepted submission](https://prove2.me/submissions/67b75d7d-7758-4297-895e-8feef907d8e9)
+* [Proof of Theorem 1.7 — the potential does not depend on the path](https://prove2.me/theorems/519b6fff-808a-4815-88fa-378ee8a12ff6) · [accepted submission](https://prove2.me/submissions/36bb0b1c-c351-4931-8f9a-71a25d38ce91)
 * [Positivity of the finite-mass Møller angular denominator](https://prove2.me/theorems/ec760351-b67a-458a-935f-d09c032839ac) · [accepted submission](https://prove2.me/submissions/eded248c-eaf1-40e7-815f-c8fbf7b503a4)
 * [Reflection reverses the leading beam-normal Møller asymmetry](https://prove2.me/theorems/3974d702-ee50-56e5-bed7-e179f2a6fab3) · [accepted submission](https://prove2.me/submissions/d6f37304-abcc-4f59-aeed-887829a54453)
 * [Shared-site rigidity propagates to all connected finite-order coefficients](https://prove2.me/theorems/3f7ffd3a-409a-5483-b131-d583aa1a0b53) · [accepted submission](https://prove2.me/submissions/5830f999-13ae-4bca-bb96-1e6495c2ba4c)
@@ -156,9 +157,16 @@ The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5
 * [Native electron–photon support from ParticleFamilyProductWalk](https://prove2.me/theorems/d844e482-e9c5-57ba-834a-bb88dfad6583)
 * [Native electron–photon support from ParticleFamilyE8Matter](https://prove2.me/theorems/bacb5740-8b0d-5fd3-93b1-709974cca4a9)
 * [Native electron–photon support from ParticleRootMassPorts](https://prove2.me/theorems/20f2a28e-d6d9-5d2e-860b-5a80448ee14c)
+* [Native electron–photon support from ParticleRootMassFamily](https://prove2.me/theorems/956cf2af-ac5b-4120-b4cb-b6b9c71b0960)
+* [Native electron–photon support from ParticleDiracLineMarkov](https://prove2.me/theorems/ee00c5ce-7f32-53d7-aac0-f8ef3c59b7b0)
+* [Native electron–photon support from ParticleDiracLineWeyl](https://prove2.me/theorems/7af5c218-3f16-5af3-a429-d7a81dcea431)
+* [Native electron–photon support from ParticleSpeciesBosonsOrbit](https://prove2.me/theorems/1d188561-f274-54ce-b2a5-91fa84fccd46)
 * [Native electron–photon support from SpacetimeCycle](https://prove2.me/theorems/03cd5d41-88c4-5235-82f1-cc411328d0d2)
 * [Native electron–photon support from SpacetimeCycleTrace](https://prove2.me/theorems/c269215f-77a4-57d3-8c6a-801fc5b1931c)
 * [Native electron–photon support from SpacetimeReflection](https://prove2.me/theorems/970fc466-a0bb-48fd-968f-5df885183ae6)
+* [Native electron–photon support from ParticlePhotonPolarization](https://prove2.me/theorems/67e3c110-4a3b-4726-a913-4e8290fbe7c2)
+* [Native electron–photon support from ParticleDiracLineResponse](https://prove2.me/theorems/7ef6f07f-1ff7-5add-8b9c-c4c8ee5897c8)
+* [Native electron–photon support from ParticleDiracLineSourceObservation](https://prove2.me/theorems/811397dd-ea02-53f0-a4dc-edc3d0fa7085)
 * [Planar scattering definitions and support in Components](https://prove2.me/theorems/a392e80e-ae34-59c6-8364-431cdf3905e1)
 * [Planar scattering definitions and support in FiniteReturn](https://prove2.me/theorems/c302d648-24cf-5426-8592-2c0bf13c1fb3)
 * [Planar scattering definitions and support in FirstReturn](https://prove2.me/theorems/14ac4dc6-b4db-407c-852e-ca0609e68ff6)
@@ -185,4 +193,4 @@ The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5
 * [Four-setting probe of a finite return spectrum](https://prove2.me/theorems/60c80cff-ef3c-58c6-bcd3-d3e88354ff45)
 * [Zero-external-energy scalar Euclidean bubble](https://prove2.me/theorems/d3ed014b-6560-4ac0-b1d3-7499b518d5ae)
 
-The [machine-readable catalog](prove2me.json) includes the pinned Mathlib revision and source link per entry. The [research inventory](mission-inventory.md) covers the broader source archive.
+The [machine-readable catalog](prove2me.json) includes the pinned Mathlib revision and source link per entry. The [mission status table](mission-status.md) lists draft proposals and community mission outcomes. The [research inventory](mission-inventory.md) covers the broader source archive.

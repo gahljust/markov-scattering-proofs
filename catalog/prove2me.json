@@ -7,7 +7,10 @@
       "source": "Ceballos, Santos and Ziegler, Many non-equivalent realizations of the associahedron, arXiv:1109.5544v2, p. 6, Lemma 2.2",
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
-      "submission_id": "b79312cc-5ba5-479e-ab85-d2eb65ab4148"
+      "submission_id": "b79312cc-5ba5-479e-ab85-d2eb65ab4148",
+      "required_existing_theorems": [
+        "e82be7ae-b4eb-4c54-b5f0-f1e8d081e382"
+      ]
     },
     {
       "theorem_id": "9e651987-4401-4502-b1c8-6432c5ff25d3",
@@ -17,6 +20,15 @@
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
       "submission_id": "67b75d7d-7758-4297-895e-8feef907d8e9"
+    },
+    {
+      "theorem_id": "519b6fff-808a-4815-88fa-378ee8a12ff6",
+      "platform_name": "KellyKolmogorov.potential_path_independent",
+      "title": "Proof of Theorem 1.7 — the potential does not depend on the path",
+      "source": "Kelly, Reversibility and Stochastic Networks (Wiley 1979), proof of Theorem 1.7, p. 22 (PDF p. 25)",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "36bb0b1c-c351-4931-8f9a-71a25d38ce91"
     },
     {
       "theorem_id": "ec760351-b67a-458a-935f-d09c032839ac",
@@ -133,7 +145,10 @@
       "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0acd4c63359c500d2f4025db16610e1507165367/MarkovScattering/ClockedTraceDet.lean#L5-L18",
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
-      "submission_id": "c6c427a8-c834-49fb-80b3-46e1087cbf55"
+      "submission_id": "c6c427a8-c834-49fb-80b3-46e1087cbf55",
+      "required_existing_theorems": [
+        "8f4f8d5b-cf28-41e3-ad9f-2e7e9703f483"
+      ]
     },
     {
       "theorem_id": "ae44aaf4-1b17-5e6c-a0ab-cc9fa467b2bb",
@@ -971,6 +986,38 @@
       "status": "Definition"
     },
     {
+      "theorem_id": "956cf2af-ac5b-4120-b4cb-b6b9c71b0960",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_08",
+      "title": "Native electron–photon support from ParticleRootMassFamily",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleRootMassFamily.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "ee00c5ce-7f32-53d7-aac0-f8ef3c59b7b0",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_09",
+      "title": "Native electron–photon support from ParticleDiracLineMarkov",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleDiracLineMarkov.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "7af5c218-3f16-5af3-a429-d7a81dcea431",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_10",
+      "title": "Native electron–photon support from ParticleDiracLineWeyl",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleDiracLineWeyl.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "1d188561-f274-54ce-b2a5-91fa84fccd46",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_11",
+      "title": "Native electron–photon support from ParticleSpeciesBosonsOrbit",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleSpeciesBosonsOrbit.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
       "theorem_id": "03cd5d41-88c4-5235-82f1-cc411328d0d2",
       "platform_name": "MarkovScatteringJoint_NativeSupport_12",
       "title": "Native electron–photon support from SpacetimeCycle",
@@ -991,6 +1038,30 @@
       "platform_name": "MarkovScatteringJoint_NativeSupport_14",
       "title": "Native electron–photon support from SpacetimeReflection",
       "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeReflection.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "67e3c110-4a3b-4726-a913-4e8290fbe7c2",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_15",
+      "title": "Native electron–photon support from ParticlePhotonPolarization",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticlePhotonPolarization.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "7ef6f07f-1ff7-5add-8b9c-c4c8ee5897c8",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_16",
+      "title": "Native electron–photon support from ParticleDiracLineResponse",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleDiracLineResponse.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "811397dd-ea02-53f0-a4dc-edc3d0fa7085",
+      "platform_name": "MarkovScatteringJoint_NativeSupport_17",
+      "title": "Native electron–photon support from ParticleDiracLineSourceObservation",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleDiracLineSourceObservation.lean",
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Definition"
     },
@@ -1201,7 +1272,10 @@
       "source": "Optimal Port-based Teleportation, arXiv:1707.08456v1, PDF p. 14, Corollary 24: physical matrix PSD from Gram identity",
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
-      "submission_id": "2f019689-4cf5-475a-919a-6b62868110e0"
+      "submission_id": "2f019689-4cf5-475a-919a-6b62868110e0",
+      "required_existing_theorems": [
+        "7dbe5496-5863-44c1-89ed-4ff9b8f5bc61"
+      ]
     },
     {
       "theorem_id": "6e438dfb-2095-4b1f-bcdb-bfbc994330aa",
