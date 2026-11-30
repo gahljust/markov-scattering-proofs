@@ -609,6 +609,78 @@
       "submission_id": "12028898-68c3-42c7-aa27-267bf73e170c"
     },
     {
+      "theorem_id": "f8c0d5eb-d2dd-5bb5-a670-a5f8b5ed960d",
+      "platform_name": "MarkovScattering.Spacetime.cycleBoost_add",
+      "title": "Successive biased-cycle boosts add their parameters",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L217-L220",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "9b3e9be3-0323-4b59-a815-4d5afbf18bef"
+    },
+    {
+      "theorem_id": "51a8ee00-ef0f-5faa-beb5-08c1994ac376",
+      "platform_name": "MarkovScattering.Spacetime.cycleBoost_preserves_square",
+      "title": "The biased-cycle boost preserves the Minkowski square",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L163-L169",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "6017964a-2aab-4a55-a52c-4d8f95e59c73"
+    },
+    {
+      "theorem_id": "479be27a-6bce-5ecc-b777-7bfd01d6ff59",
+      "platform_name": "MarkovScattering.Spacetime.cycleDrift_add",
+      "title": "Two tilts compose the biased-cycle drifts by the relativistic velocity law",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L204-L212",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "279a6603-f2ad-49a1-98b2-a5e9b8cb31a5"
+    },
+    {
+      "theorem_id": "a3b5e67f-3025-54e7-8680-4389736ae0a4",
+      "platform_name": "MarkovScattering.Spacetime.cycleDrift_eq_tanh",
+      "title": "A biased cycle reads the hyperbolic tangent of the edge tilt",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L193-L201",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "ffd9d6a4-7de2-4803-8bdd-6fed0bcc825f"
+    },
+    {
+      "theorem_id": "33006035-b2f2-5f2f-888a-7c2d97e20e14",
+      "platform_name": "MarkovScattering.Spacetime.cycleKernel_doublyStochastic",
+      "title": "The normalized biased-cycle kernel is doubly stochastic",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L48-L63",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "ce497875-d37a-43ad-b1ba-db316c7ad628"
+    },
+    {
+      "theorem_id": "49cdde25-9810-5025-aeb4-dc9fc5c6d805",
+      "platform_name": "MarkovScattering.Spacetime.cycleShell_add_tilt",
+      "title": "Changing the walk’s edge tilt boosts its observed energy and momentum",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L187-L191",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "baa7ab6d-f87d-4615-8a13-c07637b4eb9e"
+    },
+    {
+      "theorem_id": "0658b89f-d495-5116-9dc8-7ab2b1e4683d",
+      "platform_name": "MarkovScattering.Spacetime.cycleShell_eq",
+      "title": "Explicit energy and momentum readings on a biased cycle",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L149-L156",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "a4a73b39-29c1-4189-a22e-cd99482a96be"
+    },
+    {
+      "theorem_id": "113b3e65-18b6-5139-bf18-64c980f7060f",
+      "platform_name": "MarkovScattering.Spacetime.cycleShell_hyperbolic",
+      "title": "Hyperbolic coordinates of the biased-cycle energy and momentum",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L171-L174",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "5dbe4470-c5b4-49d4-b516-78cfee041691"
+    },
+    {
       "theorem_id": "4979aee9-94bb-5e12-93eb-1ab19359065c",
       "platform_name": "MarkovScattering.Spacetime.cycleShell_minkowski",
       "title": "Minkowski square of the observed shell of a biased cycle",
@@ -616,6 +688,24 @@
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
       "submission_id": "12bf2c4d-1bf5-456e-a35f-79f8c5119319"
+    },
+    {
+      "theorem_id": "da7d6127-cfd2-5adf-a283-5393fc9fe1b2",
+      "platform_name": "MarkovScattering.Spacetime.cycleShell_parametrizes",
+      "title": "The biased-cycle tilt parametrizes the entire positive-energy mass-two shell",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L223-L254",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "1ef57dac-7df6-4ca5-a37b-c31a7feed420"
+    },
+    {
+      "theorem_id": "31519fbb-7bdc-525a-be1e-3a756368f0c8",
+      "platform_name": "MarkovScattering.Spacetime.cycleWeight_positive_eigenvalue",
+      "title": "Positive eigenfunctions identify the biased-cycle energy",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L71-L89",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "20b6c2a5-f84d-478a-a55d-1ef4420f282d"
     },
     {
       "theorem_id": "cb4fd0e5-129d-5558-99b7-f71cb47a4f08",

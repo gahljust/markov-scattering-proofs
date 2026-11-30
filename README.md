@@ -1,6 +1,6 @@
 # Markov scattering and positive geometry in Lean
 
-90 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards. [All results and verification receipts](catalog/prove2me.md)
+100 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards. [All results and verification receipts](catalog/prove2me.md)
 
 * **[Planar scattering at every multiplicity](https://prove2.me/theorems/77f4cc2d-4a7e-51de-9231-58c21cf6fc21).** For every n ≥ 4 on the specified positive kinematic slice, the mean first return recovers the planar cubic scalar tree amplitude, defined independently as a sum over trees.
 * **[The Markov polytope section](https://prove2.me/theorems/b7695e4d-e952-56a6-89f3-ea30a518e34e).** Intersecting the affine word-kernel slice with the stochastic matrices gives the full closed kinematic region.

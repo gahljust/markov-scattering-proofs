@@ -1,6 +1,6 @@
 # Prove2Me research results
 
-90 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
+100 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
 
 ## Main results
 
@@ -98,7 +98,17 @@ The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5
 * [Positive two-phase axial eigenpairs above streaming lie exactly on the shell](https://prove2.me/theorems/3a7be188-2224-5e9d-908d-05754c8d05dd) · [accepted submission](https://prove2.me/submissions/6618afe2-e647-4599-8161-48a1c007a5ee)
 * [Uniform axial redraw of the reciprocal square](https://prove2.me/theorems/c7a2542b-ba7d-5f12-9240-33648ae87d43) · [accepted submission](https://prove2.me/submissions/21976305-ef4e-4e3e-a127-346375b9dcca)
 * [The two-phase axial generator realizes the positive square-root energy](https://prove2.me/theorems/c91aefa5-5d18-552e-89c4-e3dd6dbcdad5) · [accepted submission](https://prove2.me/submissions/12028898-68c3-42c7-aa27-267bf73e170c)
+* [Successive biased-cycle boosts add their parameters](https://prove2.me/theorems/f8c0d5eb-d2dd-5bb5-a670-a5f8b5ed960d) · [accepted submission](https://prove2.me/submissions/9b3e9be3-0323-4b59-a815-4d5afbf18bef)
+* [The biased-cycle boost preserves the Minkowski square](https://prove2.me/theorems/51a8ee00-ef0f-5faa-beb5-08c1994ac376) · [accepted submission](https://prove2.me/submissions/6017964a-2aab-4a55-a52c-4d8f95e59c73)
+* [Two tilts compose the biased-cycle drifts by the relativistic velocity law](https://prove2.me/theorems/479be27a-6bce-5ecc-b777-7bfd01d6ff59) · [accepted submission](https://prove2.me/submissions/279a6603-f2ad-49a1-98b2-a5e9b8cb31a5)
+* [A biased cycle reads the hyperbolic tangent of the edge tilt](https://prove2.me/theorems/a3b5e67f-3025-54e7-8680-4389736ae0a4) · [accepted submission](https://prove2.me/submissions/ffd9d6a4-7de2-4803-8bdd-6fed0bcc825f)
+* [The normalized biased-cycle kernel is doubly stochastic](https://prove2.me/theorems/33006035-b2f2-5f2f-888a-7c2d97e20e14) · [accepted submission](https://prove2.me/submissions/ce497875-d37a-43ad-b1ba-db316c7ad628)
+* [Changing the walk’s edge tilt boosts its observed energy and momentum](https://prove2.me/theorems/49cdde25-9810-5025-aeb4-dc9fc5c6d805) · [accepted submission](https://prove2.me/submissions/baa7ab6d-f87d-4615-8a13-c07637b4eb9e)
+* [Explicit energy and momentum readings on a biased cycle](https://prove2.me/theorems/0658b89f-d495-5116-9dc8-7ab2b1e4683d) · [accepted submission](https://prove2.me/submissions/a4a73b39-29c1-4189-a22e-cd99482a96be)
+* [Hyperbolic coordinates of the biased-cycle energy and momentum](https://prove2.me/theorems/113b3e65-18b6-5139-bf18-64c980f7060f) · [accepted submission](https://prove2.me/submissions/5dbe4470-c5b4-49d4-b516-78cfee041691)
 * [Minkowski square of the observed shell of a biased cycle](https://prove2.me/theorems/4979aee9-94bb-5e12-93eb-1ab19359065c) · [accepted submission](https://prove2.me/submissions/12bf2c4d-1bf5-456e-a35f-79f8c5119319)
+* [The biased-cycle tilt parametrizes the entire positive-energy mass-two shell](https://prove2.me/theorems/da7d6127-cfd2-5adf-a283-5393fc9fe1b2) · [accepted submission](https://prove2.me/submissions/1ef57dac-7df6-4ca5-a37b-c31a7feed420)
+* [Positive eigenfunctions identify the biased-cycle energy](https://prove2.me/theorems/31519fbb-7bdc-525a-be1e-3a756368f0c8) · [accepted submission](https://prove2.me/submissions/20b6c2a5-f84d-478a-a55d-1ef4420f282d)
 * [The uniform axial two-phase observer reads the future mass shell in 3+1 dimensions](https://prove2.me/theorems/cb4fd0e5-129d-5558-99b7-f71cb47a4f08) · [accepted submission](https://prove2.me/submissions/86d7d2f6-16b1-4e6d-9256-c28a4edcf768)
 * [The transition matrix determines every kinematic coordinate](https://prove2.me/theorems/058edf03-fad5-41cf-9c09-460b6ad4b4e5) · [accepted submission](https://prove2.me/submissions/43ec4a9e-d947-4aca-a788-39c56b2e176f)
 * [The ABHY region is an affine section of stochastic matrices](https://prove2.me/theorems/b7695e4d-e952-56a6-89f3-ea30a518e34e) · [accepted submission](https://prove2.me/submissions/92b9f79a-53b9-48b1-a8a7-d41019196154)

@@ -10,6 +10,13 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 
 API = "https://prove2.me/api/v1/"
 
+class APIError(RuntimeError):
+    def __init__(self, path, status, retry_after=None):
+        super().__init__(f"{path} returned HTTP {status}")
+        self.status = status
+        self.retry_after = retry_after
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
@@ -33,7 +40,7 @@ def request(path, token=None, body=None, *, content_type="application/json"):
         with build_opener(NoRedirect(), HTTPSHandler(context=tls_context())).open(req, timeout=45) as response:
             return json.load(response)
     except HTTPError as error:
-        raise RuntimeError(f"{path} returned HTTP {error.code}") from None
+        raise APIError(path, error.code, error.headers.get("Retry-After")) from None
 
 def get_access_token():
     api_key = os.environ.get("PROVE2ME_API_KEY")
