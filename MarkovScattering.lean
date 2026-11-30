@@ -8,3 +8,4 @@ import MarkovScattering.ChebyshevChamberCoefficients
 import MarkovScattering.ClockedTraceDet
 import MarkovScattering.ChebyshevChamberResidue
 import MarkovScattering.MollerSoftPencil
+import MarkovScattering.ChannelPolynomialGluing

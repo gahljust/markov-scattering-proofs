@@ -1,11 +1,15 @@
-# Planar scalar returns and four-reading identification
+# Markov scattering and positive geometry in Lean
 
-Lean proofs relating two finite Markov observation protocols to independently defined mathematical quantities.
+69 accepted proofs, 24 published definitions and 1 open theorem card in this catalog. The proof count includes one corollary contributed to an existing community card. [All results and verification receipts](catalog/prove2me.md)
 
-1. On the specified positive kinematic slice, the expected return time in trace steps is one plus the planar cubic scalar tree amplitude multiplied by the slice scale to the power n−3, for every external multiplicity n ≥ 4. The tree amplitude is defined independently by a sum over planar trees. [Theorem and hypotheses](MarkovScattering/PlanarTrace.lean)
-2. If a finite mixture with nonnegative weights and poles below one agrees with a single-pole response at 1/4, 1/2, 3/4 and 1, the two responses agree everywhere on their common domain. Every positive-weight pole equals the candidate pole. [Theorems](MarkovScattering/PositiveReturnCertificate.lean)
-
-Prove2Me published the shared definitions and accepted all three Lean proofs for the four-reading result on November 29, 2026. [Shared definitions](https://prove2.me/theorems/60c80cff-ef3c-58c6-bcd3-d3e88354ff45) · [Single-pole response](https://prove2.me/theorems/5d6b308c-1526-54b1-9603-860550a09310) · [Support identification](https://prove2.me/theorems/e6c8ea57-75e5-5554-8353-c19c1336b1ec) · [Agreement at all settings](https://prove2.me/theorems/f7191f49-be5a-5805-a1a5-86c6a3f4f0b4)
+* **[Planar scattering at every multiplicity](https://prove2.me/theorems/77f4cc2d-4a7e-51de-9231-58c21cf6fc21).** For every n ≥ 4 on the specified positive kinematic slice, the mean first return recovers the planar cubic scalar tree amplitude, defined independently as a sum over trees.
+* **[Measured particle families](https://prove2.me/theorems/016a1f9b-874a-5b4e-ba28-1b3709a6e827).** The specified charge and colour observations classify the four blocks of the finite D5 rest model under its covariance assumptions.
+* **[The 3+1-dimensional mass shell](https://prove2.me/theorems/cb4fd0e5-129d-5558-99b7-f71cb47a4f08).** For the uniform axial two-phase velocity-jump model, a positive eigenpair exists exactly on the future mass shell.
+* **[Gluing channel data](https://prove2.me/theorems/a241d6ac-89cf-56ae-b141-06a30cd284e9).** For three or more channel hyperplanes over a field with every three normals independent, polynomial restrictions fit one global numerator exactly when they agree on every pairwise intersection in the stated ideal sense.
+* **[Chebyshev chamber geometry](https://prove2.me/theorems/9304f34e-b50f-59a4-9e78-c804d65eb84e).** Two expressions for the proposed numerator agree at every supported degree. Local residue identities are also checked. A full canonical-form theorem would additionally identify and orient each chamber boundary.
+* **[Two-loop photon-exchange ordering](https://prove2.me/theorems/2c15f237-64f6-5a43-b0fa-354dd0eca405).** For a relabeling-invariant evaluation, the pure three-photon exchange sum for two distinguishable charged lines reduces to six relative orders. A full two-loop Møller spin amplitude also needs the other diagrams, identical-electron exchange and spin projection.
+* **[Møller soft-bin correction](https://prove2.me/theorems/7ce5a1d3-c29f-58f2-880a-6ad480681b17).** Under a common leading soft reweighting, a pairwise expression gives the surviving asymmetry coefficient in a finite bin.
+* **[A regulated loop example](https://prove2.me/theorems/4d34f092-fbae-51b5-a896-150b190a73ea).** In the four-dimensional massive Euclidean scalar bubble, subtracting the zero-external-momentum integrand makes the difference absolutely integrable.
 
 The [original Lean 4.24 library](original-lean-4.24/) contains all 353 research modules with the original Lake lockfile. The [catalog](catalog/) indexes the 2,658 named theorem candidates and the written and computational work across the four projects. A catalog entry records available material and carries no Prove2Me verdict.
 

@@ -1,0 +1,825 @@
+{
+  "entries": [
+    {
+      "theorem_id": "81c34601-b19a-4c9b-a5ca-78b25d7b8b26",
+      "platform_name": "AssocRealizations.SantosClass.lemma_2_2",
+      "title": "Lemma 2.2 — automorphisms of the associahedron are polygon symmetries",
+      "source": "Ceballos, Santos and Ziegler, Many non-equivalent realizations of the associahedron, arXiv:1109.5544v2, p. 6, Lemma 2.2",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "b79312cc-5ba5-479e-ab85-d2eb65ab4148"
+    },
+    {
+      "theorem_id": "ec760351-b67a-458a-935f-d09c032839ac",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.W_pos",
+      "title": "Positivity of the finite-mass Møller angular denominator",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L79-L90",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "eded248c-eaf1-40e7-815f-c8fbf7b503a4"
+    },
+    {
+      "theorem_id": "3974d702-ee50-56e5-bed7-e179f2a6fab3",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.asym_pi_sub",
+      "title": "Reflection reverses the leading beam-normal Møller asymmetry",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L113-L114",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "d6f37304-abcc-4f59-aeed-887829a54453"
+    },
+    {
+      "theorem_id": "02ff888d-c153-45f0-8746-1a078bf1c1d6",
+      "platform_name": "MarkovScattering.ChebyshevChamber.fourNeighborSine",
+      "title": "Four-neighbor sine factor in a Chebyshev chamber expansion",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/1c4f2600b239a3ece4ffc420829539d973aacb93/MarkovScattering/ChebyshevChamberStencil.lean#L6-L12",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "007a1fc9-470b-4c95-8b46-5bfbc7d4c96b"
+    },
+    {
+      "theorem_id": "9304f34e-b50f-59a4-9e78-c804d65eb84e",
+      "platform_name": "MarkovScattering.ChebyshevChamber.neighborNumerator_eq_spectralNumerator",
+      "title": "The two numerator formulas for consecutive Chebyshev chambers agree",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0acd4c63359c500d2f4025db16610e1507165367/MarkovScattering/ChebyshevChamberCoefficients.lean#L182-L205",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "3e56316d-d185-4a53-b9cb-9111a97c09d1"
+    },
+    {
+      "theorem_id": "1463522b-7594-4fed-ae59-574edf543b72",
+      "platform_name": "MarkovScattering.ChebyshevChamber.normalizedAngleDensity_eq_sine_quotient",
+      "title": "The Chebyshev normalization density is a single sine quotient",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0a613ca9ffe9ac5353c9338115bc09c7c380f6f1/MarkovScattering/ChebyshevChamberResidue.lean#L28-L70",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "431a8aa7-d3c8-420b-b866-c992348f740a"
+    },
+    {
+      "theorem_id": "9de94809-1291-5b2d-8c85-71ad8427616f",
+      "platform_name": "MarkovScattering.ChebyshevChamber.normalizedAngleDensity_residue_limit",
+      "title": "The angular residue coefficient of a consecutive Chebyshev numerator",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0a613ca9ffe9ac5353c9338115bc09c7c380f6f1/MarkovScattering/ChebyshevChamberResidue.lean#L86-L126",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "1d162d7e-5207-474c-a530-6372bfe0475f"
+    },
+    {
+      "theorem_id": "16cc3fab-a985-5567-ab2c-f7a315b67e95",
+      "platform_name": "MarkovScattering.ChebyshevChamber.spectralNumerator_normalized_residue",
+      "title": "Normalized residues of the consecutive Chebyshev chamber numerator",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0a613ca9ffe9ac5353c9338115bc09c7c380f6f1/MarkovScattering/ChebyshevChamberResidue.lean#L128-L153",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "d4da1200-88bc-4895-af7e-e1f4e68321aa"
+    },
+    {
+      "theorem_id": "db891e3b-d577-5ca3-8612-7ab6579a0d76",
+      "platform_name": "MarkovScattering.ChebyshevChamber.sum_interiorNeighbors_sineMode",
+      "title": "The sine multiplier on the bounded checkerboard grid",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0acd4c63359c500d2f4025db16610e1507165367/MarkovScattering/ChebyshevChamberCoefficients.lean#L107-L145",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "87bb7e3b-f291-4488-b551-88f832b20413"
+    },
+    {
+      "theorem_id": "89823151-6c7e-5a19-8956-9000a4adca0e",
+      "platform_name": "MarkovScattering.ClockedTrace.determinant",
+      "title": "Clocked stochastic trace factors the block determinant",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0acd4c63359c500d2f4025db16610e1507165367/MarkovScattering/ClockedTraceDet.lean#L5-L18",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "c6c427a8-c834-49fb-80b3-46e1087cbf55"
+    },
+    {
+      "theorem_id": "ae44aaf4-1b17-5e6c-a0ab-cc9fa467b2bb",
+      "platform_name": "MarkovScattering.FiniteReturn.RootedChain.expectedFirstReturn_eq",
+      "title": "Mean first return equals total stationary mass divided by root mass",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FirstReturn.lean#L100-L122",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "cc94d90e-f919-4aad-aa2f-75fb417a6e15"
+    },
+    {
+      "theorem_id": "bf15b47e-7895-5be2-a148-2c29ff85267d",
+      "platform_name": "MarkovScattering.FiniteReturn.RootedChain.firstReturnMass_hasSum",
+      "title": "The finite rooted chain returns almost surely",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FirstReturn.lean#L55-L68",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "9c0bfa6f-6b87-4d47-9ee8-b7abbf457541"
+    },
+    {
+      "theorem_id": "fb81838b-a7fb-4641-b30e-d9b3f181c0ec",
+      "platform_name": "MarkovScattering.FiniteReturn.RootedChain.survival_hasSum",
+      "title": "Sum of survival probabilities in a finite rooted chain",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FirstReturn.lean#L44-L50",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "6bac236e-575c-474d-96d1-b87ebfa4cec6"
+    },
+    {
+      "theorem_id": "46f50087-c0ce-5aa1-9ab5-310f3f85a23c",
+      "platform_name": "MarkovScattering.FiniteReturn.RootedChain.trace_expectedFirstReturn",
+      "title": "Mean first return in the finite trace chain",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FirstReturn.lean#L124-L127",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "8bd9b36e-be46-4d30-a03c-6277d50fe488"
+    },
+    {
+      "theorem_id": "a6311abb-516f-56c7-a7b8-5f5495aff6bd",
+      "platform_name": "MarkovScattering.FiniteReturn.RootedChain.trace_meanVisits",
+      "title": "Visits in the finite first-hit trace",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/TraceKernel.lean#L221-L226",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "f5689c6c-6be8-407e-984f-7047bb775fcc"
+    },
+    {
+      "theorem_id": "99b89f1e-ace3-589c-9098-381255a5b1cb",
+      "platform_name": "MarkovScattering.FiniteReturn.hasSum_beforeReturn",
+      "title": "Occupation before first return is the stationary mass ratio",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FiniteReturn.lean#L127-L147",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "ec5b8f05-7dd7-49ac-a469-2291f85b3afe"
+    },
+    {
+      "theorem_id": "4d903ef2-e367-5e86-8102-6057e52210bc",
+      "platform_name": "MarkovScattering.FiniteReturn.meanVisits_eq",
+      "title": "Stationary window mass gives finite excursion visits",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FiniteReturn.lean#L155-L163",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "f7e33b16-378c-451a-8cd7-f640a3efee99"
+    },
+    {
+      "theorem_id": "55725f5c-6bee-5b0d-9197-d4c765c88976",
+      "platform_name": "MarkovScattering.FiniteReturn.tendsto_killed_stationary",
+      "title": "Killed stationary mass tends to zero when the root is reachable",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FiniteReturn.lean#L69-L109",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "c3a1adae-95b5-43f2-b91e-d31d4ba3d3e8"
+    },
+    {
+      "theorem_id": "3965d013-d8a1-5150-976b-1fae7b4a7c27",
+      "platform_name": "MarkovScattering.GraphMomentum.Polygon.bubble4_not_integrable",
+      "title": "Ultraviolet divergence of the massive Euclidean scalar bubble in four dimensions",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/GraphMomentumBubbleDivergence.lean#L61-L88",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "79e9788b-6976-4d79-8014-613cbccb1bcb"
+    },
+    {
+      "theorem_id": "4d34f092-fbae-51b5-a896-150b190a73ea",
+      "platform_name": "MarkovScattering.GraphMomentum.Polygon.bubbleMomentumDifference_integrable",
+      "title": "Zero-momentum subtraction makes the massive 4D scalar bubble integrable",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/GraphMomentumBubbleMomentumSubtraction.lean#L87-L131",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "a81be020-5a84-48c7-87bf-96a68621f397"
+    },
+    {
+      "theorem_id": "3d96ca89-7ccf-56ff-9e8a-a7da3a7bb1f0",
+      "platform_name": "MarkovScattering.GraphMomentum.Polygon.bubbleMomentumDifference_resolvent",
+      "title": "Resolvent identity for momentum subtraction of a scalar bubble",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/GraphMomentumBubbleMomentumSubtraction.lean#L22-L40",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "dc84e3a1-3bd8-433e-80f0-a21d07787d8c"
+    },
+    {
+      "theorem_id": "63ca0611-7e5f-5701-982c-e23389d4818a",
+      "platform_name": "MarkovScattering.Halohedron.fractionalTokenAllocation",
+      "title": "Fractional token allocation for a graph cubeahedron",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0a613ca9ffe9ac5353c9338115bc09c7c380f6f1/catalog/open-goals/HalohedronAllocation.lean#L9-L17",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Open"
+    },
+    {
+      "theorem_id": "b918cf0d-895a-5949-9e1d-59b765baccd1",
+      "platform_name": "MarkovScattering.MollerChain.nonneg_iff",
+      "title": "Exact nonnegativity domain of the three-state Møller kernel",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/MollerChain.lean#L69-L99",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "174ad7e7-2e8a-42ca-a03d-32bb7f8b6064"
+    },
+    {
+      "theorem_id": "d293c3c8-d783-5fd0-bf21-1f89a7cade2e",
+      "platform_name": "MarkovScattering.MollerChain.physical",
+      "title": "Stochastic kernel and excess return factor at physical massless Møller kinematics",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/MollerChain.lean#L181-L189",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "852a0590-61f2-47b4-b5d0-68ed5590d98c"
+    },
+    {
+      "theorem_id": "e6c24482-17f7-590e-aa8d-ec916117ee47",
+      "platform_name": "MarkovScattering.MollerMassive.quoted_eq_spinSum",
+      "title": "Agreement with the massive Møller center-of-mass spin average",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/MollerMassive.lean#L185-L211",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "cf5a8af7-4e1a-4a51-be92-a36bf5e6566f"
+    },
+    {
+      "theorem_id": "bc3113d0-9699-5549-9656-7d84e5965f36",
+      "platform_name": "MarkovScattering.MollerMassive.spinSum_eq",
+      "title": "Spin average of the sixteen supplied massive Møller amplitudes",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/MollerMassive.lean#L137-L163",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "2dea2d97-296e-4d51-af3f-23ec3f3ec434"
+    },
+    {
+      "theorem_id": "7ce5a1d3-c29f-58f2-880a-6ad480681b17",
+      "platform_name": "MarkovScattering.MollerSoft.binPairDifferences",
+      "title": "Pairwise formula for the soft slope of a binned spin asymmetry",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/MarkovScattering/MollerSoftBin.lean#L20-L34",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "eae774da-e460-4c88-9d9c-8393fbd7ddfd"
+    },
+    {
+      "theorem_id": "079e90e9-7788-53ab-8c0b-863cdd40e6cb",
+      "platform_name": "MarkovScattering.MollerSoft.fixedPointCancellation",
+      "title": "Common soft logarithm cancels at fixed hard kinematics",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/MarkovScattering/MollerSoftBin.lean#L13-L16",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "27055a49-f736-47da-8e95-9a82650323bd"
+    },
+    {
+      "theorem_id": "5ff78c01-3787-40a7-891b-b38e77bb0b7e",
+      "platform_name": "MarkovScattering.MollerSoft.pencil_roots",
+      "title": "Three positive roots of the soft-radiation direction pencil",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0a613ca9ffe9ac5353c9338115bc09c7c380f6f1/MarkovScattering/MollerSoftPencil.lean#L8-L36",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "c5a60b66-b376-4eda-9a10-dc6ff8b71c0d"
+    },
+    {
+      "theorem_id": "08808308-f005-58fd-89c9-112607a201cc",
+      "platform_name": "MarkovScattering.ParticleRootMass.Classification.colour_orbits",
+      "title": "Four colour orbits among the D5 doublet ports",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleRootMassClassification.lean#L39-L39",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "287da8ad-5a42-4045-b494-d45758dee0b2"
+    },
+    {
+      "theorem_id": "016a1f9b-874a-5b4e-ba28-1b3709a6e827",
+      "platform_name": "MarkovScattering.ParticleRootMass.Classification.four_blocks_iff",
+      "title": "Four family blocks classify the charge- and colour-equivariant D5 rest operator",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleRootMassClassification.lean#L84-L104",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "6df22dca-e3ae-442b-a7a0-b6c2e0f3170e"
+    },
+    {
+      "theorem_id": "ad1866b5-3ac7-58b8-b7f8-fb9d0d65aee6",
+      "platform_name": "MarkovScattering.ParticleRootMass.Classification.readings_separate",
+      "title": "Electric and diagonal colour readings separate all D5 doublet ports",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleRootMassClassification.lean#L24-L24",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "45ae6397-315a-4997-835a-3d515770c91d"
+    },
+    {
+      "theorem_id": "a8dd7bda-7d9e-5e28-a696-a5e96ce2da4f",
+      "platform_name": "MarkovScattering.ParticleRootMass.Classification.weak_blind_iff",
+      "title": "Weak-reflection invariance reduces four D5 family blocks to two",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleRootMassClassification.lean#L120-L130",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "eb97ad09-244a-40d9-9949-18173b70cab9"
+    },
+    {
+      "theorem_id": "b1f89a38-f249-57a2-a54c-529874c3d7b2",
+      "platform_name": "MarkovScattering.ParticleSpecies.compression_square_eq_iff_invariant",
+      "title": "Two-insertion closure characterizes an invariant measured subspace",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleSpeciesSameMode.lean#L61-L67",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "99f01b96-1dca-4602-bc8e-9ccda1ee605f"
+    },
+    {
+      "theorem_id": "292cccb4-afce-5aa2-b7f4-eb4b888f0a81",
+      "platform_name": "MarkovScattering.ParticleSpecies.compression_square_gap",
+      "title": "Two-insertion measurements quantify loss from a measured subspace",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleSpeciesSameMode.lean#L31-L56",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "8211b0e8-06ed-4ef8-8576-96ca7c586d64"
+    },
+    {
+      "theorem_id": "3ba90c41-a3c9-43f9-b7e2-0e8f58601e33",
+      "platform_name": "MarkovScattering.PhotonExchangeOrders.exchange_integrand_eq_relabel_sum",
+      "title": "Regroup the two-line photon exchange integrand by relative order",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/814c735e5e3e5c4ca4d0d8c07230971078a4c100/MarkovScattering/PhotonExchangeOrders.lean#L44-L60",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "eb54bdd6-0d84-4e0e-b7b7-2ca6d7d170ca"
+    },
+    {
+      "theorem_id": "1922298b-34c4-52f4-9da2-b0d00efa478c",
+      "platform_name": "MarkovScattering.PhotonExchangeOrders.normalized_exchange_sum_eq_relative_orders",
+      "title": "Factorial normalization reduces photon exchange to relative orders",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/814c735e5e3e5c4ca4d0d8c07230971078a4c100/MarkovScattering/PhotonExchangeOrders.lean#L62-L77",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "d0f08050-326e-4107-9e5e-b76528394771"
+    },
+    {
+      "theorem_id": "2c15f237-64f6-5a43-b0fa-354dd0eca405",
+      "platform_name": "MarkovScattering.PhotonExchangeOrders.three_photon_exchange_six_orders",
+      "title": "Six relative orderings for three-photon exchange",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/814c735e5e3e5c4ca4d0d8c07230971078a4c100/MarkovScattering/PhotonExchangeOrders.lean#L79-L85",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "06da1e4b-0b2c-4ea5-bdc7-5bf28bd114f6"
+    },
+    {
+      "theorem_id": "2cdb10a9-df16-4891-95d0-e9aa03bdce89",
+      "platform_name": "MarkovScattering.PhotonExchangeOrders.two_line_cut_momentum",
+      "title": "Cut momentum is conserved with the signed sum of crossing photons",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/814c735e5e3e5c4ca4d0d8c07230971078a4c100/MarkovScattering/PhotonExchangeOrders.lean#L103-L116",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "512458d4-a5e8-4c09-8c92-2c4e8a5b5705"
+    },
+    {
+      "theorem_id": "e54af5e6-6519-54d6-bd64-d3f634ea265b",
+      "platform_name": "MarkovScattering.PhotonExchangeOrders.union_slack_eq_cut_slack_add_shifted_slack",
+      "title": "Matter-line cut invariants under a momentum shift",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/814c735e5e3e5c4ca4d0d8c07230971078a4c100/MarkovScattering/PhotonExchangeOrders.lean#L89-L101",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "d6574340-77cb-40e2-a206-7ddb4b0428ea"
+    },
+    {
+      "theorem_id": "5d6b308c-1526-54b1-9603-860550a09310",
+      "platform_name": "MarkovScattering.PositiveReturnCertificate.probe_mode",
+      "title": "Four-setting response of a single pole",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/PositiveReturnCertificate.lean#L49-L67",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "067db301-fb98-416a-870f-2cdd328e4ba5"
+    },
+    {
+      "theorem_id": "f7191f49-be5a-5805-a1a5-86c6a3f4f0b4",
+      "platform_name": "MarkovScattering.PositiveReturnCertificate.same_all_readings_of_four",
+      "title": "Four positive readings determine a single-mode response everywhere",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/PositiveReturnCertificate.lean#L97-L131",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "bdc5e955-1cd2-4663-880e-6efdce65c2be"
+    },
+    {
+      "theorem_id": "e6c8ea57-75e5-5554-8353-c19c1336b1ec",
+      "platform_name": "MarkovScattering.PositiveReturnCertificate.supported_at_of_probe_zero",
+      "title": "A zero four-setting probe identifies every positive-weight pole",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/PositiveReturnCertificate.lean#L77-L95",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "a942bd9e-48b3-4234-8217-3fded9ec6580"
+    },
+    {
+      "theorem_id": "0b686f67-67ef-5a81-891b-6896ddac5b3f",
+      "platform_name": "MarkovScattering.ScalarBubble.line_integrable",
+      "title": "The positive-energy Euclidean line factor is integrable",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ScalarBubble.lean#L21-L24",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "f5b1f7a2-7ca2-4e62-894e-cd95df849885"
+    },
+    {
+      "theorem_id": "d01a7810-22fd-563e-81d6-af98e4293908",
+      "platform_name": "MarkovScattering.ScalarBubble.line_integral",
+      "title": "Integral of a positive-energy Euclidean line factor",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ScalarBubble.lean#L26-L30",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "d5709702-fb1e-4286-8eeb-b7dd22058150"
+    },
+    {
+      "theorem_id": "e9478427-1e87-5408-9f35-1fece0b00afb",
+      "platform_name": "MarkovScattering.ScalarBubble.loop_integral_eq",
+      "title": "Exact scalar Euclidean bubble at zero external energy",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ScalarBubble.lean#L77-L86",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "b21512e8-2820-40f6-aa0e-8438eb293607"
+    },
+    {
+      "theorem_id": "a241d6ac-89cf-56ae-b141-06a30cd284e9",
+      "platform_name": "MarkovScattering.Sewing.pairwise_channel_compatibility",
+      "title": "Gluing polynomial data across a linear channel arrangement",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0a613ca9ffe9ac5353c9338115bc09c7c380f6f1/catalog/open-goals/ChannelPolynomialGluing.lean#L8-L18",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "25eef582-a52a-4a88-87c3-0cac7d654770"
+    },
+    {
+      "theorem_id": "67b2a00c-d8bf-46ad-9f1a-a5cc656d1ae7",
+      "platform_name": "MarkovScattering.Spacetime.axialDoppler_pos",
+      "title": "Positive axial streaming denominator",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeVelocityJump.lean#L37-L45",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "d16676d5-bfd4-4db9-87b7-ea1fe48e61aa"
+    },
+    {
+      "theorem_id": "ce467912-b6ad-5049-99aa-bef8d2723474",
+      "platform_name": "MarkovScattering.Spacetime.axialEigenfunction_isPositive",
+      "title": "Explicit positive two-phase axial eigenfunction on the shell",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeVelocityJump.lean#L85-L101",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "74918313-417d-42ab-8889-70fee43627dd"
+    },
+    {
+      "theorem_id": "a191b7e6-fa2e-5475-8bd7-0b8684780078",
+      "platform_name": "MarkovScattering.Spacetime.axialPositiveEigenpair_above_streaming",
+      "title": "Positivity of the phase functions forces energy above axial streaming",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeVelocityJump.lean#L158-L169",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "3118a45d-ea32-4c97-8393-71701b0da35c"
+    },
+    {
+      "theorem_id": "6628a0f0-f024-44bd-a8e2-057044377a74",
+      "platform_name": "MarkovScattering.Spacetime.axialPositiveEigenpair_iff_minkowski",
+      "title": "The positive axial branch equals the future energy shell",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeVelocityJump.lean#L172-L184",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "484c75e1-a10e-403c-8a9c-32be4fb0a538"
+    },
+    {
+      "theorem_id": "3a7be188-2224-5e9d-908d-05754c8d05dd",
+      "platform_name": "MarkovScattering.Spacetime.axialPositiveEigenpair_iff_minkowski_of_above_streaming",
+      "title": "Positive two-phase axial eigenpairs above streaming lie exactly on the shell",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeVelocityJump.lean#L105-L154",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "6618afe2-e647-4599-8161-48a1c007a5ee"
+    },
+    {
+      "theorem_id": "c7a2542b-ba7d-5f12-9240-33648ae87d43",
+      "platform_name": "MarkovScattering.Spacetime.axialRedraw_reciprocal_square",
+      "title": "Uniform axial redraw of the reciprocal square",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeVelocityJump.lean#L47-L72",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "21976305-ef4e-4e3e-a127-346375b9dcca"
+    },
+    {
+      "theorem_id": "c91aefa5-5d18-552e-89c4-e3dd6dbcdad5",
+      "platform_name": "MarkovScattering.Spacetime.axialVelocityJump_shell",
+      "title": "The two-phase axial generator realizes the positive square-root energy",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeVelocityJump.lean#L186-L198",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "12028898-68c3-42c7-aa27-267bf73e170c"
+    },
+    {
+      "theorem_id": "4979aee9-94bb-5e12-93eb-1ab19359065c",
+      "platform_name": "MarkovScattering.Spacetime.cycleShell_minkowski",
+      "title": "Minkowski square of the observed shell of a biased cycle",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L177-L184",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "12bf2c4d-1bf5-456e-a35f-79f8c5119319"
+    },
+    {
+      "theorem_id": "cb4fd0e5-129d-5558-99b7-f71cb47a4f08",
+      "platform_name": "MarkovScattering.Spacetime.velocityJump_iff_future_shell",
+      "title": "The uniform axial two-phase observer reads the future mass shell in 3+1 dimensions",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeLorentz.lean#L38-L44",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "86d7d2f6-16b1-4e6d-9256-c28a4edcf768"
+    },
+    {
+      "theorem_id": "c6fd7b1b-b806-5d9f-b259-41044a7a4b4a",
+      "platform_name": "MarkovScattering.WordPlanarTrees.mem_trees",
+      "title": "The recursive tree enumeration lists exactly the ordered trees",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordPlanarTrees.lean#L139-L174",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "8f18e94c-afa1-4f44-a003-19cb961499cf"
+    },
+    {
+      "theorem_id": "62159e8c-0948-55a2-b87b-8dcc36101df8",
+      "platform_name": "MarkovScattering.WordPlanarTrees.orderSum_eq_branchSum",
+      "title": "The weighted order sum equals the weighted planar branch sum",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordPlanarTrees.lean#L275-L299",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "2abdd436-21f1-497f-b72a-acc639a04b18"
+    },
+    {
+      "theorem_id": "57b2235c-79d4-5b0b-a5f4-5c6acc7c0c2d",
+      "platform_name": "MarkovScattering.WordPlanarTrees.rootOrderSum_eq_amplitude",
+      "title": "The root-order sum equals the planar tree amplitude",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordPlanarTrees.lean#L301-L323",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "8a58fb93-c836-48ee-8e49-b2e20c28da2c"
+    },
+    {
+      "theorem_id": "ab434bc0-08e6-4373-bdb1-078d9bd728b0",
+      "platform_name": "MarkovScattering.filters_of_orders",
+      "title": "Filtering an interleaving recovers its two disjoint orders",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/Interleavings.lean#L118-L131",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "4d36bd74-7dbf-4ce7-843a-0a52a71fb36a"
+    },
+    {
+      "theorem_id": "10ba2258-db5f-56f3-be72-e5f509e1c49c",
+      "platform_name": "MarkovScattering.orderSum_delete",
+      "title": "Delete the first label to factor a weighted order sum",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/Orderings.lean#L94-L107",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "73441c3e-1ddb-47f3-80ae-e3f8a71e83db"
+    },
+    {
+      "theorem_id": "a89b101f-d0e1-445b-a23f-f4f74605d87e",
+      "platform_name": "MarkovScattering.orderSum_union_of_separated",
+      "title": "Weighted order sums multiply on separated vertex sets",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/GraphRecursion.lean#L45-L67",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "e61cbc27-a5b9-4cf4-ab07-76623ef9b4ab"
+    },
+    {
+      "theorem_id": "d9d368a7-5a16-552e-a188-3b79dfd0e388",
+      "platform_name": "MarkovScattering.orders_union_eq",
+      "title": "Orders of a disjoint union are interleavings of the component orders",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/Interleavings.lean#L133-L174",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "0e4ffd99-45d2-4d53-8188-907eac3aea8c"
+    },
+    {
+      "theorem_id": "77f4cc2d-4a7e-51de-9231-58c21cf6fc21",
+      "platform_name": "MarkovScattering.planar_trace_return_eq_tree_amplitude",
+      "title": "Planar scalar tree amplitudes from mean first returns",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/PlanarTrace.lean#L52-L62",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "edcb0c71-b6d8-4163-a266-a1bdc6e7ce88"
+    },
+    {
+      "theorem_id": "2e29f63a-ae3a-4ec4-9d72-3030462ef867",
+      "platform_name": "MarkovScattering.shuffleWeight_eq_prefixProducts",
+      "title": "The two-sequence shuffle recurrence factors into reciprocal products",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/Shuffle.lean#L58-L84",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "8ada286f-1d1e-4ec8-a683-3e1a67c10484"
+    },
+    {
+      "theorem_id": "b7f7f187-7d83-4f7c-b901-0f5694becd7b",
+      "platform_name": "MarkovScattering.sum_orders_interleavings",
+      "title": "Decompose a sum over orders into sums over interleavings",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/Interleavings.lean#L176-L190",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "640fb875-7391-4275-ac61-da50007cb188"
+    },
+    {
+      "theorem_id": "2ba4c9e1-4e59-57eb-98db-591b070ce0e6",
+      "platform_name": "MarkovScattering.sum_shuffles_orderWeight",
+      "title": "Weighted interleavings factor for additive denominators",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/ShuffleOrders.lean#L84-L130",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "d6cbc730-55b2-428a-820f-80740515113c"
+    },
+    {
+      "theorem_id": "a60974df-a003-4519-8d1a-c0177e6fd8c7",
+      "platform_name": "MarkovScattering.wordTraceReturn_eq",
+      "title": "The empty-word trace return is the stationary window order sum",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/PlanarTrace.lean#L40-L45",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "9908c566-62b5-4fac-ab00-ef2b7e214e63"
+    },
+    {
+      "theorem_id": "a392e80e-ae34-59c6-8364-431cdf3905e1",
+      "platform_name": "MarkovScatteringPlanar_Components",
+      "title": "Planar scattering definitions and support in Components",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/Components.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "c302d648-24cf-5426-8592-2c0bf13c1fb3",
+      "platform_name": "MarkovScatteringPlanar_FiniteReturn",
+      "title": "Planar scattering definitions and support in FiniteReturn",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FiniteReturn.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "14ac4dc6-b4db-407c-852e-ca0609e68ff6",
+      "platform_name": "MarkovScatteringPlanar_FirstReturn",
+      "title": "Planar scattering definitions and support in FirstReturn",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FirstReturn.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "6511be5a-d2e9-44c0-861a-4f6beb81d957",
+      "platform_name": "MarkovScatteringPlanar_GraphRecursion",
+      "title": "Planar scattering definitions and support in GraphRecursion",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/GraphRecursion.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "f6092a4b-ff11-559d-8069-edcdabb9ca5b",
+      "platform_name": "MarkovScatteringPlanar_Interleavings",
+      "title": "Planar scattering definitions and support in Interleavings",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/Interleavings.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "d6112b55-4545-5f98-add0-972263016d03",
+      "platform_name": "MarkovScatteringPlanar_Orderings",
+      "title": "Planar scattering definitions and support in Orderings",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/Orderings.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "cb68b32b-b9dc-5fea-bf63-4714a578d645",
+      "platform_name": "MarkovScatteringPlanar_PlanarTrace",
+      "title": "Planar scattering definitions and support in PlanarTrace",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/PlanarTrace.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "27e11c72-ca59-50f2-bb9c-1dacc98a6a86",
+      "platform_name": "MarkovScatteringPlanar_Shuffle",
+      "title": "Planar scattering definitions and support in Shuffle",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/Shuffle.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "eb081412-4864-56de-ada6-3c42ee1b4a9f",
+      "platform_name": "MarkovScatteringPlanar_TraceKernel",
+      "title": "Planar scattering definitions and support in TraceKernel",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/TraceKernel.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "02fa9975-2b72-4e58-a442-f32d3fee12a6",
+      "platform_name": "MarkovScatteringPlanar_WordChain",
+      "title": "Planar scattering definitions and support in WordChain",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordChain.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "59ca8f4a-af6e-573a-8fc4-b1162194dfd3",
+      "platform_name": "MarkovScatteringPlanar_WordGeometry",
+      "title": "Planar scattering definitions and support in WordGeometry",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordGeometry.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "45af170f-c88d-4f7e-8aff-fbd0ec3d73cf",
+      "platform_name": "MarkovScatteringPlanar_WordPlanarTrees",
+      "title": "Planar scattering definitions and support in WordPlanarTrees",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordPlanarTrees.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "34e7fe38-0ec3-46c0-8222-0a48140a7351",
+      "platform_name": "MarkovScattering_AxialVelocityJumpShell",
+      "title": "Two-phase uniform axial velocity-jump observer in an energy–momentum chart",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeVelocityJump.lean#L22-L83 and https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeLorentz.lean#L17-L35",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "b11d33cb-04f1-5524-8fb3-43a000203437",
+      "platform_name": "MarkovScattering_BeamNormal",
+      "title": "Leading beam-normal Møller response at finite mass",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L23-L61",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "ec8f2b86-d55a-5d09-8324-adb58448eddb",
+      "platform_name": "MarkovScattering_BiasedCycle",
+      "title": "Edge weights, displacement and shell for a tilted finite cycle",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L21-L161",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "4cc8286e-e390-5975-9d54-006b22ceae58",
+      "platform_name": "MarkovScattering_ChebyshevChamberCoefficients",
+      "title": "Neighbor and sine-mode Chebyshev chamber numerators",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0acd4c63359c500d2f4025db16610e1507165367/MarkovScattering/ChebyshevChamberCoefficients.lean#L26-L73",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "cbc54fac-9631-57ba-be00-7ebbe27b19cb",
+      "platform_name": "MarkovScattering_ChebyshevChamberResidue",
+      "title": "Chebyshev angular normalization density",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/0a613ca9ffe9ac5353c9338115bc09c7c380f6f1/MarkovScattering/ChebyshevChamberResidue.lean#L22-L26",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "7802a05f-d143-5048-9a40-9bcc805f5c9f",
+      "platform_name": "MarkovScattering_D5RestClassification",
+      "title": "D5 weak-doublet ports, charge readings, and family rest blocks",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ParticleRootMassClassification.lean#L15-L56. Supporting port definitions are in ParticleD5.lean, ParticlePhoton.lean, ParticleRootMassPorts.lean, and ParticleRootMassMarked.lean at the same commit.",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "3f81e88d-6aa9-5342-b42e-d752e8a22160",
+      "platform_name": "MarkovScattering_ExcursionWindow",
+      "title": "Visits to a finite window before positive return",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/FiniteReturn.lean#L152-L153",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "a91613c3-b43c-5646-9313-e67e9a87fb82",
+      "platform_name": "MarkovScattering_MollerHelicityTable",
+      "title": "Massive Møller helicity table and center-of-mass spin average",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/MollerMassive.lean#L16-L181",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "33b33a45-d48c-57a0-8928-e199ab2b64e7",
+      "platform_name": "MarkovScattering_MollerKernel",
+      "title": "Three-state kernel for a massless Møller return measurement",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/MollerChain.lean#L20-L49",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "db1b289f-61c7-5cd8-9ae0-1e0da7df82ca",
+      "platform_name": "MarkovScattering_MomentumSubtractedBubble",
+      "title": "Four-dimensional Euclidean bubble with zero-momentum subtraction",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/GraphMomentumBubbleMomentumSubtraction.lean#L11-L20",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "60c80cff-ef3c-58c6-bcd3-d3e88354ff45",
+      "platform_name": "MarkovScattering_PositiveReturnCertificate",
+      "title": "Four-setting probe of a finite return spectrum",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/PositiveReturnCertificate.lean#L16-L25",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "d3ed014b-6560-4ac0-b1d3-7499b518d5ae",
+      "platform_name": "MarkovScattering_ScalarBubbleIntegral",
+      "title": "Zero-external-energy scalar Euclidean bubble",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ScalarBubble.lean#L11-L32",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "f021418b-3bd5-55c4-830d-4797e900d08c",
+      "platform_name": "ReturnMomentRegion.moment_bounds",
+      "title": "Bounds on the first two moments of a finite distribution on an interval",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/ec71fe062444f6c25c99e01c0ee76bd7bc171ac8/MarkovScattering/ReturnMomentRegion.lean#L13-L28",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "b26eba9d-fccd-43dd-8e0a-7b1ea00f6f41"
+    },
+    {
+      "theorem_id": "f85641e2-40e1-46b7-b9c2-eb17143bbf07",
+      "platform_name": "ReturnMomentRegion.three_atom_realization",
+      "title": "Every point of the interval moment region has a three-atom realization",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/ec71fe062444f6c25c99e01c0ee76bd7bc171ac8/MarkovScattering/ReturnMomentRegion.lean#L31-L62",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "457a2e2b-cc34-47d0-8e5c-79ea0f401501"
+    }
+  ]
+}
