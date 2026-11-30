@@ -1,0 +1,189 @@
+{
+  "repository": "gahljust/markov-scattering-proofs",
+  "commit": "18240441a036a321cbd5009628ec1ff3f990ac4f",
+  "source_root": "original-lean-4.24",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    {
+      "module": "ChargedSpectrumFrame",
+      "path": "MarkovScattering/ChargedSpectrumFrame.lean",
+      "public_sha256": "e819bf3741cf50c9c0636656a339e27fc6c544b5371a20c2a5f5e755de6e75fe",
+      "port_sha256": "e819bf3741cf50c9c0636656a339e27fc6c544b5371a20c2a5f5e755de6e75fe"
+    },
+    {
+      "module": "Orderings",
+      "path": "MarkovScattering/Orderings.lean",
+      "public_sha256": "c6ed7b3e661467b4cad5c02770cadd37915aed63a7c0af65ffcfab190becc712",
+      "port_sha256": "c8c68806b950c361388370c2bcdf1023e851a9ca3d72a4379940a4aec412a74e"
+    },
+    {
+      "module": "WordChain",
+      "path": "MarkovScattering/WordChain.lean",
+      "public_sha256": "38ae1e54b3aca2147e79d8eb92d3c9620279a6c973840bb8ced86de5979ed09a",
+      "port_sha256": "236dbb5c5b8c1547c88327f2e7714c523c4795b392f8bc9c82bc9e65656da6f8"
+    },
+    {
+      "module": "Components",
+      "path": "MarkovScattering/Components.lean",
+      "public_sha256": "fa8672d243b96fce77cd9895af60ae19f84ee2f4bc393d4a17b9e73deb146d74",
+      "port_sha256": "fa8672d243b96fce77cd9895af60ae19f84ee2f4bc393d4a17b9e73deb146d74"
+    },
+    {
+      "module": "Interleavings",
+      "path": "MarkovScattering/Interleavings.lean",
+      "public_sha256": "6bea27aca3334f1fe18eebff5d8add241409347685665dcdd9920505d425326c",
+      "port_sha256": "cbbe0248f3a198784cff099e203dc38c8584fa6308cc02fd3655539b006a8335"
+    },
+    {
+      "module": "Shuffle",
+      "path": "MarkovScattering/Shuffle.lean",
+      "public_sha256": "4bec70665840861fb83a447058c6af8ccbf69941df32848b2a543bc5da8905a6",
+      "port_sha256": "4bec70665840861fb83a447058c6af8ccbf69941df32848b2a543bc5da8905a6"
+    },
+    {
+      "module": "ShuffleOrders",
+      "path": "MarkovScattering/ShuffleOrders.lean",
+      "public_sha256": "0bc0086f13eaf03dfdea7040ea93ade0ef0da9903e4e93d366f2bbc3671807f0",
+      "port_sha256": "0bc0086f13eaf03dfdea7040ea93ade0ef0da9903e4e93d366f2bbc3671807f0"
+    },
+    {
+      "module": "GraphRecursion",
+      "path": "MarkovScattering/GraphRecursion.lean",
+      "public_sha256": "f70b6c340ec7518c584edbb673101f1086b219f2e9c27da643d85d7657cddc5b",
+      "port_sha256": "f70b6c340ec7518c584edbb673101f1086b219f2e9c27da643d85d7657cddc5b"
+    },
+    {
+      "module": "WordGeometry",
+      "path": "MarkovScattering/WordGeometry.lean",
+      "public_sha256": "0192822f5ec0bebc96280ee44c3d64766ecbd8142ae8956e41146e2898a73bf5",
+      "port_sha256": "0c180342000d47113dfd8bf67814cd0ca16a2cb9dd8ff916460c7e3f1dad53df"
+    },
+    {
+      "module": "WordPlanarTrees",
+      "path": "MarkovScattering/WordPlanarTrees.lean",
+      "public_sha256": "b2c5a027d3a083aa07c923e75e4310cb9a85404d1fbe7d728825a0adf6350e78",
+      "port_sha256": "b7fb180e9bf193ea93450dd21e045198628d0cc6c9015833c82563e444288c49"
+    },
+    {
+      "module": "SpeciesTree",
+      "path": "MarkovScattering/SpeciesTree.lean",
+      "public_sha256": "93a18f308f9e35f25bf2c471a571103da14a23f9b55fc9551aebf0ba02847e5b",
+      "port_sha256": "93a18f308f9e35f25bf2c471a571103da14a23f9b55fc9551aebf0ba02847e5b"
+    },
+    {
+      "module": "FourPhase",
+      "path": "MarkovScattering/FourPhase.lean",
+      "public_sha256": "0535cc4a7db7153687bc29f4e920478a0a2230ee490441d6e7b8931e529993de",
+      "port_sha256": "0535cc4a7db7153687bc29f4e920478a0a2230ee490441d6e7b8931e529993de"
+    },
+    {
+      "module": "GraphMomentum",
+      "path": "MarkovScattering/GraphMomentum.lean",
+      "public_sha256": "707b33b3514361ee31ea093568a49582c6d1d1fe33612e2367d8b72faea389ba",
+      "port_sha256": "707b33b3514361ee31ea093568a49582c6d1d1fe33612e2367d8b72faea389ba"
+    },
+    {
+      "module": "GraphMomentumRouting",
+      "path": "MarkovScattering/GraphMomentumRouting.lean",
+      "public_sha256": "91c999940a9321c1b93448d3679f5ae385ac9d05356d50b0f741d48ebba9c2b4",
+      "port_sha256": "91c999940a9321c1b93448d3679f5ae385ac9d05356d50b0f741d48ebba9c2b4"
+    },
+    {
+      "module": "GraphMomentumVerticesRegister",
+      "path": "MarkovScattering/GraphMomentumVerticesRegister.lean",
+      "public_sha256": "1ba1115b815ec365b9c357e84900ea876b72d125f43f6aacc0fa176ec2fc3a81",
+      "port_sha256": "1ba1115b815ec365b9c357e84900ea876b72d125f43f6aacc0fa176ec2fc3a81"
+    },
+    {
+      "module": "GraphMomentumVertices",
+      "path": "MarkovScattering/GraphMomentumVertices.lean",
+      "public_sha256": "8bc6e5e110daac2b27f8c3159c6f0234e0307cb98c865116494824bdc1e466dc",
+      "port_sha256": "8bc6e5e110daac2b27f8c3159c6f0234e0307cb98c865116494824bdc1e466dc"
+    },
+    {
+      "module": "SpeciesTreeMarkov",
+      "path": "MarkovScattering/SpeciesTreeMarkov.lean",
+      "public_sha256": "b283ab05b3c8a619487767f5c98ca4d9302999952d0b8143b214ba180d64740b",
+      "port_sha256": "5610246f17d6e4231643de94f7885e90f222fc3d6ff1debd41ccae6d7f5993c9"
+    },
+    {
+      "module": "ChargedSpectrumSites",
+      "path": "MarkovScattering/ChargedSpectrumSites.lean",
+      "public_sha256": "1fc832d366b60a76c42788c9679f26fbe036910770ea2936581279ffa8b15225",
+      "port_sha256": "1fc832d366b60a76c42788c9679f26fbe036910770ea2936581279ffa8b15225"
+    },
+    {
+      "module": "ChargedSpectrumNeutralProbe",
+      "path": "MarkovScattering/ChargedSpectrumNeutralProbe.lean",
+      "public_sha256": "0868dc98bc7dc2af2f6030127d346189187594caaf7ea4c34833a423bf7e4068",
+      "port_sha256": "0868dc98bc7dc2af2f6030127d346189187594caaf7ea4c34833a423bf7e4068"
+    },
+    {
+      "module": "ChargedSpectrumPhysicalProbe",
+      "path": "MarkovScattering/ChargedSpectrumPhysicalProbe.lean",
+      "public_sha256": "863dbf01a15732dc015631f26e448eae3b8864dde1a5cff9f3b314bc4de876b9",
+      "port_sha256": "863dbf01a15732dc015631f26e448eae3b8864dde1a5cff9f3b314bc4de876b9"
+    },
+    {
+      "module": "ChargedSpectrumRigidity",
+      "path": "MarkovScattering/ChargedSpectrumRigidity.lean",
+      "public_sha256": "f2764cc7dec195ee814973deab18233ef044238990b2c2dcec03dc81c6dbb571",
+      "port_sha256": "f2764cc7dec195ee814973deab18233ef044238990b2c2dcec03dc81c6dbb571"
+    },
+    {
+      "module": "WickTransfer",
+      "path": "MarkovScattering/WickTransfer.lean",
+      "public_sha256": "8946134f4f5f577adb6cbc4686262a87043c3bf692a4d6b8c5c007c18dfa5fab",
+      "port_sha256": "8946134f4f5f577adb6cbc4686262a87043c3bf692a4d6b8c5c007c18dfa5fab"
+    },
+    {
+      "module": "SpeciesTreeWick",
+      "path": "MarkovScattering/SpeciesTreeWick.lean",
+      "public_sha256": "bc1f19f402b5eb6d7a016712d07e2ec25b277e54ecf4156794e4751f56d0f86b",
+      "port_sha256": "bc1f19f402b5eb6d7a016712d07e2ec25b277e54ecf4156794e4751f56d0f86b"
+    },
+    {
+      "module": "ChargedSpectrumPerturbation",
+      "path": "MarkovScattering/ChargedSpectrumPerturbation.lean",
+      "public_sha256": "b276505223e7217dd0acd4b18c0d8f8ac1570efdc4ae7534831003a58213ed0d",
+      "port_sha256": "b276505223e7217dd0acd4b18c0d8f8ac1570efdc4ae7534831003a58213ed0d"
+    },
+    {
+      "module": "FiniteReturn",
+      "path": "MarkovScattering/FiniteReturn.lean",
+      "public_sha256": "0998417bbe87dcde703fbe3ffbeff1e50049a616c9f91352dbab798dd154a589",
+      "port_sha256": "325d18cee442e48ae913208adc43a3c3db99d573dcf4b4487ee6f461b0d39d56"
+    },
+    {
+      "module": "TraceKernel",
+      "path": "MarkovScattering/TraceKernel.lean",
+      "public_sha256": "8277b89731c521cbc19466f7c344695a44a604767bb792a520b5906bdf7e004b",
+      "port_sha256": "b2e0a3c00da78c1e081f1fc828672b37eddb078edd43af4aebc1b3e587e16ed5"
+    },
+    {
+      "module": "InteractionSymmetryTrace",
+      "path": "MarkovScattering/InteractionSymmetryTrace.lean",
+      "public_sha256": "fc28d6b3f19cefdb18f5c090cf14a8a041b1bb5f6d959b8aac467556e1691594",
+      "port_sha256": "fc28d6b3f19cefdb18f5c090cf14a8a041b1bb5f6d959b8aac467556e1691594"
+    },
+    {
+      "module": "ChargedSpectrumReversible",
+      "path": "MarkovScattering/ChargedSpectrumReversible.lean",
+      "public_sha256": "a504f2f2405015b4ec71a88a9adcc93f35d7505b9ce2f4116ee35d78547c1620",
+      "port_sha256": "15ecd231356c093c512fbd859f2131b32162bacf5dfd09d5d4370fa339874aa1"
+    },
+    {
+      "module": "ChargedSpectrumClosure",
+      "path": "MarkovScattering/ChargedSpectrumClosure.lean",
+      "public_sha256": "782e3a55b5a8946f4c4f18e0512a1e350d1f6c57f5015d7244b7db6243430b73",
+      "port_sha256": "782e3a55b5a8946f4c4f18e0512a1e350d1f6c57f5015d7244b7db6243430b73"
+    },
+    {
+      "module": "ChargedSpectrumConnected",
+      "path": "MarkovScattering/ChargedSpectrumConnected.lean",
+      "public_sha256": "ebbe87d8eb9f87c63ce180e12839cce1d162367eda62bd85077ee7511d986d9e",
+      "port_sha256": "ebbe87d8eb9f87c63ce180e12839cce1d162367eda62bd85077ee7511d986d9e"
+    }
+  ]
+}

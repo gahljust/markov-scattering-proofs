@@ -1,0 +1,165 @@
+--- a/MarkovScattering/Orderings.lean
++++ b/MarkovScattering/Orderings.lean
+@@ -82,7 +82,7 @@
+     (∑ l ∈ orders S, f l) = ∑ a ∈ S, ∑ t ∈ orders (S.erase a), f (a :: t) := by
+   conv_lhs => rw [orders_eq_biUnion S hS]
+   rw [Finset.sum_biUnion]
+-  · simp only [Finset.sum_map, prependLetter, Function.Embedding.coeFn_mk]
++  · simp only [Finset.sum_map, prependLetter]
+     exact Finset.sum_attach S (fun a => ∑ t ∈ orders (S.erase a), f (a :: t))
+   · intro a _ b _ hab
+     rw [Function.onFun, Finset.disjoint_left]
+--- a/MarkovScattering/WordChain.lean
++++ b/MarkovScattering/WordChain.lean
+@@ -381,7 +381,7 @@
+           ((div_le_one hC).mpr (hupper _ (letters_nonempty hw) (letters_ne_univ w)))
+       rw [if_neg hw]
+       split_ifs
+-      · apply (add_le_add_left hrate _).trans
++      · apply (add_le_add_right hrate _).trans
+         rw [← add_div]
+         apply (div_le_iff₀ hm).mpr
+         rw [one_mul, ← Nat.cast_one, ← Nat.cast_add]
+--- a/MarkovScattering/Interleavings.lean
++++ b/MarkovScattering/Interleavings.lean
+@@ -29,7 +29,8 @@
+     (∑ l ∈ shuffles (a :: u) (b :: v), f l) =
+       (∑ l ∈ shuffles u (b :: v), f (a :: l)) + ∑ l ∈ shuffles (a :: u) v, f (b :: l) := by
+   rw [shuffles, Finset.sum_union]
+-  · simp only [Finset.sum_map, prependLetter, Function.Embedding.coeFn_mk]
++  · simp only [Finset.sum_map]
++    rfl
+   · rw [Finset.disjoint_left]
+     intro l hl hr
+     obtain ⟨t, _, ht⟩ := Finset.mem_map.mp hl
+@@ -108,11 +109,13 @@
+       · obtain ⟨t, ht, rfl⟩ := Finset.mem_map.mp hl
+         obtain ⟨hleft, hright⟩ :=
+           filters_of_mem_shuffles p u (b :: v) (fun x hx => hu x (by simp [hx])) hv ht
+-        simp [prependLetter, ha, hleft, hright]
++        change List.filter p (a :: t) = a :: u ∧ List.filter (fun x => !p x) (a :: t) = b :: v
++        simp [ha, hleft, hright]
+       · obtain ⟨t, ht, rfl⟩ := Finset.mem_map.mp hl
+         obtain ⟨hleft, hright⟩ :=
+           filters_of_mem_shuffles p (a :: u) v hu (fun x hx => hv x (by simp [hx])) ht
+-        simp [prependLetter, hb, hleft, hright]
++        change List.filter p (b :: t) = a :: u ∧ List.filter (fun x => !p x) (b :: t) = b :: v
++        simp [hb, hleft, hright]
+ termination_by u.length + v.length
+ 
+ /-- A merge of orders on disjoint supports recovers both orders by filtering. -/
+--- a/MarkovScattering/WordGeometry.lean
++++ b/MarkovScattering/WordGeometry.lean
+@@ -10,8 +10,8 @@
+ /-- The path on the ordered gap labels. -/
+ def lineGraph (m : ℕ) : SimpleGraph (Fin m) where
+   Adj a b := a.val + 1 = b.val ∨ b.val + 1 = a.val
+-  symm := fun _ _ h => h.symm
+-  loopless := fun a h => by rcases h with h | h <;> omega
++  symm := ⟨fun _ _ h => h.symm⟩
++  loopless := ⟨fun a h => by rcases h with h | h <;> omega⟩
+ 
+ instance : DecidableRel (lineGraph m).Adj := fun _ _ =>
+   inferInstanceAs (Decidable (_ ∨ _))
+@@ -102,9 +102,7 @@
+       omega
+     exact (interval_reachable_le hS a c haPred).trans hadj.reachable
+ termination_by b.val.val
+-decreasing_by
+-  change b.val.val - 1 < b.val.val
+-  omega
++decreasing_by omega
+ 
+ private theorem interval_reachable {S : Finset (Fin m)} (hS : Interval S)
+     (a b : {v // v ∈ S}) :
+@@ -209,7 +207,7 @@
+       (right S x).Nonempty ∧ left S x ⊂ S ∧ right S x ⊂ S := by
+   classical
+   unfold Interval at h
+-  push_neg at h
++  push Not at h
+   obtain ⟨a, ha, b, hb, x, hax, hxb, hx⟩ := h
+   have hxl : a < x := lt_of_le_of_ne hax (fun he => hx (he ▸ ha))
+   have hxr : x < b := lt_of_le_of_ne hxb (fun he => hx (he.symm ▸ hb))
+--- a/MarkovScattering/WordPlanarTrees.lean
++++ b/MarkovScattering/WordPlanarTrees.lean
+@@ -209,7 +209,7 @@
+     (∑ T ∈ trees S, f T) =
+       ∑ a ∈ S, ∑ L ∈ trees (left S a), ∑ R ∈ trees (right S a), f (.node a L R) := by
+   rw [trees, if_pos hS, Finset.sum_biUnion]
+-  · simp only [Finset.sum_map, Finset.sum_product, nodeAt, Function.Embedding.coeFn_mk]
++  · simp only [Finset.sum_map, Finset.sum_product, nodeAt]
+     exact Finset.sum_attach S (fun a => ∑ L ∈ trees (left S a),
+       ∑ R ∈ trees (right S a), f (.node a L R))
+   · intro a _ b _ hab
+--- a/MarkovScattering/SpeciesTreeMarkov.lean
++++ b/MarkovScattering/SpeciesTreeMarkov.lean
+@@ -98,7 +98,10 @@
+       diagramCurrent d T i a := by
+   classical
+   induction T generalizing i a with
+-  | tip => simp [Config,output,localFactors,diagramCurrent]
++  | tip =>
++    simp [Config,output,localFactors,diagramCurrent]
++    intro h
++    exact (h (Finset.mem_univ a)).elim
+   | node j L R ihL ihR =>
+     rw [diagramCurrent_node]
+     change (∑ q : (A × A × A) × (Config A L × Config A R),
+--- a/MarkovScattering/FiniteReturn.lean
++++ b/MarkovScattering/FiniteReturn.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+ import Mathlib.Topology.Instances.ENNReal.Lemmas
+ import Mathlib.Topology.Order.MonotoneConvergence
+ import Mathlib.Tactic.Linarith
+@@ -84,7 +85,7 @@
+     by_cases hx : x = r
+     · simp [killedStep, hx]
+     · simp only [killedStep, if_neg hx]
+-      exact tendsto_finset_sum _ fun a _ => (hlim a).mul_const _
++      exact tendsto_finsetSum _ fun a _ => (hlim a).mul_const _
+   have hroot : L r = 0 := by simpa [killedStep] using fixed r
+   have deficit (x) : 0 ≤ (∑ a, L a * P a x) - L x := by
+     by_cases hx : x = r
+--- a/MarkovScattering/TraceKernel.lean
++++ b/MarkovScattering/TraceKernel.lean
+@@ -112,7 +112,7 @@
+     M.hitting B x b = ∑ y, M.P x y * M.hitting B y b := by
+   apply tendsto_nhds_unique ((M.tendsto_hitting B x b).comp (tendsto_add_atTop_nat 1))
+   simpa only [Function.comp_def, hitWithin, if_neg hx] using
+-    tendsto_finset_sum Finset.univ (fun y _ => (M.tendsto_hitting B y b).const_mul (M.P x y))
++    tendsto_finsetSum Finset.univ (fun y _ => (M.tendsto_hitting B y b).const_mul (M.P x y))
+ 
+ theorem traceKernel_nonneg (a b : B) : 0 ≤ M.traceKernel B a b :=
+   Finset.sum_nonneg fun y _ => mul_nonneg (M.nonneg _ y) (M.hitting_nonneg B y b)
+@@ -127,7 +127,7 @@
+ theorem hitting_sum (hr : M.root ∈ B) (x : Ω) : (∑ b : B, M.hitting B x b) = 1 := by
+   let q (z : Ω) := ∑ b : B, M.hitting B z b
+   have hle (z) : q z ≤ 1 :=
+-    le_of_tendsto' (tendsto_finset_sum Finset.univ fun b _ => M.tendsto_hitting B z b)
++    le_of_tendsto' (tendsto_finsetSum Finset.univ fun b _ => M.tendsto_hitting B z b)
+       (fun n => M.hitWithin_sum_le_one B n z)
+   obtain ⟨z, _, min_at⟩ := Finset.exists_min_image Finset.univ q ⟨M.root, Finset.mem_univ _⟩
+   have hmin (v) : q z ≤ q v := min_at v (Finset.mem_univ _)
+--- a/MarkovScattering/ChargedSpectrumReversible.lean
++++ b/MarkovScattering/ChargedSpectrumReversible.lean
+@@ -1,6 +1,6 @@
+ import MarkovScattering.ChargedSpectrumSites
+ import MarkovScattering.InteractionSymmetryTrace
+-import Mathlib.LinearAlgebra.Matrix.Spectrum
++import Mathlib.Analysis.Matrix.Spectrum
+ 
+ /-! A reversible finite walk has a real spectral frame with the analysis
+ matrix determined by its positive stationary weights. -/
+@@ -77,8 +77,8 @@
+   let L : Matrix A A ℂ := Matrix.diagonal (fun a => (hH.eigenvalues a : ℂ))
+   have hD : D * Di = 1 := (diagonal_inverse π hπ).1
+   have hDi : Di * D = 1 := (diagonal_inverse π hπ).2
+-  have hu : U * star U = 1 := unitary.coe_mul_star_self hH.eigenvectorUnitary
+-  have hus : star U * U = 1 := unitary.coe_star_mul_self hH.eigenvectorUnitary
++  have hu : U * star U = 1 := Unitary.coe_mul_star_self hH.eigenvectorUnitary
++  have hus : star U * U = 1 := Unitary.coe_star_mul_self hH.eigenvectorUnitary
+   have hspec : H = U * L * star U := hH.spectral_theorem
+   have hF : (Di * U) * (star U * D) = 1 := by
+     calc

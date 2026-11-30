@@ -1,10 +1,12 @@
 # Prove2Me research results
 
-69 accepted proofs, 24 published definitions and 1 open theorem card in this catalog. The proof count includes one corollary contributed to an existing community card.
+71 accepted proofs, 39 published definitions and 1 open theorem card in this catalog. The proof count includes one corollary contributed to an existing community card.
 
 ## Main results
 
 * **[Planar scattering at every multiplicity](https://prove2.me/theorems/77f4cc2d-4a7e-51de-9231-58c21cf6fc21).** For every n ≥ 4 on the specified positive kinematic slice, the mean first return recovers the planar cubic scalar tree amplitude, defined independently as a sum over trees.
+* **[The Markov polytope section](https://prove2.me/theorems/b7695e4d-e952-56a6-89f3-ea30a518e34e).** Intersecting the affine word-kernel slice with the stochastic matrices gives the full closed kinematic region.
+* **[Reading the kinematics back](https://prove2.me/theorems/058edf03-fad5-41cf-9c09-460b6ad4b4e5).** One-letter erasure probabilities recover the individual kinematic coordinates.
 * **[Measured particle families](https://prove2.me/theorems/016a1f9b-874a-5b4e-ba28-1b3709a6e827).** The specified charge and colour observations classify the four blocks of the finite D5 rest model under its covariance assumptions.
 * **[The 3+1-dimensional mass shell](https://prove2.me/theorems/cb4fd0e5-129d-5558-99b7-f71cb47a4f08).** For the uniform axial two-phase velocity-jump model, a positive eigenpair exists exactly on the future mass shell.
 * **[Gluing channel data](https://prove2.me/theorems/a241d6ac-89cf-56ae-b141-06a30cd284e9).** For three or more channel hyperplanes over a field with every three normals independent, polynomial restrictions fit one global numerator exactly when they agree on every pairwise intersection in the stated ideal sense.
@@ -15,7 +17,7 @@
 
 ## Connections to existing work
 
-The Santos corollary uses the existing [existence and uniqueness theorem](https://prove2.me/theorems/e82be7ae-b4eb-4c54-b5f0-f1e8d081e382). The [clocked trace determinant](https://prove2.me/theorems/89823151-6c7e-5a19-8956-9000a4adca0e) uses the platform’s [Schur determinant theorem](https://prove2.me/theorems/8f4f8d5b-cf28-41e3-ad9f-2e7e9703f483). The [geometry notes](geometry-program.md) identify prior results and the scope of the formal work.
+The Santos corollary uses the existing [existence and uniqueness theorem](https://prove2.me/theorems/e82be7ae-b4eb-4c54-b5f0-f1e8d081e382). The [clocked trace determinant](https://prove2.me/theorems/89823151-6c7e-5a19-8956-9000a4adca0e) uses the platform’s [Schur determinant theorem](https://prove2.me/theorems/8f4f8d5b-cf28-41e3-ad9f-2e7e9703f483). The [geometry notes](geometry-program.md) identify prior results and the scope of the formal work. See the [platform geometry comparison](geometry-related-work.md) and [Markov and particle comparison](markov-related-work.md) for the existing statements and their relationship to ours.
 
 ## Accepted proofs
 
@@ -74,6 +76,8 @@ The Santos corollary uses the existing [existence and uniqueness theorem](https:
 * [The two-phase axial generator realizes the positive square-root energy](https://prove2.me/theorems/c91aefa5-5d18-552e-89c4-e3dd6dbcdad5) · [accepted submission](https://prove2.me/submissions/12028898-68c3-42c7-aa27-267bf73e170c)
 * [Minkowski square of the observed shell of a biased cycle](https://prove2.me/theorems/4979aee9-94bb-5e12-93eb-1ab19359065c) · [accepted submission](https://prove2.me/submissions/12bf2c4d-1bf5-456e-a35f-79f8c5119319)
 * [The uniform axial two-phase observer reads the future mass shell in 3+1 dimensions](https://prove2.me/theorems/cb4fd0e5-129d-5558-99b7-f71cb47a4f08) · [accepted submission](https://prove2.me/submissions/86d7d2f6-16b1-4e6d-9256-c28a4edcf768)
+* [The transition matrix determines every kinematic coordinate](https://prove2.me/theorems/058edf03-fad5-41cf-9c09-460b6ad4b4e5) · [accepted submission](https://prove2.me/submissions/43ec4a9e-d947-4aca-a788-39c56b2e176f)
+* [The ABHY region is an affine section of stochastic matrices](https://prove2.me/theorems/b7695e4d-e952-56a6-89f3-ea30a518e34e) · [accepted submission](https://prove2.me/submissions/92b9f79a-53b9-48b1-a8a7-d41019196154)
 * [The recursive tree enumeration lists exactly the ordered trees](https://prove2.me/theorems/c6fd7b1b-b806-5d9f-b259-41044a7a4b4a) · [accepted submission](https://prove2.me/submissions/8f18e94c-afa1-4f44-a003-19cb961499cf)
 * [The weighted order sum equals the weighted planar branch sum](https://prove2.me/theorems/62159e8c-0948-55a2-b87b-8dcc36101df8) · [accepted submission](https://prove2.me/submissions/2abdd436-21f1-497f-b72a-acc639a04b18)
 * [The root-order sum equals the planar tree amplitude](https://prove2.me/theorems/57b2235c-79d4-5b0b-a5f4-5c6acc7c0c2d) · [accepted submission](https://prove2.me/submissions/8a58fb93-c836-48ee-8e49-b2e20c28da2c)
@@ -95,6 +99,20 @@ The Santos corollary uses the existing [existence and uniqueness theorem](https:
 
 ## Published definitions
 
+* [Shared-site coefficient context · ChargedSpectrumFrame](https://prove2.me/theorems/05e9a993-2a66-4d77-8656-ac5b25ae46f7)
+* [Shared-site coefficient context · Components](https://prove2.me/theorems/e979a4fe-3693-4d21-ad52-3dc893653b61)
+* [Shared-site coefficient context · FiniteReturn](https://prove2.me/theorems/b90917ab-7cb4-4fcc-8585-6626a076c5ac)
+* [Shared-site coefficient context · FourPhase](https://prove2.me/theorems/96d7cc29-942f-5d8e-81df-7f514111ecc9)
+* [Shared-site coefficient context · GraphMomentum](https://prove2.me/theorems/958025e6-5964-46be-a64f-b940294acb35)
+* [Shared-site coefficient context · GraphMomentumRouting](https://prove2.me/theorems/2bcfe997-0e6b-5855-9311-0b2c1cf5e78f)
+* [Shared-site coefficient context · InteractionSymmetryTrace](https://prove2.me/theorems/f055ed8a-e68f-55ec-a41f-3bccf5407c1e)
+* [Shared-site coefficient context · Interleavings](https://prove2.me/theorems/1ea91dee-9210-48a1-8caa-2f8a86a755e1)
+* [Shared-site coefficient context · Orderings](https://prove2.me/theorems/47386e70-fddd-4897-9f82-108aa9447250)
+* [Shared-site coefficient context · Shuffle](https://prove2.me/theorems/6ab5372c-e1d5-5cc1-9be9-8a0f0b57d95b)
+* [Shared-site coefficient context · ShuffleOrders](https://prove2.me/theorems/86ef508d-4ae8-5528-af3b-1c83ddf043cf)
+* [Shared-site coefficient context · TraceKernel](https://prove2.me/theorems/83b8d304-2236-5c4f-87c8-d1e1362bb1db)
+* [Shared-site coefficient context · WickTransfer](https://prove2.me/theorems/5a57e38d-00df-5903-963c-59573b66d7c2)
+* [Shared-site coefficient context · WordChain](https://prove2.me/theorems/2726da1c-9661-5e74-addc-7f863d2f58ed)
 * [Planar scattering definitions and support in Components](https://prove2.me/theorems/a392e80e-ae34-59c6-8364-431cdf3905e1)
 * [Planar scattering definitions and support in FiniteReturn](https://prove2.me/theorems/c302d648-24cf-5426-8592-2c0bf13c1fb3)
 * [Planar scattering definitions and support in FirstReturn](https://prove2.me/theorems/14ac4dc6-b4db-407c-852e-ca0609e68ff6)
@@ -107,6 +125,7 @@ The Santos corollary uses the existing [existence and uniqueness theorem](https:
 * [Planar scattering definitions and support in WordChain](https://prove2.me/theorems/02fa9975-2b72-4e58-a442-f32d3fee12a6)
 * [Planar scattering definitions and support in WordGeometry](https://prove2.me/theorems/59ca8f4a-af6e-573a-8fc4-b1162194dfd3)
 * [Planar scattering definitions and support in WordPlanarTrees](https://prove2.me/theorems/45af170f-c88d-4f7e-8aff-fbd0ec3d73cf)
+* [Affine word kernels and the stochastic region](https://prove2.me/theorems/d511a3bb-01ee-5166-b377-40c59be6224e)
 * [Two-phase uniform axial velocity-jump observer in an energy–momentum chart](https://prove2.me/theorems/34e7fe38-0ec3-46c0-8222-0a48140a7351)
 * [Leading beam-normal Møller response at finite mass](https://prove2.me/theorems/b11d33cb-04f1-5524-8fb3-43a000203437)
 * [Edge weights, displacement and shell for a tilted finite cycle](https://prove2.me/theorems/ec8f2b86-d55a-5d09-8324-adb58448eddb)

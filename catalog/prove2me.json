@@ -504,6 +504,24 @@
       "submission_id": "86d7d2f6-16b1-4e6d-9256-c28a4edcf768"
     },
     {
+      "theorem_id": "058edf03-fad5-41cf-9c09-460b6ad4b4e5",
+      "platform_name": "MarkovScattering.WordGeometry.affineKernel_injective",
+      "title": "The transition matrix determines every kinematic coordinate",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordAffineSlice.lean#L73",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "43ec4a9e-d947-4aca-a788-39c56b2e176f"
+    },
+    {
+      "theorem_id": "b7695e4d-e952-56a6-89f3-ea30a518e34e",
+      "platform_name": "MarkovScattering.WordGeometry.affine_section",
+      "title": "The ABHY region is an affine section of stochastic matrices",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordAffineSlice.lean#L94",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "92b9f79a-53b9-48b1-a8a7-d41019196154"
+    },
+    {
       "theorem_id": "c6fd7b1b-b806-5d9f-b259-41044a7a4b4a",
       "platform_name": "MarkovScattering.WordPlanarTrees.mem_trees",
       "title": "The recursive tree enumeration lists exactly the ordered trees",
@@ -612,6 +630,118 @@
       "submission_id": "9908c566-62b5-4fac-ab00-ef2b7e214e63"
     },
     {
+      "theorem_id": "05e9a993-2a66-4d77-8656-ac5b25ae46f7",
+      "platform_name": "MarkovScatteringCharged_ChargedSpectrumFrame",
+      "title": "Shared-site coefficient context · ChargedSpectrumFrame",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ChargedSpectrumFrame.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "e979a4fe-3693-4d21-ad52-3dc893653b61",
+      "platform_name": "MarkovScatteringCharged_Components",
+      "title": "Shared-site coefficient context · Components",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/Components.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "b90917ab-7cb4-4fcc-8585-6626a076c5ac",
+      "platform_name": "MarkovScatteringCharged_FiniteReturn",
+      "title": "Shared-site coefficient context · FiniteReturn",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/FiniteReturn.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "96d7cc29-942f-5d8e-81df-7f514111ecc9",
+      "platform_name": "MarkovScatteringCharged_FourPhase",
+      "title": "Shared-site coefficient context · FourPhase",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/FourPhase.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "958025e6-5964-46be-a64f-b940294acb35",
+      "platform_name": "MarkovScatteringCharged_GraphMomentum",
+      "title": "Shared-site coefficient context · GraphMomentum",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/GraphMomentum.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "2bcfe997-0e6b-5855-9311-0b2c1cf5e78f",
+      "platform_name": "MarkovScatteringCharged_GraphMomentumRouting",
+      "title": "Shared-site coefficient context · GraphMomentumRouting",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/GraphMomentumRouting.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "f055ed8a-e68f-55ec-a41f-3bccf5407c1e",
+      "platform_name": "MarkovScatteringCharged_InteractionSymmetryTrace",
+      "title": "Shared-site coefficient context · InteractionSymmetryTrace",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/InteractionSymmetryTrace.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "1ea91dee-9210-48a1-8caa-2f8a86a755e1",
+      "platform_name": "MarkovScatteringCharged_Interleavings",
+      "title": "Shared-site coefficient context · Interleavings",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/Interleavings.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "47386e70-fddd-4897-9f82-108aa9447250",
+      "platform_name": "MarkovScatteringCharged_Orderings",
+      "title": "Shared-site coefficient context · Orderings",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/Orderings.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "6ab5372c-e1d5-5cc1-9be9-8a0f0b57d95b",
+      "platform_name": "MarkovScatteringCharged_Shuffle",
+      "title": "Shared-site coefficient context · Shuffle",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/Shuffle.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "86ef508d-4ae8-5528-af3b-1c83ddf043cf",
+      "platform_name": "MarkovScatteringCharged_ShuffleOrders",
+      "title": "Shared-site coefficient context · ShuffleOrders",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/ShuffleOrders.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "83b8d304-2236-5c4f-87c8-d1e1362bb1db",
+      "platform_name": "MarkovScatteringCharged_TraceKernel",
+      "title": "Shared-site coefficient context · TraceKernel",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/TraceKernel.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "5a57e38d-00df-5903-963c-59573b66d7c2",
+      "platform_name": "MarkovScatteringCharged_WickTransfer",
+      "title": "Shared-site coefficient context · WickTransfer",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/WickTransfer.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "2726da1c-9661-5e74-addc-7f863d2f58ed",
+      "platform_name": "MarkovScatteringCharged_WordChain",
+      "title": "Shared-site coefficient context · WordChain",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/WordChain.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
       "theorem_id": "a392e80e-ae34-59c6-8364-431cdf3905e1",
       "platform_name": "MarkovScatteringPlanar_Components",
       "title": "Planar scattering definitions and support in Components",
@@ -704,6 +834,14 @@
       "platform_name": "MarkovScatteringPlanar_WordPlanarTrees",
       "title": "Planar scattering definitions and support in WordPlanarTrees",
       "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordPlanarTrees.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "d511a3bb-01ee-5166-b377-40c59be6224e",
+      "platform_name": "MarkovScattering_AffineWordKernel",
+      "title": "Affine word kernels and the stochastic region",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordAffineSlice.lean",
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Definition"
     },
