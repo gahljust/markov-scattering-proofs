@@ -91,38 +91,76 @@ class Queue:
         path.unlink(missing_ok=True)
 
     def step(self, token):
-        fresh = []
-        with ExitStack() as locks:
-            for path in sorted(self.work.glob('*.json')):
-                lock = locks.enter_context((self.receipts / path.with_suffix('.lock').name).open('a'))
+        candidates = []
+        for path in sorted(self.work.glob('*.json')):
+            with (self.receipts / path.with_suffix('.lock').name).open('a') as lock:
                 try:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     continue
-                row = read(path)
-                if not row:
-                    continue
-                state = read(self.receipts / path.name)
-                if state.get('payload_sha256') != digest(row):
-                    self.park(path, row, state, 'Missing or mismatched checked payload receipt.')
-                    continue
                 try:
-                    if state.get('posting'):
+                    row = read(path)
+                    if not row:
+                        if path.exists():
+                            self.park(path, row, {}, 'Empty queue payload.')
+                        continue
+                    state = read(self.receipts / path.name)
+                    if not isinstance(row, dict) or not isinstance(state, dict) or any(k not in row for k in FIELDS):
+                        self.park(path, row, state, 'Invalid queue payload or receipt.')
+                    elif state.get('payload_sha256') != digest(row):
+                        self.park(path, row, state, 'Missing or mismatched checked payload receipt.')
+                    elif state.get('posting'):
                         self.park(path, row, state, 'Unconfirmed POST. Reconcile the recorded action before retrying.')
                     elif state.get('proof_status') == 'ACCEPTED':
-                        path.unlink()
+                        path.unlink(missing_ok=True)
                     elif state.get('theorem_id') or state.get('job_id'):
                         self.advance(path, row, state, token)
-                    elif len(fresh) < 100 and self.eligible(path, row, state, token):
-                        fresh.append((path, row, state))
+                    else:
+                        candidates.append(path)
+                except json.JSONDecodeError as exc:
+                    self.park(path, {'raw': path.read_text()}, {}, 'Invalid queue or receipt JSON: ' + str(exc))
                 except APIError as exc:
                     if exc.status not in (400, 404, 409, 410, 422):
                         raise
                     self.park(path, row, state, str(exc))
+
+        if not candidates:
+            return
+        used = sum(request('publish-jobs?' + urlencode({'status': s, 'limit': 1}), token)['total']
+                   for s in ('PENDING', 'COMPILING'))
+        capacity = max(0, 100 - used)
+        if not capacity:
+            return
+        fresh = []
+        with ExitStack() as locks:
+            for path in candidates:
+                if len(fresh) >= capacity:
+                    break
+                lock = (self.receipts / path.with_suffix('.lock').name).open('a')
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    lock.close()
+                    continue
+                try:
+                    row = read(path)
+                    state = read(self.receipts / path.name)
+                    if (row and state.get('payload_sha256') == digest(row)
+                            and not any(state.get(k) for k in ('posting', 'proof_status', 'theorem_id', 'job_id'))
+                            and self.eligible(path, row, state, token)):
+                        locks.enter_context(lock)
+                        fresh.append((path, row, state))
+                        continue
+                except json.JSONDecodeError as exc:
+                    self.park(path, {'raw': path.read_text()}, {}, 'Invalid queue or receipt JSON: ' + str(exc))
+                except APIError as exc:
+                    if exc.status not in (400, 404, 409, 410, 422):
+                        lock.close()
+                        raise
+                    self.park(path, row, state, str(exc))
+                lock.close()
             if fresh:
-                used = sum(request('publish-jobs?' + urlencode({'status': s, 'limit': 1}), token)['total']
-                           for s in ('PENDING', 'COMPILING'))
-                self.batch(fresh[:max(0, 100-used)], token)
+                self.batch(fresh, token)
 
     def eligible(self, path, row, state, token):
         def lookup(name):

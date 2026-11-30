@@ -1,4 +1,7 @@
 """Offline regression checks for partial rejection, throttling and restart."""
+import fcntl
+import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -59,6 +62,45 @@ class ProofQueueTest(unittest.TestCase):
         self.assertEqual(review['reason'],'type mismatch')
         self.assertEqual(review['receipt']['submission_id'],'sd')
         self.assertEqual(review['payload'],row)
+
+    def test_large_backlog_keeps_locks_bounded_and_batches_at_capacity(self):
+        # Avoid thousands of fsyncs; the sender still reads real queue files.
+        for i in range(2658):
+            name = f'T{i:04}'
+            row = dict.fromkeys(FIELDS, 'test')
+            row['theorem_name'] = name
+            (self.queue.work / (name + '.json')).write_text(json.dumps(row))
+            (self.queue.receipts / (name + '.json')).write_text(
+                json.dumps({'payload_sha256': digest(row)}))
+        baseline = len(os.listdir('/dev/fd'))
+        def batch(items, token):
+            self.assertEqual(len(items), 98)
+            self.assertLessEqual(len(os.listdir('/dev/fd')) - baseline, 100)
+            # A producer can lock an unrelated entry while the batch is in flight.
+            with (self.queue.receipts / 'T2000.lock').open('a') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with patch('proof_queue.request', return_value={'total': 1}), \
+                patch.object(self.queue, 'eligible', return_value=True), \
+                patch.object(self.queue, 'batch', side_effect=batch):
+            self.queue.step(None)
+
+    def test_malformed_entry_does_not_block_later_proof(self):
+        (self.queue.work / 'A.json').write_text('{')
+        self.item('B')
+        with patch('proof_queue.request', return_value={'total': 0}), \
+                patch.object(self.queue, 'eligible', return_value=True), \
+                patch.object(self.queue, 'batch') as batch:
+            self.queue.step(None)
+        self.assertIn('Invalid queue', read(self.queue.review / 'A.json')['reason'])
+        self.assertEqual(batch.call_args.args[0][0][1]['theorem_name'], 'B')
+
+    def test_pending_dependency_is_deferred(self):
+        _, row, state = self.item('A')
+        self.item('B')
+        row['requires'] = ['B']
+        with patch('proof_queue.request') as api:
+            self.assertFalse(self.queue.eligible(self.queue.work / 'A.json', row, state, None))
+            api.assert_not_called()
 
 
 if __name__ == '__main__':

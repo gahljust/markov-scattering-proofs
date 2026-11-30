@@ -31,6 +31,15 @@
       "submission_id": "36bb0b1c-c351-4931-8f9a-71a25d38ce91"
     },
     {
+      "theorem_id": "ab68b574-3d70-5984-9795-eb66caf3f25d",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.G_pi_sub",
+      "title": "Odd reflection of the prefactor-free Møller asymmetry",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L108-L110",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "f635a992-957a-42c3-8ce6-399b01ae1180"
+    },
+    {
       "theorem_id": "316fcfdc-fc28-5724-9275-4e409e796737",
       "platform_name": "MarkovScattering.BeamNormalAsymmetry.G_zero",
       "title": "Massless coefficient of the Møller beam-normal asymmetry",
@@ -40,6 +49,15 @@
       "submission_id": "c5a1ce97-90bf-478f-b2bc-f32e18cf85f5"
     },
     {
+      "theorem_id": "716fe47e-a00a-502b-96e1-334d15bf8503",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.W_pi_sub",
+      "title": "Even reflection of the Møller angular denominator",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L104-L105",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "9cd8bd6a-f296-468b-b2d7-e5a6edcb7408"
+    },
+    {
       "theorem_id": "ec760351-b67a-458a-935f-d09c032839ac",
       "platform_name": "MarkovScattering.BeamNormalAsymmetry.W_pos",
       "title": "Positivity of the finite-mass Møller angular denominator",
@@ -47,6 +65,24 @@
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
       "submission_id": "eded248c-eaf1-40e7-815f-c8fbf7b503a4"
+    },
+    {
+      "theorem_id": "55ce243b-443a-5dc5-9c20-72956cd4865d",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.aa_pi_sub",
+      "title": "Angle reflection exchanges the forward half-angle factor",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L93-L94",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "7559c861-af94-4755-abe6-42f3260d407c"
+    },
+    {
+      "theorem_id": "514abb88-96ce-59c3-b06f-f0f0fb68ba03",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.aa_pos",
+      "title": "Positive forward half-angle factor",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L66-L70",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "6260298b-1f42-4ba0-88a9-cf7e438da899"
     },
     {
       "theorem_id": "5cf4a09e-c650-55ac-b3c0-dce9d1667aec",
@@ -76,6 +112,33 @@
       "submission_id": "d6f37304-abcc-4f59-aeed-887829a54453"
     },
     {
+      "theorem_id": "b80eeca2-b0d0-5c8d-90c4-dbd95303003c",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.dd_pi_sub",
+      "title": "Angle reflection exchanges the backward half-angle factor",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L96-L97",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "5a1b6275-ad80-40d1-a89c-baa5da50fbd8"
+    },
+    {
+      "theorem_id": "b2a235d6-841b-51fc-9a73-d157368bab25",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.dd_pos",
+      "title": "Positive backward half-angle factor",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L72-L76",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "a3d7572a-b204-499b-ba2d-9a5d878ede4d"
+    },
+    {
+      "theorem_id": "0ce0dced-15f3-5759-a3a2-51ea0a32f694",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.h_pi_div_two",
+      "title": "High-energy Møller angular coefficient vanishes at 90 degrees",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L137-L143",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "0cc0d309-64c4-41ee-9407-d24af2d323c0"
+    },
+    {
       "theorem_id": "710fd9bb-ccda-5110-a91e-675e4af773a7",
       "platform_name": "MarkovScattering.BeamNormalAsymmetry.h_pi_sub",
       "title": "Reflection reverses the high-energy Møller spin-asymmetry coefficient",
@@ -83,6 +146,24 @@
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
       "submission_id": "4d2f57b2-f95a-4071-8115-e55d89c664f0"
+    },
+    {
+      "theorem_id": "0e138b97-bd91-55d6-9f97-ee873d62748f",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.numer_pi_div_two",
+      "title": "Møller asymmetry numerator vanishes at 90 degrees",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L117-L119",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "7ddb6df4-1030-4283-84ab-74ae8dc727c6"
+    },
+    {
+      "theorem_id": "c1e2b38d-37c0-5844-bf03-a508043199bf",
+      "platform_name": "MarkovScattering.BeamNormalAsymmetry.numer_pi_sub",
+      "title": "Odd reflection of the Møller asymmetry numerator",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/BeamNormalAsymmetry.lean#L100-L102",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "897469d1-fb8b-4c1e-ab5f-dd31dc62a130"
     },
     {
       "theorem_id": "3f7ffd3a-409a-5483-b131-d583aa1a0b53",
@@ -627,6 +708,15 @@
       "submission_id": "6017964a-2aab-4a55-a52c-4d8f95e59c73"
     },
     {
+      "theorem_id": "42eeaad5-2da5-526b-bb12-ba144e79e80d",
+      "platform_name": "MarkovScattering.Spacetime.cycleBoost_zero",
+      "title": "Zero-rapidity cycle boost",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L214-L215",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "933656f8-fb77-47d4-a1ca-a25adfaf450f"
+    },
+    {
       "theorem_id": "479be27a-6bce-5ecc-b777-7bfd01d6ff59",
       "platform_name": "MarkovScattering.Spacetime.cycleDrift_add",
       "title": "Two tilts compose the biased-cycle drifts by the relativistic velocity law",
@@ -645,6 +735,15 @@
       "submission_id": "ffd9d6a4-7de2-4803-8bdd-6fed0bcc825f"
     },
     {
+      "theorem_id": "106b4e2e-cb1a-5f29-8a31-2f2a48e82dad",
+      "platform_name": "MarkovScattering.Spacetime.cycleEnergy_pos",
+      "title": "Positivity of the cycle normalization",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L27-L28",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "511a5c0d-c89e-4bb8-b369-e342467ff2ec"
+    },
+    {
       "theorem_id": "33006035-b2f2-5f2f-888a-7c2d97e20e14",
       "platform_name": "MarkovScattering.Spacetime.cycleKernel_doublyStochastic",
       "title": "The normalized biased-cycle kernel is doubly stochastic",
@@ -652,6 +751,24 @@
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
       "submission_id": "ce497875-d37a-43ad-b1ba-db316c7ad628"
+    },
+    {
+      "theorem_id": "bc94c956-a245-5a92-867f-61ae89cce81d",
+      "platform_name": "MarkovScattering.Spacetime.cycleKernel_neighbors",
+      "title": "Transition probabilities at the two cycle neighbors",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L112-L116",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "df1f435d-e8b7-4033-ab4f-f1ec8038f1cd"
+    },
+    {
+      "theorem_id": "c2006a01-78d3-56d5-b1b6-c008e3ae3f64",
+      "platform_name": "MarkovScattering.Spacetime.cycleNeighbors_ne",
+      "title": "Distinct forward and backward neighbors",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L99-L110",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "72112eeb-b956-4a83-80cd-297d26ff2cb3"
     },
     {
       "theorem_id": "49cdde25-9810-5025-aeb4-dc9fc5c6d805",
@@ -699,6 +816,15 @@
       "submission_id": "1ef57dac-7df6-4ca5-a37b-c31a7feed420"
     },
     {
+      "theorem_id": "fac07033-7925-512e-a313-2eb66cd89107",
+      "platform_name": "MarkovScattering.Spacetime.cycleWeight_constant_mode",
+      "title": "Constant eigenmode of the biased cycle",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L66-L68",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "bacb4b61-79d8-48bd-8e0c-dbca39374c16"
+    },
+    {
       "theorem_id": "31519fbb-7bdc-525a-be1e-3a756368f0c8",
       "platform_name": "MarkovScattering.Spacetime.cycleWeight_positive_eigenvalue",
       "title": "Positive eigenfunctions identify the biased-cycle energy",
@@ -706,6 +832,24 @@
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Proved",
       "submission_id": "20b6c2a5-f84d-478a-a55d-1ef4420f282d"
+    },
+    {
+      "theorem_id": "3f17876c-3ab3-567f-a090-3b8394d31e29",
+      "platform_name": "MarkovScattering.Spacetime.cycleWeight_reverse",
+      "title": "Reversal of the biased cycle weights",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L38-L46",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "93f4f9f3-ecbf-4318-97fe-db440070c702"
+    },
+    {
+      "theorem_id": "7f140ef9-07ab-5d56-b57c-46984dd33e3c",
+      "platform_name": "MarkovScattering.Spacetime.cycleWeight_row_sum",
+      "title": "Row sum of the biased cycle",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L33-L36",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "753493c7-0633-4255-98b5-cd328804b846"
     },
     {
       "theorem_id": "cb4fd0e5-129d-5558-99b7-f71cb47a4f08",
@@ -1360,6 +1504,14 @@
       "platform_name": "MarkovScattering_AffineWordKernel",
       "title": "Affine word kernels and the stochastic region",
       "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordAffineSlice.lean",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Definition"
+    },
+    {
+      "theorem_id": "ab3a82c1-bf00-551f-ad3a-90855378858c",
+      "platform_name": "MarkovScattering_ArchiveInterface_SpacetimeCycle_d6bf1f589b7e",
+      "title": "Cycle Displacement",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/18240441a036a321cbd5009628ec1ff3f990ac4f/original-lean-4.24/MarkovScattering/SpacetimeCycle.lean#L118-L121",
       "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
       "status": "Definition"
     },
