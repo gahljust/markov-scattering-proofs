@@ -1,0 +1,16 @@
+{
+  "research_source": {
+    "path": "ward_urn.py",
+    "sha256": "7965918701dab989ec1e96266dc612a2d9decad1b6cf3c6379a9977ddd03716a",
+    "verbatim_definitions": [
+      "count_rows",
+      "finite_expectation",
+      "next_row",
+      "posterior_variance"
+    ]
+  },
+  "release_module": {
+    "path": "count_state.py",
+    "sha256": "90101ad4ff29a0007c41012ed22888f430cd5500b7a5f31b4ae6b4d8ecdd6a9c"
+  }
+}
