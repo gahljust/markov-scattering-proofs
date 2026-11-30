@@ -1,6 +1,6 @@
 # Prove2Me research results
 
-83 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
+84 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
 
 ## Main results
 
@@ -96,6 +96,7 @@ The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5
 * [The uniform axial two-phase observer reads the future mass shell in 3+1 dimensions](https://prove2.me/theorems/cb4fd0e5-129d-5558-99b7-f71cb47a4f08) · [accepted submission](https://prove2.me/submissions/86d7d2f6-16b1-4e6d-9256-c28a4edcf768)
 * [The transition matrix determines every kinematic coordinate](https://prove2.me/theorems/058edf03-fad5-41cf-9c09-460b6ad4b4e5) · [accepted submission](https://prove2.me/submissions/43ec4a9e-d947-4aca-a788-39c56b2e176f)
 * [The ABHY region is an affine section of stochastic matrices](https://prove2.me/theorems/b7695e4d-e952-56a6-89f3-ea30a518e34e) · [accepted submission](https://prove2.me/submissions/92b9f79a-53b9-48b1-a8a7-d41019196154)
+* [The planar word chain is irreducible exactly in the positive interior](https://prove2.me/theorems/3cad79c0-787a-509d-8bed-3b6f677a669d) · [accepted submission](https://prove2.me/submissions/a8352ef2-c2ea-46da-83b5-68106c7d4047)
 * [The recursive tree enumeration lists exactly the ordered trees](https://prove2.me/theorems/c6fd7b1b-b806-5d9f-b259-41044a7a4b4a) · [accepted submission](https://prove2.me/submissions/8f18e94c-afa1-4f44-a003-19cb961499cf)
 * [The weighted order sum equals the weighted planar branch sum](https://prove2.me/theorems/62159e8c-0948-55a2-b87b-8dcc36101df8) · [accepted submission](https://prove2.me/submissions/2abdd436-21f1-497f-b72a-acc639a04b18)
 * [The root-order sum equals the planar tree amplitude](https://prove2.me/theorems/57b2235c-79d4-5b0b-a5f4-5c6acc7c0c2d) · [accepted submission](https://prove2.me/submissions/8a58fb93-c836-48ee-8e49-b2e20c28da2c)

@@ -21,13 +21,13 @@ def tls_context():
         return ssl.create_default_context()
     return ssl.create_default_context(cafile=certifi.where())
 
-def request(path, token=None, body=None):
+def request(path, token=None, body=None, *, content_type="application/json"):
     headers = {"Accept": "application/json"}
     if token:
         headers["Authorization"] = "Bearer " + token
     if body is not None:
-        headers["Content-Type"] = "application/json"
-    data = None if body is None else json.dumps(body).encode()
+        headers["Content-Type"] = content_type
+    data = body if body is None or isinstance(body, bytes) else json.dumps(body).encode()
     req = Request(API + path, data=data, headers=headers)
     try:
         with build_opener(NoRedirect(), HTTPSHandler(context=tls_context())).open(req, timeout=45) as response:

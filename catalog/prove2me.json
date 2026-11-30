@@ -591,6 +591,15 @@
       "submission_id": "92b9f79a-53b9-48b1-a8a7-d41019196154"
     },
     {
+      "theorem_id": "3cad79c0-787a-509d-8bed-3b6f677a669d",
+      "platform_name": "MarkovScattering.WordGeometry.irreducible_iff_interior",
+      "title": "The planar word chain is irreducible exactly in the positive interior",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/45bd0fd033cb157d155bc20c6c71dd09b4ed55f6/MarkovScattering/WordGeometry.lean#L342-L363",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "a8352ef2-c2ea-46da-83b5-68106c7d4047"
+    },
+    {
       "theorem_id": "c6fd7b1b-b806-5d9f-b259-41044a7a4b4a",
       "platform_name": "MarkovScattering.WordPlanarTrees.mem_trees",
       "title": "The recursive tree enumeration lists exactly the ordered trees",

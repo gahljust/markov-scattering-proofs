@@ -2,6 +2,14 @@
 
 The public proofs can be read immediately. The project’s own mission proposals are drafts. Prove2Me reserves the final item confirmation and mission submission for the account holder in **My missions**. [Platform instructions](https://prove2.me/skill.md)
 
+## How to review a proposal
+
+Sign in at [Prove2Me](https://prove2.me), choose **My missions**, and open a draft. Read its goal and the items below it. **Confirm** each item that accurately states the intended mathematics, then click **Submit Proposal**. A public proposal goes to a moderator. The moderator may launch it or return comments. [Mission captain guide](https://raw.githubusercontent.com/prove2me/prove2me_workspace/main/references/mission_captain.md)
+
+Your confirmation concerns what the statement says. Lean has already checked every proof marked **Proved** under its written assumptions. Compare the English description and the linked source. Look for what is given, what is concluded, and the range where the result holds. If a description is broader than the theorem, leave that item unconfirmed until it is corrected.
+
+The planar scattering proposal is a good first review. It covers planar cubic scalar trees on the specified positive slice for every external particle count of at least four. The electron–photon proposal covers one charged line, finitely many photons and regular internal momenta under the specified measurement and interaction rules. The Møller proposals cover the stated soft corrections and exchange-order identities. A full two-loop spin asymmetry requires additional physics. The halohedron proposal invites a proof of its fractional-allocation statement. You can also leave it in draft while launching proposals with proved goals.
+
 | Our proposal | Main theorem | Proposal status |
 |---|---|---|
 | Planar cubic scalar tree amplitudes from Markov first returns | [Planar scalar tree amplitudes from mean first returns](https://prove2.me/theorems/77f4cc2d-4a7e-51de-9231-58c21cf6fc21) · Proved | Draft |
