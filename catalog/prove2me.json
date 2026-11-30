@@ -402,6 +402,24 @@
       "submission_id": "d0f08050-326e-4107-9e5e-b76528394771"
     },
     {
+      "theorem_id": "0ce05470-ebab-5bbd-8521-b90329784724",
+      "platform_name": "MarkovScattering.PhotonExchangeOrders.one_crossing_photon_cut_momentum",
+      "title": "Momentum conservation for a single photon crossing a two-line cut",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/814c735e5e3e5c4ca4d0d8c07230971078a4c100/MarkovScattering/PhotonExchangeOrders.lean#L120-L124",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "bb865054-4196-4372-b5eb-fb411ea56fca"
+    },
+    {
+      "theorem_id": "8834fa91-072c-5150-901d-2dde77195554",
+      "platform_name": "MarkovScattering.PhotonExchangeOrders.sum_order_pairs_by_relative_order",
+      "title": "Regroup a finite group sum by relative order",
+      "source": "https://github.com/gahljust/markov-scattering-proofs/blob/814c735e5e3e5c4ca4d0d8c07230971078a4c100/MarkovScattering/PhotonExchangeOrders.lean#L31-L42",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "status": "Proved",
+      "submission_id": "efe8228e-9f33-4872-b15d-47d22b656ef9"
+    },
+    {
       "theorem_id": "2c15f237-64f6-5a43-b0fa-354dd0eca405",
       "platform_name": "MarkovScattering.PhotonExchangeOrders.three_photon_exchange_six_orders",
       "title": "Six relative orderings for three-photon exchange",

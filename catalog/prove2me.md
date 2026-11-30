@@ -1,6 +1,6 @@
 # Prove2Me research results
 
-84 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
+86 accepted proofs, 76 published definitions and 1 open theorem card in this catalog. The count includes accepted solutions on existing community cards.
 
 ## Main results
 
@@ -75,6 +75,8 @@ The [teleportation-matrix reduction](https://prove2.me/submissions/2f019689-4cf5
 * [Two-insertion measurements quantify loss from a measured subspace](https://prove2.me/theorems/292cccb4-afce-5aa2-b7f4-eb4b888f0a81) · [accepted submission](https://prove2.me/submissions/8211b0e8-06ed-4ef8-8576-96ca7c586d64)
 * [Regroup the two-line photon exchange integrand by relative order](https://prove2.me/theorems/3ba90c41-a3c9-43f9-b7e2-0e8f58601e33) · [accepted submission](https://prove2.me/submissions/eb54bdd6-0d84-4e0e-b7b7-2ca6d7d170ca)
 * [Factorial normalization reduces photon exchange to relative orders](https://prove2.me/theorems/1922298b-34c4-52f4-9da2-b0d00efa478c) · [accepted submission](https://prove2.me/submissions/d0f08050-326e-4107-9e5e-b76528394771)
+* [Momentum conservation for a single photon crossing a two-line cut](https://prove2.me/theorems/0ce05470-ebab-5bbd-8521-b90329784724) · [accepted submission](https://prove2.me/submissions/bb865054-4196-4372-b5eb-fb411ea56fca)
+* [Regroup a finite group sum by relative order](https://prove2.me/theorems/8834fa91-072c-5150-901d-2dde77195554) · [accepted submission](https://prove2.me/submissions/efe8228e-9f33-4872-b15d-47d22b656ef9)
 * [Six relative orderings for three-photon exchange](https://prove2.me/theorems/2c15f237-64f6-5a43-b0fa-354dd0eca405) · [accepted submission](https://prove2.me/submissions/06da1e4b-0b2c-4ea5-bdc7-5bf28bd114f6)
 * [Cut momentum is conserved with the signed sum of crossing photons](https://prove2.me/theorems/2cdb10a9-df16-4891-95d0-e9aa03bdce89) · [accepted submission](https://prove2.me/submissions/512458d4-a5e8-4c09-8c92-2c4e8a5b5705)
 * [Matter-line cut invariants under a momentum shift](https://prove2.me/theorems/e54af5e6-6519-54d6-bd64-d3f634ea265b) · [accepted submission](https://prove2.me/submissions/d6574340-77cb-40e2-a206-7ddb4b0428ea)
