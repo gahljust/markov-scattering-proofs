@@ -1,0 +1,546 @@
+\documentclass[11pt]{article}
+\usepackage[top=0.8in,bottom=0.8in,left=0.8in,right=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{thmlet}{Theorem}
+\renewcommand{\thethmlet}{\Alph{thmlet}}
+\theoremstyle{definition}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Ar}{\mathcal{A}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\vn}{\varnothing}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\Bc}{B^{\mathrm c}}
+\setlength{\parskip}{0.2em}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+
+\title{Planar cubic tree amplitudes as return times of a Markov chain, and the associahedron as a section of a Markov polytope}
+\author{Author: [name to be added]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix $n\ge4$ massless legs and the non-planar invariants $c_I>0$ (a \emph{positive slice}); the planar variables $X_J$ are then affine coordinates on a space of dimension $n-3$.
+We define an explicit finite Markov chain on words of distinct letters whose transition probabilities are affine in the planar variables.
+It is a stochastic matrix exactly on the ABHY associahedron $\Ar$, which is therefore the intersection of the Markov polytope (the set of all row-stochastic matrices of the same size) with an affine subspace.
+On the interior of $\Ar$, the mean return time of the chain \emph{observed only at the empty word and at the maximal words} (its trace) equals $1+C^{n-3}A_n$, where $A_n$ is the planar cubic scalar tree amplitude (each tree once, coefficient $+1$) and $C$ is a scale built from the $c_I$.
+Inside the closed region $\Ar$ the chain is reducible exactly where $A_n$ is unbounded, namely on the boundary; at a point on a single facet $X_J=0$ the residue of $A_n$ is the product of a restricted and a contracted amplitude, which are reduced return times of a restricted and a contracted chain when both have at least two letters.
+The faces of $\Ar$ embed, with inclusion in both directions, into the faces of the Markov polytope.
+No associahedron of dimension two or more is the convex hull of vertices of a Markov polytope.
+Proofs are included; $n=4$ and $n=5$ are worked in full.
+\end{abstract}
+
+\noindent This paper was prepared with AI assistance. The statements and proofs were produced by AI agents under human direction, and each was rebuilt independently by a second agent from the text alone. It has not yet been read by a specialist; that is the purpose of circulating it.
+
+\section{Introduction}\label{sec:intro}
+
+The planar cubic scalar tree amplitude $A_n$ is the sum over planar cubic trees with $n$ legs of the product of inverse propagators.
+Arkani-Hamed, Bai, He and Yan showed that, as a function of the planar kinematic variables, $A_n$ is the canonical function of a polytope in kinematic space, the associahedron \cite{ABHY} (see also \cite{AHL,GLX} for related formulations, whose exact statements were not re-verified for this paper).
+This paper shows that the same function, with the same polytope, arises from a finite Markov chain on words of distinct letters: its transition probabilities are affine in the planar variables (the non-planar invariants being held fixed), the associahedron is the set of invariants at which they are probabilities, and $A_n$ is a mean return time of the chain observed through a window of states.
+The setting is the trace framework of Hoffman and co-authors \cite{HPP,WP}, in which a chain observed only at a subset $B$ of its states (the \emph{window}) is replaced by its stochastic complement (the \emph{trace}), and the set of all $N\times N$ row-stochastic matrices is the Markov polytope $M_N$ ($N$ is the number of states of the chain defined in Section~\ref{sec:chain}).
+No knowledge of that framework is assumed; Section~\ref{sec:conj} states the relation to the white paper's Conjecture~7.
+
+\paragraph{Results.}
+Here $n\ge4$ is the number of legs and $m=n-2$.
+\textbf{Theorem~A} (Section~\ref{sec:A}): for $c_I>0$ and $y$ in the interior of the associahedron, the mean return time to the empty word of the trace of the chain on $\{\vn\}\cup\{\text{maximal words}\}$ is $1+C^{\,n-3}A_n$, with $C$ a scale (defined in Section~\ref{sec:setup}) and every tree of $A_n$ counted once with coefficient $+1$.
+\textbf{Theorem~B} (Section~\ref{sec:B}): inside the closed associahedron the chain is irreducible exactly in the interior and $A_n$ is bounded near a point exactly in the interior; at a point of exactly one facet $X_J=0$ the chain has $|J|!$ closed classes, and the residue of $A_n$ is $A^{\rm in}A^{\rm out}$, a product of two lower tree amplitudes. When $|J|\ge2$ and $n-2-|J|\ge2$ these two factors are the reduced return times (defined in Theorem~B) of the chain restricted to $J$ and of the chain on a closed class; in the remaining cases the corresponding factor is $1$ by convention.
+\textbf{Theorem~C} (Section~\ref{sec:C}): the associahedron is an affine section of $M_N$ with $f=n(n-3)/2$ irredundant facets, and $\Gamma\mapsto$ (smallest face of $M_N$ containing the image of $\Gamma$) is an inclusion-preserving and inclusion-reflecting injection from the faces of the associahedron into the faces of $M_N$, with $Q(H)\cap\Phi(\Gamma)=Q(\Gamma)$.
+\textbf{Theorem~D}: if ``sub-polytope'' means the convex hull of a subset of vertices of a Markov polytope, no associahedron of dimension $\ge2$ is a sub-polytope.
+Section~\ref{sec:colour} records the signed version for a second colour ordering.
+
+\paragraph{Status.}
+``Proved'': a complete argument is written here. ``Reproduced'': rebuilt by a second AI agent from the text alone (see the provenance paragraph); no specialist has read it. ``Checked'': exact or numerical enumeration over a stated range, not a proof. ``Known'': published and cited.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.2\textwidth}p{0.77\textwidth}@{}}
+\toprule
+Statement & Status and range \\
+\midrule
+Identity \eqref{eq:trees} (ordering sum $=A_n$) & Proved; reproduced. Checked against independent triangulation sums for $n=4,\dots,8$. \\
+Theorem A & Proved; reproduced. Checked on the chain itself: exact rational arithmetic for $n=4,5,6$, floating point for $n=7,8$; symbolic for $n=4,5$. \\
+Theorem B & Proved; reproduced. Checked: closed classes for every proper interval at $n=4,5,6$ and for three intervals at $n=7$; residue \eqref{eq:res} at $X_J\sim10^{-30}$ for every proper interval at $n=4,\dots,7$. \\
+Theorem C, face for face & Proved; reproduced for 4 to 7 particles. The naming of the faces of $\Ar$ by compatible diagonals is quoted (Known). Checked on all faces for $n=4,\dots,7$. \\
+Theorem C, section; facets & Proved. Checked for $n=4,\dots,7$. \\
+Theorem D & The $0/1$ bound is Known; the rest is Proved. Checked on all subsets of $\{0,1\}^k$, $k\le4$, and for $d=2,\dots,59$. \\
+Proposition~\ref{prop:colour} (colour) & Proved. Checked for $n=4,5,6$ (all second orderings) and $n=7$ (six orderings). Its identification with the double partial amplitude is quoted, not proved. \\
+\bottomrule
+\end{tabular}
+\end{center}
+Ranges in the table are those of the script of Appendix~\ref{app:check}.
+
+\section{Kinematics and notation}\label{sec:setup}
+
+\paragraph{Invariants.}
+Fix $n\ge4$ legs in cyclic order $1,\dots,n$ (leg $n$ plays a distinguished role below) and put $m=n-2$.
+A symmetric array $s_{ij}$ ($i\ne j$) with $\sum_{j\ne i}s_{ij}=0$ for every $i$ is given; for massless momenta $s_{ij}=(p_i+p_j)^2$, and only the array is used.
+The \emph{gaps} are $1,\dots,m$ (gap $i$ lies between legs $i$ and $i+1$); an \emph{interval} is $[a,b]=\{a,\dots,b\}\subseteq[m]$, which corresponds to the legs $a,\dots,b+1$.
+A \emph{proper} interval is one different from $[m]$ and from $\varnothing$; there are $f=n(n-3)/2$ of them.
+Put
+\[
+y_i=s_{i,i+1}\ (1\le i\le m),\qquad c_I=-s_{i,j}\ \text{ for } I=[i,j-1],\ i+2\le j\le n-1\ (|I|\ge2).
+\]
+Adding the rows $1,\dots,n-1$ and then using row $n$ gives $\sum_{1\le i<j\le n-1}s_{ij}=0$, that is,
+\begin{equation}\label{eq:C}
+C:=\sum_{|I|\ge2}c_I=\sum_{i=1}^m y_i .
+\end{equation}
+Conversely, the $s_{ij}$ with $i<j\le n-1$ are determined by $(y,c)$, the $s_{in}$ by the row sums, and every $(y,c)$ with $\sum y=\sum c$ occurs (the row-$n$ condition is then automatic), so $(y,c)$ are coordinates on the space of such arrays, of dimension $f$.
+If all $s_{ij}$ are multiplied by $\lambda$, then $C$ is multiplied by $\lambda$ and $A_n$ (below) by $\lambda^{-(n-3)}$, so $C^{n-3}A_n$ is invariant.
+For a proper interval $J=[a,b]$ the \emph{planar variable} is $X_J=\sum_{a\le i<j\le b+1}s_{ij}=(p_a+\dots+p_{b+1})^2$. For any $S\subseteq[m]$ the \emph{slack} is
+\begin{equation}\label{eq:slack}
+X(S)=\sum_{i\in S}y_i-\sum_{I\subseteq S,\ |I|\ge2}c_I,\qquad \delta(S)=X(S)/C .
+\end{equation}
+A \emph{run} of $S$ is a maximal set of consecutive elements of $S$.
+
+\begin{lemma}\label{lem:slack}
+(i) For $J=[a,b]$ proper,
+\begin{equation}\label{eq:XJ}
+X(J)=X_J=(p_a+\dots+p_{b+1})^2 .
+\end{equation}
+(ii) $X([m])=0$. (iii) If $J_1,\dots,J_r$ are the runs of $S\subsetneq[m]$, then $X(S)=\sum_t X(J_t)$.
+\end{lemma}
+\begin{proof}
+Among the legs $a,\dots,b+1$ the adjacent pairs are $(i,i+1)$, $a\le i\le b$, contributing $y_i$, and the non-adjacent pairs $i<j$ contribute $-c_I$ with $I=[i,j-1]\subseteq[a,b]$, $|I|\ge2$; this is (i). For $J=[m]$ the legs are $1,\dots,n-1$ and $\sum_{i<j\le n-1}s_{ij}=0$, which is (ii). An interval $I$ with $|I|\ge2$ consists of consecutive gaps, so $I\subseteq S$ forces $I$ into one run; this gives (iii).
+\end{proof}
+
+\paragraph{The slice and the region.}
+A \emph{positive slice} is a choice of numbers $c_I>0$ for all intervals $I\subseteq[m]$ with $|I|\ge2$ (so $C>0$), which are \emph{held fixed}, together with a variable point $y$ of the affine hyperplane $H=\{y\in\R^m:\sum y_i=C\}$, of dimension $n-3$.
+By \eqref{eq:slack} every $X_J$ is an affine function of $y\in H$.
+Put
+\[
+\Ar=\{y\in H:\ X_J(y)\ge0\ \text{for all proper intervals }J\},\qquad \Ar^\circ=\{y\in H:\ X_J(y)>0\ \text{for all }J\}.
+\]
+Arkani-Hamed, Bai, He and Yan show that $\Ar$ is combinatorially the associahedron (it has $\Cat_{n-2}$ vertices and its faces correspond to sets of pairwise compatible diagonals); this is \emph{quoted} from \cite{ABHY} and is used below only where stated.
+
+\paragraph{The amplitude and the polygon dictionary.}
+Label the vertices of an $n$-gon $1,\dots,n$; the edge $\{i,i+1\}$ carries leg $i$ and $\{n,1\}$ carries leg $n$. The gap $g$ is the vertex $g+1$ (vertices $2,\dots,n-1$ are the gaps).
+A \emph{diagonal} $(i,j)$, $1\le i<j\le n$, $j-i\ge2$, $(i,j)\ne(1,n)$, separates the legs $i,\dots,j-1$ from the others and encloses the vertices $i+1,\dots,j-1$, that is the gaps $[i,j-2]$; give it the weight $X_{(i,j)}=\sum_{i\le a<b\le j-1}s_{ab}=X_{[i,j-2]}$. Thus the proper intervals $K=[a,b]$ correspond to the diagonals $(a,b+2)$.
+A \emph{triangulation} is a set of $n-3$ pairwise non-crossing diagonals; triangulations are dual to planar cubic trees with legs $1,\dots,n$ in this cyclic order (diagonals correspond to internal edges).
+\[
+A_n:=\sum_{\text{triangulations }\Theta}\ \prod_{d\in \Theta}X_d^{-1},\qquad A_3:=1 .
+\]
+Every tree appears once with coefficient $+1$; there are no coupling constants and no sign $(-1)^{n-3}$ (in the convention of the double partial amplitudes of Cachazo, He and Yuan \cite{CHY}, $m(\alpha|\alpha)=(-1)^{n-3}A_n$; this is quoted).
+More generally, for any positive numbers $X_K$ ($K$ a proper interval of $[m']$) write $A(X)$ for the same sum over triangulations of the $(m'+2)$-gon, with diagonal $(i,j)$ carrying $X_{[i,j-2]}$.
+
+\paragraph{Notation table.}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lp{0.78\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$n,\ m=n-2$ & number of legs; number of gaps \\
+$[a,b]$, $S_w$ & interval of gaps; set of letters of the word $w$ \\
+$s_{ij},\ y_i,\ c_I,\ C$ & invariants; $y_i=s_{i,i+1}$, $c_I=-s_{ij}$ for $I=[i,j-1]$, $C=\sum c_I=\sum y_i$ \\
+$X_J,\ X(S),\ \delta(S)$ & planar variable; slack \eqref{eq:slack}; $X(S)/C$ \\
+$H,\ \Ar,\ \Ar^\circ,\ f$ & hyperplane $\sum y=C$; region $X_J\ge0$; its interior; $f=n(n-3)/2$ planar variables \\
+$A_n$, $A(X)$ & tree amplitude; the same sum for abstract positive $X_K$ \\
+$\Theta$ & a triangulation (or binary tree, Section~\ref{sec:colour}) \\
+$\W,\ N$ & set of words (states); $N=|\W|=\sum_{k<m}m!/(m-k)!$ \\
+$L,\ B,\ \Bc$ & maximal words (length $m-1$); window $\{\vn\}\cup L$; hidden states $\W\setminus B$ \\
+$Q(y),\ \mu$ & transition matrix \eqref{eq:Q}; stationary weights \eqref{eq:mu} \\
+$T,\ \tau$ & trace of $Q$ on $B$; mean return time to $\vn$ in $T$ (counted in steps of $T$) \\
+$M_N,\ \Cat_k$ & Markov polytope (row-stochastic $N\times N$ matrices); Catalan number $\frac1{k+1}\binom{2k}{k}$ \\
+$\Psi(S)$ & ordering sum of Section~\ref{sec:A} \\
+$F_J,\ \Gamma$ & facet $X_J=0$ of $\Ar$; a face of $\Ar$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The word-tree chain}\label{sec:chain}
+
+\paragraph{States.}
+$\W$ is the set of words $w=(w_1,\dots,w_k)$, $0\le k\le m-1$, of distinct letters from $[m]$; $\vn$ is the empty word, $S_w$ the set of letters of $w$, $w^-$ the word $w$ without its last letter, and $wa$ the word $w$ followed by $a\notin S_w$.
+$N=|\W|$ equals $3,10,41,206$ for $n=4,5,6,7$.
+Let $L$ be the set of words of length $m-1$ (the \emph{maximal words}) and $B=\{\vn\}\cup L$ (the \emph{window}).
+Each $w\in L$ determines an ordering $\sigma_w=(w,\text{missing letter})$ of $[m]$, and $w\mapsto\sigma_w$ is a bijection from $L$ onto the orderings of $[m]$.
+
+\paragraph{Transition probabilities.}
+For $y\in H$ let $Q=Q(y)$ be the $N\times N$ matrix with
+\begin{equation}\label{eq:Q}
+Q(w,wa)=\tfrac1m\ \ (|w|\le m-2,\ a\notin S_w),\qquad Q(w,w^-)=\frac{\delta(S_w)}{m}=\frac{X(S_w)}{mC}\ \ (w\ne\vn),
+\end{equation}
+$Q(w,w)=1-\sum_{v\ne w}Q(w,v)$, and all other entries $0$.
+Rows sum to one by construction, and every entry is an affine function of $y$ (for fixed $c_I$).
+A word is thus extended by a new letter with probability $1/m$ for each possible letter, erased at its last letter with probability $X(S_w)/(mC)$ depending only on the \emph{set} of letters, and otherwise held.
+Because the extension and erasure moves connect $w$ and $wa$ only, the off-diagonal support of $Q$ is the set of edges of the tree on $\W$ (root $\vn$) in which $wa$ is a child of $w$.
+
+\paragraph{Relation to a first-come-first-served matching process (not used in any proof).}
+The function that appears below also occurs for the following matching process.
+Servers have types $i\in[m]$; jobs have types $I\subseteq[m]$, and a job of type $I$ can be served by a server $i\in I$ (they are \emph{compatible}).
+On a positive slice let a job have type $I$ with probability $c_I/C$ ($|I|\ge2$ an interval) and a server type $i$ with probability $y_i/C$.
+At each tick one job and one server arrive, independently.
+A newcomer takes the \emph{oldest} waiting compatible item of the other stream (first come, first served): the new job takes the oldest waiting server it is compatible with, and the new server takes the oldest waiting job it is compatible with; if neither finds a waiting partner and the two newcomers are compatible, they match each other; unmatched items wait in order of arrival.
+Waiting jobs and waiting servers are then pairwise incompatible, so the two lists have equal length; the state is the pair of lists and $\vn$ is the state with nothing waiting.
+For $y\in\Ar^\circ$ this chain is positive recurrent, and its mean return time to $\vn$ is $(\prod_iy_i)A_n/C=\prod_i(y_i/C)\cdot C^{n-3}A_n$ (for $n=4$ it is $1$; for the slice of Section~\ref{sec:examples} it is $5/3$).
+\emph{Status:} this relation is stated here without proof (a proof by coupling with a chain of waiting servers whose invariant measure has product form is in the author's working notes); it is checked by simulation in the script.
+The word-tree chain \eqref{eq:Q} is a different chain, on lists of \emph{distinct} letters whose only moves append a letter or delete the last one.
+It is \emph{supplied}, not derived from the matching dynamics: the explicit kernel \eqref{eq:Q} is the definition, only statements about it are proved, and the matching process is mentioned only because its mean return time to the empty state is expressed through the same ordering sum $\sum_\sigma\prod_k X(\sigma_{\le k})^{-1}$ (Section~\ref{sec:notclaimed}).
+
+\begin{lemma}\label{lem:stoch}
+$Q(y)$ has no negative entry if and only if $y\in\Ar$; equivalently $X(S)\ge0$ for all proper nonempty $S\subseteq[m]$ (disconnected sets $S$ included).
+\end{lemma}
+\begin{proof}
+Every proper nonempty $S$ is the letter set of a word of length $|S|\le m-1$, and the erasure entry of that word is $X(S)/(mC)$, so $Q\ge0$ forces $X(S)\ge0$, in particular $X_J\ge0$ for proper intervals.
+Conversely, let all $X_J\ge0$. By Lemma~\ref{lem:slack}(iii), $X(S)=\sum_tX(J_t)\ge0$ for all proper $S$, so extension and erasure entries are $\ge0$.
+The singletons give $y_i=X(\{i\})\ge0$, hence $q_i=y_i/C\ge0$, $\sum q_i=1$; since $c_I>0$, $\delta(S)\le q(S)\le1$.
+The holding entry of the empty word is $0$ ($m$ extensions of probability $1/m$); of a word with $1\le|w|=k\le m-2$ it is $(k-\delta(S_w))/m\ge0$; of a word of length $m-1$ (no extension) it is $1-\delta/m>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:mu}
+Let $y\in\Ar^\circ$. Then $Q$ is irreducible and reversible, with stationary weights
+\begin{equation}\label{eq:mu}
+\mu(w)=\prod_{k=1}^{|w|}\frac{C}{X(S_k)},\qquad \mu(\vn)=1,
+\end{equation}
+where $S_k=\{w_1,\dots,w_k\}$; that is, $\mu(w)Q(w,v)=\mu(v)Q(v,w)$ for all $w,v$ and $\mu Q=\mu$.
+\end{lemma}
+\begin{proof}
+$Q$ is stochastic by Lemma~\ref{lem:stoch}. For proper nonempty $S$, $X(S)=\sum_tX(J_t)>0$. The pairs $\{w,wa\}$ are the edges of a tree on $\W$; both $Q(w,wa)=1/m$ and $Q(wa,w)=X(S_{wa})/(mC)$ are positive, and all other off-diagonal entries vanish, so $Q$ is irreducible.
+By \eqref{eq:mu}, $\mu(wa)=\mu(w)C/X(S_{wa})$, hence $\mu(w)Q(w,wa)=\mu(w)/m=\mu(wa)Q(wa,w)$. This is detailed balance on every edge, and it is trivial on non-edges and on the diagonal. Summing $\mu(w)Q(w,v)=\mu(v)Q(v,w)$ over $w$ gives $\mu Q=\mu$.
+\end{proof}
+
+\begin{example}[$n=4$]\label{ex:four}
+Here $m=2$, the only interval of size $\ge2$ is $\{1,2\}$ with $c_{12}=C=y_1+y_2$, and $X_{\{1\}}=y_1=s_{12}$, $X_{\{2\}}=y_2=s_{23}$ are the two planar variables ($f=2$).
+The states are $\vn,(1),(2)$, and in this order
+\[
+Q=\begin{pmatrix}0&\tfrac12&\tfrac12\\[2pt] \tfrac{y_1}{2C}&1-\tfrac{y_1}{2C}&0\\[2pt] \tfrac{y_2}{2C}&0&1-\tfrac{y_2}{2C}\end{pmatrix},\qquad \mu=\Bigl(1,\ \tfrac{C}{y_1},\ \tfrac{C}{y_2}\Bigr).
+\]
+$Q$ is stochastic iff $0\le y_1\le C$ (then $0\le y_2\le C$ as well), the segment $\Ar$; the matrix is irreducible iff $0<y_1<C$.
+For $C=1$, $y=(\tfrac12,\tfrac12)$: $Q$ has rows $(0,\tfrac12,\tfrac12)$, $(\tfrac14,\tfrac34,0)$, $(\tfrac14,0,\tfrac34)$ and $\mu=(1,2,2)$.
+\end{example}
+
+\section{Return time and the amplitude}\label{sec:A}
+
+\subsection{Tools}
+
+\paragraph{Trace.}
+For a stochastic matrix $P$ on a finite set $\Omega=B\sqcup\Bc$ (with $I-P_{\Bc\Bc}$ invertible) the \emph{trace} (stochastic complement) of $P$ on $B$ is $T=P_{BB}+P_{B\Bc}(I-P_{\Bc\Bc})^{-1}P_{\Bc B}$: the chain $P$ seen only at its visits to $B$.
+
+\begin{lemma}[Meyer; Kac]\label{lem:meyer}
+Let $P$ be irreducible and stochastic on $\Omega=B\sqcup\Bc$, $B\ne\varnothing$, with stationary law $\pi$.
+(i) $I-P_{\Bc\Bc}$ is invertible and $(I-P_{\Bc\Bc})^{-1}=\sum_{k\ge0}P_{\Bc\Bc}^k\ge0$.
+(ii) $T$ is stochastic; $T(b,b')$ is the probability that the first visit to $B$ at a time $\ge1$, started at $b$, is at $b'$.
+(iii) $T$ is irreducible with stationary law $\pi_B/\pi(B)$.
+(iv) If $P$ is reversible, so is $T$.
+(v) For an irreducible stochastic matrix with stationary law $\pi$, the mean first-return time to $i$ is $1/\pi_i$.
+Consequently, for $r\in B$ the mean return time to $r$ in $T$ equals $\pi(B)/\pi(r)$.
+\end{lemma}
+\begin{proof}
+(i) By irreducibility, from every state of $\Bc$ the chain reaches $B$ within $|\Bc|$ steps with probability at least some $\varepsilon>0$. So the row sums of $P_{\Bc\Bc}^{|\Bc|}$ are at most $1-\varepsilon$, hence $P_{\Bc\Bc}^k\to0$ geometrically and the Neumann series converges.
+(ii) $P\mathbf1=\mathbf1$ gives $P_{\Bc B}\mathbf1=(I-P_{\Bc\Bc})\mathbf1$, so $(I-P_{\Bc\Bc})^{-1}P_{\Bc B}\mathbf1=\mathbf1$ and $T\mathbf1=\mathbf1$; and $[(I-P_{\Bc\Bc})^{-1}P_{\Bc B}]_{hb'}=\sum_k\Pr_h(\text{stay in }\Bc\text{ for }k\text{ steps, then enter }b')$.
+(iii) The $\Bc$-block of $\pi P=\pi$ gives $\pi_{\Bc}=\pi_BP_{B\Bc}(I-P_{\Bc\Bc})^{-1}$; substituting into the $B$-block gives $\pi_BT=\pi_B$. A path of $P$ between two states of $B$ splits at its visits to $B$ into steps of $T$, so $T$ is irreducible and the stationary law is unique.
+(iv) With $\Pi=\operatorname{diag}\pi$, $\Pi P$ symmetric gives $\Pi_BP_{B\Bc}=(\Pi_{\Bc}P_{\Bc B})^{\!\top}$ and $\Pi_{\Bc}(I-P_{\Bc\Bc})$ symmetric; hence $\Pi_BT=\Pi_BP_{BB}+(\Pi_{\Bc}P_{\Bc B})^{\top}[\Pi_{\Bc}(I-P_{\Bc\Bc})]^{-1}(\Pi_{\Bc}P_{\Bc B})$ is symmetric.
+(v) Let $h_j$ be the mean hitting time of $i$ from $j$ ($h_i=0$); these are finite because from every state $i$ is reached within $|\Omega|$ steps with probability at least some $\varepsilon>0$, so hitting times have geometric tails. Then $h_j=1+\sum_kP_{jk}h_k$ for $j\ne i$ and the mean return time is $1+\sum_kP_{ik}h_k$. Multiply by $\pi_j$ and sum over $j\ne i$, using $\sum_{j\ne i}\pi_jP_{jk}=\pi_k-\pi_iP_{ik}$:
+$\sum_k\pi_kh_k=(1-\pi_i)+\sum_k\pi_kh_k-\pi_i\sum_kP_{ik}h_k$, so $\pi_i(1+\sum_kP_{ik}h_k)=1$.
+The last assertion follows from (iii) and (v) applied to $T$.
+\end{proof}
+Stochastic complementation is due to Meyer \cite{Meyer} and the return formula to Kac \cite{Kac}; both are standard (see also \cite{LPW}).
+Note that ``return time of the trace'' counts steps of $T$, that is, visits of $P$ to $B$; the original chain needs $\pi(\Omega)/\pi(r)$ steps on average.
+
+\paragraph{A shuffle identity.}
+\begin{lemma}\label{lem:shuffle}
+Let $x_1,\dots,x_p$, $y_1,\dots,y_q$ be nonzero numbers, $x_0=y_0=0$, and assume $x_a+y_b\ne0$ for $(a,b)\ne(0,0)$. For a lattice path $\gamma$ from $(0,0)$ to $(p,q)$ with unit steps, visiting $(a_1,b_1),\dots,(a_{p+q},b_{p+q})$ after its steps, put $w(\gamma)=\prod_j(x_{a_j}+y_{b_j})^{-1}$. Then
+\begin{equation}\label{eq:shuffle}
+\sum_\gamma w(\gamma)=\prod_{a=1}^p x_a^{-1}\ \prod_{b=1}^q y_b^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $G(a,b)$ be the sum of $\prod(x+y)^{-1}$ over paths to $(a,b)$, so $G(0,0)=1$, $G(a,b)=(x_a+y_b)^{-1}[G(a-1,b)+G(a,b-1)]$ with $G=0$ outside the quadrant, and let $P(a,b)=\prod_{i\le a}x_i^{-1}\prod_{j\le b}y_j^{-1}$. By induction on $a+b$: on an axis $G(a,0)=x_a^{-1}G(a-1,0)=P(a,0)$ (similarly $(0,b)$); for $a,b\ge1$, $G(a-1,b)=P(a,b)x_a$ and $G(a,b-1)=P(a,b)y_b$, so $G(a,b)=P(a,b)$.
+\end{proof}
+
+\paragraph{Sums over orderings.}
+Let $X_K>0$ be given for all proper intervals $K$ of $[m]$; for nonempty $S\subsetneq[m]$ put $D(S)=\sum X_K$ over the runs $K$ of $S$, and $D(\varnothing)=0$ ($D=X$ of \eqref{eq:slack} for a slice, by Lemma~\ref{lem:slack}(iii)).
+Call $S_1,S_2\subseteq[m]$ \emph{separated} if $|s-t|\ge2$ for all $s\in S_1,t\in S_2$; then $D(S_1\sqcup S_2)=D(S_1)+D(S_2)$ whenever $S_1\sqcup S_2\ne[m]$.
+For $S\subsetneq[m]$ let
+\[
+\Psi(S)=\sum_{\text{orderings }o=(o_1,\dots,o_{|S|})\text{ of }S}\ \prod_{k=1}^{|S|}D(\{o_1,\dots,o_k\})^{-1},\qquad \Psi(\varnothing)=1 .
+\]
+\begin{lemma}[product lemma]\label{lem:product}
+If $S=S_1\sqcup S_2\subsetneq[m]$ with $S_1,S_2$ separated, then $\Psi(S)=\Psi(S_1)\Psi(S_2)$.
+\end{lemma}
+\begin{proof}
+Fix orderings $o_1$ of $S_1$ and $o_2$ of $S_2$. The orderings of $S$ whose restrictions are $o_1,o_2$ are the shuffles of $o_1,o_2$, i.e.\ lattice paths to $(|S_1|,|S_2|)$. A prefix of a shuffle is $P_1\sqcup P_2$ with $P_i$ a prefix of $o_i$; these are separated, so $D(P_1\sqcup P_2)=x_a+y_b$ with $x_a=D(P_1)>0$, $y_b=D(P_2)>0$, $x_0=y_0=0$. By \eqref{eq:shuffle} the sum over shuffles equals $\prod_aD(\text{prefix}_a(o_1))^{-1}\prod_bD(\text{prefix}_b(o_2))^{-1}$. Summing over $(o_1,o_2)$ gives the claim.
+\end{proof}
+
+For a proper interval $J=[a,b]$ and $i\in J$ put $J_{<i}=[a,i-1]$, $J_{>i}=[i+1,b]$; these are separated. Sorting the orderings of $J$ by their last letter $i$ and using Lemma~\ref{lem:product},
+\begin{equation}\label{eq:rec}
+D(J)\,\Psi(J)=\sum_{i\in J}\Psi(J\setminus i)=\sum_{i\in J}\Psi(J_{<i})\,\Psi(J_{>i}).
+\end{equation}
+
+\begin{proposition}\label{prop:trees}
+For every $m\ge1$ and positive $X_K$,
+\begin{equation}\label{eq:trees}
+\sum_{i\in[m]}\Psi([m]\setminus i)\ =\ \sum_{\sigma\ \text{ordering of }[m]}\ \prod_{k=1}^{m-1}D(\{\sigma_1,\dots,\sigma_k\})^{-1}\ =\ A(X).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first equality groups orderings $\sigma$ of $[m]$ by their last letter $i$: the first $m-1$ letters form an ordering of $[m]\setminus i$, and the prefixes of lengths $1,\dots,m-1$ are exactly the prefixes entering $\Psi([m]\setminus i)$.
+For the second, associate to an interval $J=[a,b]$ the polygon $P_J$ with vertices $a,\dots,b+2$ and base edge $\{a,b+2\}$ ($P_\varnothing$ is a single edge). Let $G(J)$ be the sum over triangulations of $P_J$ of $\prod X^{-1}$ over the diagonals of $P_J$ (the base excluded; the diagonal $(i,j)$ carries $X_{[i,j-2]}$), $G(\varnothing)=1$, and $H(\varnothing)=1$, $H(J)=G(J)/X_J$ for $J$ proper nonempty.
+In a triangulation of $P_J$ the triangle on the base has an apex $k=i+1$ with $i\in J$; it cuts off $P_{J_{<i}}$ (vertices $a,\dots,i+1$) and $P_{J_{>i}}$ (vertices $i+1,\dots,b+2$), whose base edges are diagonals of weight $X_{J_{<i}}$, $X_{J_{>i}}$ unless empty. Hence $G(J)=\sum_{i\in J}H(J_{<i})H(J_{>i})$ and $H(J)=X_J^{-1}\sum_iH(J_{<i})H(J_{>i})$.
+This is the recursion \eqref{eq:rec} with the same initial value, so $H=\Psi$ on proper intervals (induction on $|J|$; $D(J)=X_J$ for an interval). Finally, $A(X)=G([m])=\sum_{i\in[m]}\Psi([m]_{<i})\Psi([m]_{>i})=\sum_i\Psi([m]\setminus i)$ by Lemma~\ref{lem:product}, because $[m]_{<i}$ and $[m]_{>i}$ are proper and separated.
+\end{proof}
+
+\subsection{Theorem A}
+
+\begin{thmlet}[Return time $=$ amplitude]\label{thm:A}
+\emph{Hypotheses:} $n\ge4$; all $c_I>0$ (so $C=\sum c_I>0$); $y\in H$ with $X_J(y)>0$ for all proper intervals $J$, i.e.\ $y\in\Ar^\circ$.
+\emph{Normalisation:} $A_n$ is the sum over planar cubic trees with coefficient $+1$ for every tree and the planar variable $X_e$ as the propagator of an internal edge (no couplings, no sign $(-1)^{n-3}$); $\tau$ counts steps of the trace $T$.
+Then the trace $T$ of $Q(y)$ on $B=\{\vn\}\cup L$ is a stochastic, irreducible, reversible matrix, with stationary law $\mu|_B/\mu(B)$, and
+\begin{equation}\label{eq:L}
+\sum_{w\in L}\mu(w)=C^{\,n-3}A_n,
+\end{equation}
+\begin{equation}\label{eq:tau}
+\tau:=\E^T_{\vn}[\text{return time to }\vn]=\frac1{p_0}=1+C^{\,n-3}A_n,
+\end{equation}
+where $p_0$ is the stationary probability of $\vn$ in $T$.
+\end{thmlet}
+\begin{proof}
+By Lemma~\ref{lem:mu}, $Q$ is irreducible and reversible with weights $\mu$, $\mu(\vn)=1$.
+For $w\in L$, $\mu(w)=C^{m-1}\prod_{k=1}^{m-1}X(\sigma_{\le k})^{-1}$ with $\sigma=\sigma_w$, and $w\mapsto\sigma_w$ is a bijection onto orderings; so by Proposition~\ref{prop:trees} (applied with $X_K=X_K(y)>0$, $D=X$), $\sum_{w\in L}\mu(w)=C^{m-1}A(X)=C^{n-3}A_n$, which is \eqref{eq:L}.
+The hidden set is $\W\setminus B$ (empty for $n=4$, where $T=Q$). By Lemma~\ref{lem:meyer}(iii),(iv) the trace $T$ is irreducible and reversible with stationary law $\mu|_B/\mu(B)$, so $p_0=1/\mu(B)$, and by Lemma~\ref{lem:meyer}(v) the mean return time is $\mu(B)/\mu(\vn)=1+\sum_{w\in L}\mu(w)$. Now use \eqref{eq:L}.
+\end{proof}
+
+\begin{example}[$n=4$, continued]\label{ex:four2}
+With $B=\W$ and $T=Q$: $\tau=\mu(\W)=1+C/y_1+C/y_2=1+C^2/(y_1y_2)=1+C(1/s_{12}+1/s_{23})$, and $A_4=1/X_{\{1\}}+1/X_{\{2\}}$ is the two-triangulation sum.
+At $C=1$, $y=(\tfrac12,\tfrac12)$ it can be computed directly: from $(1)$ the chain leaves with probability $\tfrac14$ per step and always returns to $\vn$, so the mean hitting time of $\vn$ from $(1)$ is $4$, likewise from $(2)$, and $\tau=1+\tfrac12\cdot4+\tfrac12\cdot4=5=1+1\cdot(2+2)$.
+\end{example}
+
+\section{Poles and reducibility}\label{sec:B}
+
+For a proper interval $J=[a,b]$ let $F_J=\{y\in\Ar:X_J(y)=0\}$ and $F_J^\circ=\{y\in F_J: X_{J'}(y)>0\ \text{for all proper }J'\ne J\}$ (``a point of exactly one facet'').
+
+\begin{lemma}\label{lem:witness}
+(a) $\Ar^\circ\ne\varnothing$. (b) $F_J^\circ\ne\varnothing$ for every proper interval $J$. (c) If $y^\circ\in\Ar^\circ$ and $y\in\Ar$, every point $(1-t)y+ty^\circ$, $0<t\le1$, lies in $\Ar^\circ$; and if $X_J(y)=0$ then $y+\epsilon(y-y^\circ)\in H$ has $X_J<0$ for every $\epsilon>0$.
+\end{lemma}
+\begin{proof}
+Choose probability vectors $d_I$ on each $I$ ($|I|\ge2$) and put $y_a=\sum_{I\ni a}c_Id_I(a)$; then $\sum y=C$, and with $p_I=c_I/C$, $q=y/C$,
+$\delta(S)=q(S)-\sum_{I\subseteq S}p_I=\sum_Ip_I\,d_I(S\cap I)\,\mathbf1[I\not\subseteq S]$.
+(a) Take all $d_I$ uniform. For a proper nonempty $S$ pick adjacent $i,i+1$ with exactly one in $S$; $I=\{i,i+1\}$ has $c_I>0$, $d_I(S\cap I)=\tfrac12$, $I\not\subseteq S$, so $\delta(S)>0$.
+(b) Let $d_I$ be uniform on $I$ if $I\subseteq J$ and uniform on $I\setminus J$ otherwise. No $I\not\subseteq J$ puts mass on $J$, so $\delta(J)=0$. For a proper interval $J'\ne J$ we exhibit $I\not\subseteq J'$ with $d_I(J'\cap I)>0$: if $J'\not\subseteq J$, take $k\in J'\setminus J$ and $I=J'\cup\{t\}$ with $t\notin J'$ adjacent to $J'$ (exists because $J'$ is proper); then $k\in I\setminus J$ and $d_I(k)>0$. If $J'\subsetneq J$, take adjacent $u\in J'$, $v\in J\setminus J'$ and $I=\{u,v\}\subseteq J$; $d_I(u)=\tfrac12$.
+(c) Each $X_{J'}$ is affine on $H$, so $X_{J'}((1-t)y+ty^\circ)=(1-t)X_{J'}(y)+tX_{J'}(y^\circ)>0$, and $X_J(y+\epsilon(y-y^\circ))=-\epsilon X_J(y^\circ)<0$.
+\end{proof}
+
+\paragraph{Restricted and contracted data.}
+Let $J=[a,b]$ be proper and $y\in F_J$. The \emph{restricted datum} has gaps $J$, the numbers $c_I$ for $I\subseteq J$ ($|I|\ge2$), and $y|_J$; its total mass is $C_J=\sum_{I\subseteq J}c_I=y(J)$ because $X_J=0$. For $|J|\ge2$ it is a positive slice of the $(|J|+2)$-point type, with planar variables $X_K$, $K\subsetneq J$ (the slack $X(S)$, $S\subseteq J$, involves only $c_I$ with $I\subseteq J$). Put $A^{\rm in}(y)=A(X|_J)$, the sum over triangulations of the polygon $P_J$ with vertices $a,\dots,b+2$, diagonals weighted $X_{[i,j-2]}$; $A^{\rm in}=1$ if $|J|=1$.
+
+The \emph{contracted polygon} $P^{\rm out}$ has the vertices $1,\dots,a,b+2,\dots,n$ of the $n$-gon, listed in increasing order as $v_1=1,\dots,v_{m'+2}=n$, where $m'=m-|J|$; the edge $\{a,b+2\}$ joins $v_a$ and $v_{a+1}$ (it is the leg obtained by merging legs $a,\dots,b+1$) and $\{n,1\}$ is its distinguished edge. Its diagonals are diagonals of the $n$-gon and keep their weights. Put $A^{\rm out}(y)=\sum_{\Theta}\prod_{d\in\Theta}X_d^{-1}$ over the triangulations $\Theta$ of $P^{\rm out}$, with $A^{\rm out}=1$ if $n-|J|=3$.
+By the polygon dictionary the \emph{gaps} of $P^{\rm out}$, its vertices $v_2,\dots,v_{m'+1}$, are the vertices $2,\dots,a$ and $b+2,\dots,n-1$ of the $n$-gon, that is the gaps $[m]\setminus J$ in their order; the gaps $a-1$ and $b+1$ (when they exist) are adjacent in this order. A diagonal $(v_p,v_q)$ of $P^{\rm out}$ encloses in $P^{\rm out}$ the gaps $K=\{v_{p+1}-1,\dots,v_{q-1}-1\}$, a set of consecutive elements of $[m]\setminus J$; every proper interval $K$ of the ordered set $[m]\setminus J$ arises from exactly one diagonal, which we call $d(K)$. Thus triangulations of $P^{\rm out}$ are triangulations of an $(m'+2)$-gon in the sense of Section~\ref{sec:setup}, and $A^{\rm out}=A(X')$ with $X'_K=X_{d(K)}$.
+
+\begin{lemma}[contraction]\label{lem:contr}
+Let $y\in F_J$ and let $Y\subsetneq[m]\setminus J$ be nonempty. Let $K_1,\dots,K_r$ be the runs of $Y$ with respect to the order of $[m]\setminus J$, and put $\widehat K=K\cup J$ if $K\ni a-1$ or $K\ni b+1$, and $\widehat K=K$ otherwise. Then
+\[
+X(J\cup Y)=\sum_tX(\widehat K_t)=\sum_tX_{d(K_t)} ,
+\]
+each $\widehat K_t$ is a proper interval of $[m]$ different from $J$, and it is the set of gaps enclosed in the $n$-gon by the diagonal $d(K_t)$.
+\end{lemma}
+\begin{proof}
+A run $K$ of $Y$ (in the order of $[m]\setminus J$) that contains neither $a-1$ nor $b+1$ lies on one side of $J$ and is not adjacent to $J$, so it is an interval of $[m]$ and a run of $J\cup Y$. At most one run $K^*$ contains $a-1$ or $b+1$ (these two are adjacent in $[m]\setminus J$), and then $K^*\cup J$ is a run of $J\cup Y$. If no run does, $J$ is itself a run and contributes $X_J=0$. These are all the runs of $J\cup Y$; none is $[m]$ since $K\subsetneq[m]\setminus J$. By Lemma~\ref{lem:slack}(iii), $X(J\cup Y)=\sum_tX(\widehat K_t)$, and the intervals $\widehat K_t$ are proper and differ from $J$ (each either contains a gap outside $J$ or is disjoint from $J$).
+For the last assertion let $d(K)=(v_p,v_q)$. The vertices of the $n$-gon strictly between $v_p$ and $v_q$ are $v_{p+1},\dots,v_{q-1}$ together with the removed vertices $a+1,\dots,b+1$ if and only if $v_p\le a$ and $v_q\ge b+2$; since $(v_p,v_q)$ is not the edge $\{a,b+2\}$, in that case $v_p<a$ or $v_q>b+2$, which says that the gap $a-1$ (vertex $a$) or the gap $b+1$ (vertex $b+2$) lies in $K$. If instead $v_q\le a$ or $v_p\ge b+2$, then $K$ contains neither $a-1$ nor $b+1$ and no removed vertex is enclosed. Hence the enclosed gaps are $K\cup J$ if $K\ni a-1$ or $b+1$, and $K$ otherwise, i.e.\ $\widehat K$; and $X_{d(K)}=X(\widehat K)$ by Lemma~\ref{lem:slack}(i).
+\end{proof}
+
+\begin{thmlet}[Poles and reducibility]\label{thm:B}
+Let $n\ge4$ and a positive slice be given.
+\begin{enumerate}
+\item[(a)] For $y\in\Ar$ the following are equivalent: (1) $y\in\Ar^\circ$; (2) $Q(y)$ is irreducible; (3) $A_n$ is bounded near $y$ in $\Ar^\circ$ (there is a neighbourhood $U$ of $y$ in $H$ with $\sup_{U\cap\Ar^\circ}A_n<\infty$). Moreover $\Ar\setminus\Ar^\circ=\bigcup_JF_J$ is the boundary $\partial\Ar$ of $\Ar$ in $H$. So within $\Ar$ the set where $A_n$ is unbounded and the set where $Q$ is reducible both equal $\partial\Ar$. (Outside $\Ar$ the matrix $Q$ is not stochastic, and nothing is claimed.)
+\item[(b)] Let $y\in F_J^\circ$. For each ordering $u$ of $J$ let $\mathcal C_u$ be the set of words with prefix $u$. Then the closed communicating classes of $Q(y)$ are exactly the $|J|!$ sets $\mathcal C_u$; every other word, $\vn$ included, is transient. If $m'=m-|J|\ge2$, the matrix $Q$ restricted to $\mathcal C_u$ is stochastic, irreducible and reversible, with weights $\nu(uv)=\prod_{k=1}^{|v|}C/X(J\cup S_k(v))$ ($\nu(u)=1$), and the mean return time to $u$ of its trace on $\{u\}\cup L_u$ ($L_u=L\cap\mathcal C_u$) equals $1+C^{\,m'-1}A^{\rm out}(y)$. If $m'=1$, $\mathcal C_u=\{u\}$ is a single absorbing word.
+\item[(c)] For $y\in F_J^\circ$, as $y'\to y$ in $H$ with $X_J(y')\ne0$ (in particular as $y'\to y$ inside $\Ar^\circ$),
+\begin{equation}\label{eq:res}
+\lim X_J(y')A_n(y')=A^{\rm in}(y)\,A^{\rm out}(y)>0 .
+\end{equation}
+Define the \emph{reduced return time} of a chain on the word tree of $k\ge2$ letters in which the ratio of the erasure probability to the extension probability at a word with letter set $S$ is $X'(S)/u$ ($u$ a \emph{unit}), as $(\tau-1)/u^{k-1}$, where $\tau$ is the mean return time to the first state (the empty word, or the word $u$ in (b)) of the trace on that state and the maximal words. ($\tau=1/p_0$ and the stationary law depend only on these ratios, not on the holding probabilities.)
+If $|J|\ge2$, the reduced return time of the word-tree chain of the restricted datum (unit $C_J$) is $A^{\rm in}$ (Theorem~A); if $m'\ge2$, the reduced return time of the chain on $\mathcal C_u$, in the sense of (b) (unit $C$), is $A^{\rm out}$.
+Thus, for $|J|\ge2$ and $m'\ge2$, the residue of $A_n$ is the product of the reduced return times of the restricted chain and of the chain on a closed class.
+If $|J|=1$ or $m'=1$ the corresponding factor is $A_3=1$ by convention: for $|J|=1$ there is no restricted chain, and for $m'=1$ the class chain has one state and return time $1$, so its reduced return time is $0$, not $A^{\rm out}=1$.
+\end{enumerate}
+\end{thmlet}
+\begin{proof}
+(a) \emph{(1)$\Rightarrow$(2),(3).} If $y\in\Ar^\circ$ then $Q$ is irreducible (Lemma~\ref{lem:mu}), and $A_n$ is finite and continuous on a neighbourhood of $y$ contained in $\Ar^\circ$ (open set), hence bounded near $y$.
+\emph{(2)$\Rightarrow$(1).} Suppose $y\in\Ar\setminus\Ar^\circ$, so some $X_J(y)=0$. Let $u$ be a word with $S_u=J$ (it has length $|J|\le m-1$). Its erasure entry is $X(J)/(mC)=0$; appending keeps the prefix $u$, and erasing from $uv$ with $v\ne\varnothing$ leaves a word with prefix $u$. So $\mathcal C_u$ is closed, and $\vn\notin\mathcal C_u$: $Q(y)$ is reducible.
+\emph{(3)$\Rightarrow$(1).} With $X_J(y)=0$ as above, let $y^\circ\in\Ar^\circ$ (Lemma~\ref{lem:witness}(a)) and $y_t=(1-t)y+ty^\circ$; by Lemma~\ref{lem:witness}(c), $y_t\in\Ar^\circ$ for $0<t\le1$, $y_t\to y$ as $t\to0$, and $X_J(y_t)=tX_J(y^\circ)\to0$. Every diagonal extends to a triangulation, and for $y'\in\Ar^\circ$ one has $0<X_e(y')\le y'(e)\le C$ (since $y_i=X(\{i\})\ge0$ and $X(S)\le y(S)$); all terms of $A_n$ are positive, so $A_n(y_t)\ge X_J(y_t)^{-1}C^{-(n-4)}\to\infty$, and $A_n$ is unbounded in every neighbourhood of $y$.
+\emph{Boundary.} $\Ar^\circ$ is open in $H$ and $\Ar\setminus\Ar^\circ=\bigcup_JF_J$ by definition. By Lemma~\ref{lem:witness}(c), every $y\in F_J$ is a limit of points of $H$ with $X_J<0$, which are not in $\Ar$; so $F_J\subseteq\partial\Ar$, while $\Ar^\circ$ lies in the interior of $\Ar$.
+
+(b) At $y\in F_J^\circ$, $X(S)=\sum_tX(J_t)$ vanishes for proper $S$ only if every run of $S$ has $X=0$, i.e.\ every run equals $J$, i.e.\ $S=J$. So every erasure entry is positive except those at words $u$ with $S_u=J$. Each $\mathcal C_u$ is closed (as in (a)), and strongly connected: for $w\in\mathcal C_u$, $w\ne u$, one has $S_w\supsetneq J$, so the tree edges inside $\mathcal C_u$ have both entries positive. A word $w$ lying in no $\mathcal C_u$ has no prefix with letter set $J$, so all its prefixes have positive erasure entries and $w$ reaches $\vn$; $\vn$ reaches every $u$ by extensions, and no $\mathcal C_u$ leads back. So all these words are transient and the closed classes are exactly the $\mathcal C_u$.
+Within $\mathcal C_u$ the rows of $Q$ are supported in $\mathcal C_u$, hence stochastic there. If $m'=1$ then $|u|=m-1$ and $\mathcal C_u=\{u\}$. Let $m'\ge2$. Detailed balance with $\nu(u)=1$, $\nu(uva)=\nu(uv)\,C/X(J\cup S_{va})$ is verified as in Lemma~\ref{lem:mu}, using $X(J\cup T)>0$ for all proper $J\cup T\ne J$, and gives irreducibility and reversibility. By Lemma~\ref{lem:meyer} (the hidden states are the words of $\mathcal C_u$ of lengths $|J|+1,\dots,m-2$; the window $\{u\}\cup L_u$ is nonempty and reached from them) the return time to $u$ of the trace on $\{u\}\cup L_u$ is $\nu(\{u\}\cup L_u)/\nu(u)=1+\sum_{|uv|=m-1}\nu(uv)=1+C^{m'-1}\sum_{\sigma'}\prod_{k=1}^{m'-1}X(J\cup\sigma'_{\le k})^{-1}$, the sum over orderings $\sigma'$ of $[m]\setminus J$. By Lemma~\ref{lem:contr}, $D'(Y)=X(J\cup Y)$ is the sum, over the runs $K$ of $Y$ (in the order of $[m]\setminus J$), of the positive numbers $X'_K=X_{d(K)}=X(\widehat K)$ ($\widehat K\ne J$ is a proper interval, so $X(\widehat K)>0$ at $y\in F_J^\circ$), so Proposition~\ref{prop:trees} applies with $m'$ letters and gives $A(X')=A^{\rm out}(y)$.
+
+(c) Write $X_JA_n=\sum_{\Theta\ni J}\prod_{e\ne J}X_e^{-1}+X_J\sum_{\Theta\not\ni J}\prod_eX_e^{-1}$. At $y\in F_J^\circ$ all $X_e$ with $e\ne J$ are positive, so for $y'\to y$ the second term tends to $0$ and the first is continuous. A triangulation containing the diagonal $(a,b+2)$ is the union of a triangulation of $P_J$ and one of $P^{\rm out}$, and the weights are those of the $n$-gon; this gives \eqref{eq:res}, and both factors are positive. For $|J|\ge2$ the restricted datum is a positive slice in the interior of its own region (its $X_K$, $K\subsetneq J$, are positive at $y\in F_J^\circ$), so Theorem~A gives its return time $1+C_J^{|J|-1}A^{\rm in}$; the class chain was computed in (b).
+\end{proof}
+
+\begin{example}[$n=4$, $n=5$]\label{ex:poles}
+For $n=4$, $\Ar$ is the segment $0\le y_1\le C$; at $y_1=0$ ($J=\{1\}$) the word $(1)$ has erasure entry $0$ and is absorbing, $\mathcal C_{(1)}=\{(1)\}$, $\vn$ and $(2)$ are transient, and $y_1A_4=1+y_1/y_2\to1=A^{\rm in}A^{\rm out}$ (here $|J|=1$ and $m'=1$, both factors are $A_3=1$).
+For $n=5$ see Section~\ref{sec:examples}.
+\end{example}
+
+\section{The Markov polytope}\label{sec:C}
+
+The \emph{Markov polytope} $M_N$ is the set of $N\times N$ row-stochastic matrices, a product of $N$ simplices of dimension $N-1$. Its vertices are the matrices with exactly one entry $1$ in each row. Its faces are the sets $\{P\in M_N:\ P_{wv}=0\ \text{for }(w,v)\in Z\}$ for sets $Z$ of positions leaving some entry free in each row (a face of a product of simplices is a product of faces of the simplices); the smallest face containing a matrix $P_0$ is $\{P\in M_N:\operatorname{supp}P\subseteq\operatorname{supp}P_0\}$.
+
+\begin{lemma}[$0/1$ bound]\label{lem:zeroone}
+A set $V'$ of $0/1$ points whose affine hull has dimension $d$ has at most $2^d$ points, and each point of $V'$ is a vertex of $\operatorname{conv}V'$.
+\end{lemma}
+\begin{proof}
+Points of $\{0,1\}^k$ are vertices of the cube, hence of any polytope inside the cube containing them. Some $d$ coordinates restrict to an affine isomorphism from the affine hull onto $\R^d$ (the linear part has rank $d$); $V'$ maps injectively into $\{0,1\}^d$, so $|V'|\le2^d$.
+\end{proof}
+
+\begin{thmlet}[Affine section; face for face]\label{thm:C}
+Let $n\ge4$ and a positive slice be given.
+\begin{enumerate}
+\item[(i)] $y\mapsto Q(y)$ is an injective affine map from $H$ into the matrices with row sums one, and $Q(y)\in M_N$ if and only if $y\in\Ar$. Thus $Q(H)\cap M_N=Q(\Ar)$ is the intersection of $M_N$ with an $(n-3)$-dimensional affine subspace, affinely isomorphic to $\Ar$.
+\item[(ii)] $\Ar$ is a polytope with nonempty interior $\Ar^\circ$, defined by the $f=n(n-3)/2$ inequalities $X_J\ge0$, each irredundant; so $\Ar$ has exactly $f$ facets $F_J$.
+\item[(iii)] (face for face) For a nonempty face $\Gamma$ of $\Ar$ let $\Phi(\Gamma)$ be the smallest face of $M_N$ containing $Q(\Gamma)$. Then $Q(H)\cap\Phi(\Gamma)=Q(\Gamma)$, and for faces $\Gamma,\Gamma'$ of $\Ar$: $\Gamma\subseteq\Gamma'\iff\Phi(\Gamma)\subseteq\Phi(\Gamma')$. In particular $\Gamma\mapsto\Phi(\Gamma)$ is injective and is an order embedding of the face lattice of $\Ar$ into the face lattice of $M_N$. Conversely, every nonempty intersection of $Q(\Ar)$ with a face of $M_N$ equals $Q(\Gamma)$ for a face $\Gamma$ of $\Ar$; so the faces of the section are exactly these intersections. (The map need not be onto the faces of $M_N$.)
+\item[(iv)] No point of $Q(H)$ is a vertex of $M_N$; hence $Q(\Ar)$ is not a face of $M_N$.
+\end{enumerate}
+\end{thmlet}
+\begin{proof}
+(i) Rows sum to one and entries are affine in $y$ (the $c_I$ are fixed). Injective: $Q((i),\vn)=y_i/(mC)$ for $i\le m$ (the word $(i)$ has $S=\{i\}$, which contains no interval of size $\ge2$), and these coordinates determine $y\in H$. The statement on $M_N$ is Lemma~\ref{lem:stoch}.
+(ii) $\Ar$ is bounded: $y_i=X(\{i\})\ge0$ and $\sum y_i=C$. Its interior is nonempty by Lemma~\ref{lem:witness}(a). Facets: let $y^*\in F_J^\circ$ (Lemma~\ref{lem:witness}(b)) and $y^\circ\in\Ar^\circ$; since $X_J(y^*)=0<X_J(y^\circ)$, $X_J$ is a non-constant affine function on $H$ and $\{X_J=0\}$ is a hyperplane of $H$, of dimension $n-4$. All other $X_{J'}$ are positive at $y^*$, hence on a neighbourhood of $y^*$, so a neighbourhood of $y^*$ in this hyperplane lies in $F_J$; thus $\dim F_J=n-4$ and $F_J$ is a facet. By Lemma~\ref{lem:witness}(c) $y^*+\epsilon(y^*-y^\circ)$ violates only $X_J\ge0$ for small $\epsilon>0$, so no inequality can be dropped, and the facets $F_J$ are $f$ distinct facets.
+(iii) Let $\Gamma$ be a nonempty face, $y_0$ in its relative interior and $\Sigma=\{J: X_J(y_0)=0\}$. Then $X_J\equiv0$ on $\Gamma$ for $J\in\Sigma$ (a nonnegative affine function vanishing at a relative interior point vanishes on the face), and $\Gamma=\{y\in\Ar:X_J=0\ \forall J\in\Sigma\}$: indeed $\Gamma=\Ar\cap\{h=0\}$ for an affine $h\ge0$ on $\Ar$, and by the affine Farkas lemma $h=\lambda_0+\sum_J\lambda_JX_J$ with $\lambda\ge0$; $h(y_0)=0$ forces $\lambda_0=0$ and $\lambda_J=0$ unless $J\in\Sigma$, so $h$ vanishes on the right-hand side. The entries of $Q$ are affine and nonnegative on $\Gamma$, so an entry vanishing at $y_0$ vanishes on $\Gamma$; hence $\Phi(\Gamma)=\{P\in M_N:\operatorname{supp}P\subseteq\operatorname{supp}Q(y_0)\}$ and $Q(\Gamma)\subseteq\Phi(\Gamma)$. Conversely let $Q(y)\in\Phi(\Gamma)$, so $y\in\Ar$. For $J\in\Sigma$ the word $u$ with $S_u=J$ has erasure entry $X_J/(mC)$, which vanishes at $y_0$, hence at $y$: $X_J(y)=0$. Thus $y\in\Gamma$, proving $Q(H)\cap\Phi(\Gamma)=Q(\Gamma)$.
+If $\Gamma\subseteq\Gamma'$ then $Q(\Gamma)\subseteq Q(\Gamma')\subseteq\Phi(\Gamma')$, so $\Phi(\Gamma)\subseteq\Phi(\Gamma')$ by minimality. If $\Phi(\Gamma)\subseteq\Phi(\Gamma')$ then $Q(\Gamma)\subseteq Q(H)\cap\Phi(\Gamma')=Q(\Gamma')$, so $\Gamma\subseteq\Gamma'$ since $Q$ is injective.
+For the converse, let $G=\{P:P_{wv}=0,\ (w,v)\in Z\}$ be a face of $M_N$ with $Q(\Ar)\cap G\ne\varnothing$. The entries in $Z$ are nonnegative affine functions $e_1,\dots,e_r$ of $y$ on $\Ar$, so $\{y\in\Ar:e_1=\dots=e_r=0\}=\{y\in\Ar:e_1+\dots+e_r=0\}$ is a face of $\Ar$ (the zero set of a nonnegative affine function), which is nonempty by assumption, and its image is $Q(\Ar)\cap G$.
+(iv) For $m\ge2$ every $Q(y)$ has the entry $Q(\vn,(a))=1/m\in(0,1)$, so it is not a $0/1$ matrix. A nonempty face of a polytope has vertices, and these are vertices of the polytope; so $Q(\Ar)$ is not a face. (For $n\ge5$ counting gives the same without the entries: the $\Cat_{n-2}$ vertices of $\Ar$, quoted from \cite{ABHY}, would be $0/1$ points of an $(n-3)$-dimensional affine subspace, at most $2^{n-3}$ by Lemma~\ref{lem:zeroone}, but $\Cat_{n-2}>2^{n-3}$.)
+\end{proof}
+
+\begin{remark}
+By the quoted theorem of \cite{ABHY} the faces of $\Ar$ are the sets $\{X_J=0,\ J\in\Sigma\}\cap\Ar$ for sets $\Sigma$ of pairwise compatible diagonals (nested, or separated by at least one gap). The proof of (iii) uses only that $\Ar=\{X_J\ge0\}$ is a polytope; the quoted theorem serves to name the faces and in the counting argument of (iv).
+The smallest face of $M_N$ containing the whole section, $\Phi(\Ar)$, is the face of matrices supported on the tree edges (in both directions) and on the diagonal entries of the nonempty words; its dimension (the sum over the rows of the support size minus one) is $3,17,79,409$ for $n=4,\dots,7$ (Checked), much larger than $\dim\Ar=n-3$.
+\end{remark}
+
+\begin{thmlet}[Sub-polytopes in the authors' sense]\label{thm:D}
+Call a polytope a \emph{sub-polytope of $M_N$} if it is the convex hull of a subset $V'$ of the vertices of $M_N$. If it has dimension $d$, then $|V'|\le2^d$ and $V'$ is its vertex set. Consequently a polytope of dimension $d\ge2$ with more than $2^d$ vertices is not a sub-polytope of any $M_N$. Every polytope combinatorially equivalent to the $d$-dimensional associahedron, $d\ge2$, has $\Cat_{d+1}>2^d$ vertices, so none is a sub-polytope of any $M_N$. (For $d=1$ the segment is the only associahedron with $2=2^1$ vertices.)
+\end{thmlet}
+\begin{proof}
+The vertices of $M_N$ are $0/1$ matrices, so Lemma~\ref{lem:zeroone} gives the first two assertions. For the Catalan numbers, $\Cat_3=5>4$ and $\Cat_{k+1}=\frac{2(2k+1)}{k+2}\Cat_k\ge2\Cat_k$ for $k\ge1$, so $\Cat_{d+1}>2^d$ for $d\ge2$.
+\end{proof}
+The $0/1$ bound is Known \cite{Ziegler}; the short argument of Lemma~\ref{lem:zeroone} is included for completeness.
+
+\begin{remark}[The section statement alone is soft]\label{rem:soft}
+Every bounded full-dimensional polytope $\{x\in\R^d:\ell_k(x)\ge0,\ k\le f\}$ ($\ell_k$ affine) is an affine section of a Markov polytope: choose $M_k>\max\ell_k$, give each $k$ a block of two states with first row $(\ell_k/M_k,\,1-\ell_k/M_k)$ and a fixed second row, and take the block-diagonal matrix; it is stochastic exactly when $0\le\ell_k\le M_k$, i.e.\ on the polytope, and $x\mapsto$ matrix is injective because the linear parts of the $\ell_k$ span $\R^d$ for a bounded full-dimensional polytope. The content of Theorems~A--C is that the same entries \eqref{eq:Q} also realise the amplitude as a return time, the poles as reducibility, and the faces as support patterns.
+\end{remark}
+
+\begin{example}[$n=4$, continued]
+$Q(H)\cap M_3$ is the segment $y_1\in[0,C]$; its endpoints have first row $(0,\tfrac12,\tfrac12)$ and are not vertices of $M_3$.
+\end{example}
+
+\section{Remark: a second colour ordering}\label{sec:colour}
+
+Let $b=(b_1,\dots,b_{n-1})$ be a linear order of the legs $1,\dots,n-1$ (a second cyclic order cut at leg $n$), with positions $\operatorname{pos}(\ell)$.
+For a triangulation $\Theta$ of the $n$-gon call a triangle $(i,k,j)$ ($i<k<j$) a \emph{node} with leg sets $\Lambda_L=[i,k-1]$, $\Lambda_R=[k,j-1]$, $\Lambda=[i,j-1]$. $\Theta$ is \emph{$b$-compatible} if the legs of every node form a block of consecutive entries of $b$; the node is \emph{flipped} if $\Lambda_R$ precedes $\Lambda_L$ in $b$. Put $\varepsilon_b(\Theta)=(-1)^{\#\text{flipped nodes}}$ and
+\[
+A_n(\alpha|b)=\sum_{\Theta\ b\text{-compatible}}\varepsilon_b(\Theta)\prod_{d\in \Theta}X_d^{-1}.
+\]
+For $b=(1,\dots,n-1)$ nothing is flipped and $A_n(\alpha|b)=A_n$.
+A word $w\in L$ determines the ordering $\sigma_w$ and the Cartesian tree $\Theta(\sigma_w)$ (the letter of latest position in $\sigma_w$ within the current interval is the root, and one recurses on the left and right sub-intervals); node $(g;[\mathrm{lo},\mathrm{hi}])$ of this binary tree is the triangle $(\mathrm{lo},g+1,\mathrm{hi}+2)$, and $\Theta(\sigma)$ is a triangulation. Let $L_\pm$ be the set of $w\in L$ for which $\Theta(\sigma_w)$ is $b$-compatible with $\varepsilon_b=\pm1$, $B_\pm=\{\vn\}\cup L_\pm$, and $t_\pm$ the mean return time to $\vn$ of the trace of $Q$ on $B_\pm$ ($t=1$ if $B_\pm=\{\vn\}$).
+
+\begin{proposition}\label{prop:colour}
+For $y\in\Ar^\circ$: $t_+-t_-=C^{\,n-3}A_n(\alpha|b)$.
+\end{proposition}
+\begin{proof}
+\emph{Per-tree weight.} For an interval $J$ and a binary tree $\Theta$ on $J$ let $\Sigma(\Theta)=\sum_{o:\,\Theta(o)=\Theta}\prod_{k=1}^{|J|-1}D(o_{\le k})^{-1}$ over orderings $o$ of $J$ with Cartesian tree $\Theta$. We show $\Sigma(\Theta)=\prod_{v\ne\mathrm{root}}D(J_v)^{-1}$ by induction on $|J|$. For $\Theta=(i;\Theta_L,\Theta_R)$: $\Theta(o)=\Theta$ iff $o_{|J|}=i$ and the restrictions $o^L,o^R$ to $J_{<i},J_{>i}$ have trees $\Theta_L,\Theta_R$; the orderings of $J\setminus i$ with these restrictions are the shuffles of $(o^L,o^R)$, and prefixes of length $\le|J|-1$ are prefixes of the shuffle. By the proof of Lemma~\ref{lem:product} (which treats each pair $(o^L,o^R)$ separately) the sum factorises into a bracket for $o^L$ and one for $o^R$; the first equals $D(J_{<i})^{-1}\Sigma(\Theta_L)$ (its last prefix is $J_{<i}$; the factor is $1$ if $J_{<i}=\varnothing$), and likewise for $o^R$.
+\emph{Conclusion.} By Lemma~\ref{lem:meyer} (hidden states reach $B_\pm\ni\vn$ because $Q$ is irreducible), $t_\pm=\mu(B_\pm)=1+\sum_{w\in L_\pm}\mu(w)$. The set $L_\pm$ is the disjoint union, over $b$-compatible $\Theta$ of sign $\pm$, of the fibres $\{w\in L:\Theta(\sigma_w)=\Theta\}$, and $\sum_{\text{fibre}}\mu=C^{m-1}\prod_{v\ne\mathrm{root}}X_{J_v}^{-1}$ by the claim with $D=X$ (the non-root nodes are the diagonals of $\Theta$). Subtracting gives the proposition.
+\end{proof}
+Up to an overall sign depending on conventions, $A_n(\alpha|b)$ is the double partial amplitude of Cachazo, He and Yuan, and it satisfies the Berends--Giele double-current recursion of Mafra \cite{CHY,Mafra}; both identifications are quoted and not proved here (the script verifies the recursion against the signed sum).
+
+\section{Worked example: \texorpdfstring{$n=5$}{n = 5}}\label{sec:examples}
+
+Take $n=5$, $m=3$, with $c_{12}=c_{23}=c_{123}=1$, so $C=3$, and $y=(1,1,1)$.
+Then $X(\{i\})=1$, $X(\{1,2\})=y_1+y_2-c_{12}=1$, $X(\{2,3\})=1$, and $X(\{1,3\})=y_1+y_3=2$ (the set $\{1,3\}$ contains no interval of size $\ge2$); the five planar variables $X_{\{1\}},X_{\{2\}},X_{\{3\}},X_{\{1,2\}},X_{\{2,3\}}$ all equal $1$, so $y\in\Ar^\circ$. In terms of invariants $X_{\{1,2\}}=s_{123}=s_{45}$ and $X_{\{2,3\}}=s_{234}=s_{15}$, and $A_5=\frac1{s_{12}s_{34}}+\frac1{s_{23}s_{45}}+\frac1{s_{34}s_{51}}+\frac1{s_{45}s_{12}}+\frac1{s_{51}s_{23}}$.
+
+\paragraph{The chain.}
+There are $N=10$ states: $\vn$; the words $(i)$; the six words $(ij)$.
+From \eqref{eq:Q}: $Q(\vn,(i))=\tfrac13$; $Q((i),(ij))=\tfrac13$ and $Q((i),\vn)=\delta(\{i\})/3=\tfrac19$; the holding probability of $(i)$ is $1-\tfrac19-\tfrac23=\tfrac29$; and for two-letter words $Q((ij),(i))=\delta(\{i,j\})/3$, which is $\tfrac19$ for $\{1,2\},\{2,3\}$ and $\tfrac29$ for $\{1,3\}$, the rest being held.
+By \eqref{eq:mu}: $\mu(\vn)=1$, $\mu((i))=3$, $\mu((12))=\mu((21))=\mu((23))=\mu((32))=9$, $\mu((13))=\mu((31))=\tfrac92$ (Figure~\ref{fig:tree}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize,inner sep=2pt},
+ box/.style={draw,rounded corners=1.5pt},hid/.style={draw,dashed,rounded corners=1.5pt}]
+\node[box] (r) at (0,2.6) {$\vn$ : $1$};
+\foreach \i/\x in {1/-4.6,2/0,3/4.6}{\node[hid] (w\i) at (\x,1.3) {$(\i)$ : $3$}; \draw (r)--(w\i);}
+\node[box] (a) at (-5.9,0) {$(12)$ : $9$}; \node[box] (b) at (-3.3,0) {$(13)$ : $9/2$};
+\node[box] (c) at (-1.3,0) {$(21)$ : $9$}; \node[box] (d) at (1.3,0) {$(23)$ : $9$};
+\node[box] (e) at (3.3,0) {$(31)$ : $9/2$}; \node[box] (f) at (5.9,0) {$(32)$ : $9$};
+\draw (w1)--(a); \draw (w1)--(b); \draw (w2)--(c); \draw (w2)--(d); \draw (w3)--(e); \draw (w3)--(f);
+\end{tikzpicture}
+\caption{The ten states for $n=5$ at $C=3$, $y=(1,1,1)$, with $\mu$. Solid boxes: the window $B$; dashed: hidden states.}\label{fig:tree}
+\end{figure}
+
+\paragraph{Return time (Theorem A).}
+$\mu(B)=1+9\cdot4+\tfrac92\cdot2=46$ (the empty word and the six maximal words), so $p_0=1/46$ and $\tau=46$.
+The triangulations of the pentagon correspond to the five compatible pairs $\{1\}\{3\}$, $\{1\}\{12\}$, $\{2\}\{12\}$, $\{2\}\{23\}$, $\{3\}\{23\}$, so $A_5=5$ and $1+C^{2}A_5=1+9\cdot5=46$.
+The hidden states are $(1),(2),(3)$. From $(i)$ the next visit to $B$ is $\vn$ with probability $\frac{1/9}{7/9}=\tfrac17$ and each of the two words $(ij)$ with probability $\frac{1/3}{7/9}=\tfrac37$. Hence the trace has $T(\vn,\vn)=\tfrac17$ and $T(\vn,(ij))=\tfrac13\cdot\tfrac37=\tfrac17$ for each of the six maximal words; for a maximal word $(ij)$ with erasure probability $e=Q((ij),(i))$ and $k$ the third letter, $T((ij),\vn)=e/7$, $T((ij),(ik))=3e/7$, $T((ij),(ij))=1-e+3e/7$, and all other entries of the row vanish. The stationary law of $T$ is $\mu|_B/46$: for instance $\sum_b\mu(b)T(b,\vn)=\tfrac17+4\cdot9\cdot\tfrac1{63}+2\cdot\tfrac92\cdot\tfrac2{63}=\tfrac17+\tfrac47+\tfrac27=1=\mu(\vn)$; the mean return time is $46$.
+(For comparison, Example~\ref{ex:four2} gives $\tau=5$ for $n=4$. The matching process of Section~\ref{sec:chain} on this slice returns to its empty state in $\prod_iy_i\,A_5/C=5/3$ ticks on average.)
+
+\paragraph{Poles (Theorem B).}
+Take $c$ as above and $y=(\tfrac12,\tfrac12,2)$, $C=3$. Then $X_{\{1,2\}}=0$, while $X_{\{1\}}=X_{\{2\}}=\tfrac12$, $X_{\{3\}}=2$, $X_{\{2,3\}}=\tfrac32$ are positive, so $y\in F_{[1,2]}^\circ$.
+The erasure entries of $(12)$ and $(21)$ vanish; these are absorbing words, $\mathcal C_{(12)}=\{(12)\}$ and $\mathcal C_{(21)}=\{(21)\}$ are the $|J|!=2$ closed classes, and the other eight states, $\vn$ included, are transient. Here $m'=1$.
+Here $A^{\rm in}=1/X_{\{1\}}+1/X_{\{2\}}=4$ (the four-point amplitude of the restricted datum, whose chain is the $n=4$ example with return time $5=1+C_J\cdot4$, $C_J=1$; $|J|=2$ so this factor is a reduced return time) and $A^{\rm out}=1$ ($P^{\rm out}$ is a triangle, $m'=1$, the class chain is the single absorbing word and $A^{\rm out}$ is the convention $A_3=1$); so $X_{\{1,2\}}A_5\to4=1/y_1+1/y_2$, the contribution of the two trees through the diagonal.
+
+\paragraph{The polytope (Theorem C, D).}
+$H$ has dimension $2$ and $\Ar$ is a pentagon with $\Cat_3=5$ vertices and $f=5$ facets: its vertices are $y=(0,3,0)$, $(0,1,2)$, $(1,0,2)$, $(2,0,1)$, $(2,1,0)$, which are the triangulations $\{1\}\{3\}$, $\{1\}\{12\}$, $\{2\}\{12\}$, $\{2\}\{23\}$, $\{3\}\{23\}$; the pole point above, $y=(\tfrac12,\tfrac12,2)$, is the midpoint of the edge $F_{[1,2]}$ between $(0,1,2)$ and $(1,0,2)$.
+Its $11$ faces (the pentagon, five edges, five vertices) embed in the faces of $M_{10}$ (dimension $90$): the face $\Phi(\Ar)$ of the section as a whole has dimension $17$, and passing to a smaller face of $\Ar$ removes the erasure entries of the words whose letter sets are unions of runs that are tight intervals (e.g.\ at the vertex $\{1\}\{12\}$ the entries $Q((1),\vn)$, $Q((12),(1))$, $Q((21),(2))$).
+Since $5>2^2=4$, the pentagon is not the convex hull of vertices of any Markov polytope; and, as in every case, the first row of every $Q(y)$ is $(0,\tfrac13,\tfrac13,\tfrac13,0,\dots)$, so no point of the section is a vertex of $M_{10}$.
+
+\section{What is not claimed}\label{sec:notclaimed}
+
+\begin{itemize}
+\item \emph{Tree level and scalar only.} Only the planar cubic scalar tree amplitude of massless legs is treated. Loops, spin (gluons, fermions), massive legs, and colour-dressed (matrix) amplitudes beyond Proposition~\ref{prop:colour} are not claimed; a colour-dressed version needs a hypothesis on the circuits (``single sector'') and is not treated.
+\item \emph{Positive slice only; no real kinematics.} All statements concern points with all $c_I>0$ and, for Theorem~A, all planar variables positive. Nothing is said about real or physical kinematic regions (for four real massless legs exactly one of $s,t,u$ is positive, which is not the region considered here), where $Q$ need not be stochastic. The mean return times are those of the chain on the positive slice; no continuation is claimed.
+\item \emph{The chain is supplied, not derived.} The kernel \eqref{eq:Q}, its window $B=\{\vn\}\cup L$ and the set-dependent erasure rates $X(S)/(mC)$ are inputs. They are not derived from the dynamics of the matching process of Section~\ref{sec:chain} or from a consistency requirement on observers, and no claim is made that a physical observer realises them. The stated relation between the matching process and the same ordering sum is quoted without proof.
+\item \emph{Closed classes at one facet only.} Theorem~B describes the closed classes in the interior and at points of exactly one facet; at points on several facets the closed classes are not described here.
+\item \emph{No uniqueness.} The erasure rule on disconnected sets matters. Halve the erasure probability on disconnected sets $S$: singleton entries are unchanged, and the stochastic region at $n=4$ (where there are no disconnected sets) is unchanged. At $m=3$ the only disconnected proper set is $\{1,3\}$; the weights of $(13),(31)$ double, and since $X(\{1,3\})=y_1+y_3$, $\frac1{y_1X(13)}+\frac1{y_3X(13)}=\frac1{y_1y_3}$, so the return odds, in the sense $(\tau-1)/C^2$, become $A_5+1/(y_1y_3)$: the term $1/(y_1y_3)$ has coefficient $2$.
+\item \emph{Quoted, not proved.} The combinatorial type of $\Ar$ (associahedron, $\Cat_{n-2}$ vertices, faces as compatible diagonals) is quoted from \cite{ABHY}; the duality between triangulations and planar cubic trees is standard; the identifications of Section~\ref{sec:colour} with the CHY and Mafra amplitudes are quoted; the relation to the matching process is quoted.
+\end{itemize}
+
+\section{Relation to the conjecture}\label{sec:conj}
+
+The white paper of the Trace Institute \cite{WP} (which uses the framework of Hoffman and co-authors \cite{HPP}; this paper uses only its definitions of the trace and of the Markov polytope) lists as Conjecture~7 (Table~1, p.~8): ``Scattering amplitudes arise from properties of relevant Markov chains, with ABHY associahedra appearing as subpolytopes of the Markov polytope.''
+The word ``relevant'' is not defined there. The authors define the Markov polytope $M_n$ as the set of all $n\times n$ row-stochastic matrices, of dimension $n(n-1)$ with $n^n$ vertices \cite[Appendix~A.1, pp.~25--27]{HPP}.
+They use ``sub-polytope'' for the convex hull of a subset of vertices of $M_n$: for example the Birkhoff polytope of doubly stochastic matrices, which they describe as generated by a subset of $n!$ of the $n^n$ vertices \cite[Appendix~A.2, p.~30]{HPP}.
+The authors do not state the affine-section reading used in Theorem~C. The chain of this paper is defined without reference to that framework; the framework is used only to say which statement is compared.
+
+Relative to that sentence, this paper establishes the following for one explicit chain, and nothing about the class of ``relevant'' chains in general.
+\begin{itemize}
+\item First clause: the return time of the trace of the chain \eqref{eq:Q} is the planar cubic scalar tree amplitude (Theorem~A); poles are reducibility with residue restriction times contraction (Theorem~B, with the stated conventions).
+\item Second clause, in the authors' sense of ``sub-polytope'' (convex hull of vertices): no associahedron of dimension $\ge2$ occurs (Theorem~D).
+\item Second clause, as an affine section: the ABHY associahedron is the intersection of $M_N$ with an affine subspace, and its faces embed in the faces of $M_N$ with inclusion in both directions (Theorem~C).
+\end{itemize}
+
+\appendix
+\section{How to check this paper}\label{app:check}
+
+The file \texttt{check\_unit\_a.py} needs Python~3 with \texttt{sympy} and \texttt{numpy}; apart from the standard library it imports nothing and no file of the project. Run
+\begin{center}\texttt{python3 check\_unit\_a.py}\end{center}
+(a few seconds). It prints one line per group of checks and, last,
+\begin{center}\texttt{checks: 2971, failures: 0}\end{center}
+The groups are: the dictionary $y,c\mapsto s_{ij}$, \eqref{eq:C}--\eqref{eq:XJ}, Lemma~\ref{lem:slack}; \eqref{eq:shuffle} (symbolic), \eqref{eq:rec}, the product lemma; \eqref{eq:trees} against triangulation sums ($n=4,\dots,8$); the chain, \eqref{eq:mu}, the trace, Lemma~\ref{lem:meyer}, \eqref{eq:L}, \eqref{eq:tau} (exactly for $n=4,5,6$, floating point for $n=7,8$, symbolically for $n=4,5$); the examples, including the five vertices of the pentagon and, by simulation, the return time of the matching process of Section~\ref{sec:chain}; Theorem~B for every proper interval at $n=4,\dots,7$ (closed classes, \eqref{eq:res} at $X_J\sim10^{-30}$, reduced return times of the restricted and class chains for $n\le6$ with $|J|\ge2$, $m'\ge2$, the single absorbing word for $m'=1$, and the contraction Lemma~\ref{lem:contr} with the polygon $P^{\rm out}$); Theorems~C and D (stochastic region, irredundant facets, $\Cat_{n-2}$ vertices, face-for-face map on all faces for $n=4,\dots,7$ including random points of the affine hulls of the faces, the dimension of $\Phi(\Ar)$, the $0/1$ bound for $k\le4$ and $d\le59$); Proposition~\ref{prop:colour} against the signed tree sum and the double-current recursion (all orderings for $n=4,5,6$, six for $n=7$); the halved-erasure variant of Section~\ref{sec:notclaimed}.
+The textbook side of each comparison is computed in the script from the invariants $s_{ij}$ (triangulations of the $n$-gon, linear algebra on the transition matrix), not from the paper's recursions.
+Bibliographic details of the references were completed without access to the sources and have not been re-checked; the arXiv numbers, authors and journals are the identifying data.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{ABHY} N.~Arkani-Hamed, Y.~Bai, S.~He, G.~Yan, \emph{Scattering forms and the positive geometry of kinematics, color and the worldsheet}, JHEP \textbf{05} (2018) 096, arXiv:1711.09102.
+\bibitem{AHL} N.~Arkani-Hamed, S.~He, T.~Lam, \emph{Stringy canonical forms}, arXiv:1912.08707.
+\bibitem{GLX} Y.~Gao, T.~Lam, L.~Xue, \emph{Dual mixed volume}, arXiv:2410.21688.
+\bibitem{HPP} D.~D.~Hoffman, C.~Prakash, R.~Prentner, \emph{Fusions of consciousness}, Entropy \textbf{25} (2023) 129.
+\bibitem{WP} Trace Institute, \emph{A science of reality: observers, interfaces, and traces} (white paper dated 8 October 2026), Table~1.
+\bibitem{Meyer} C.~D.~Meyer, \emph{Stochastic complementation, uncoupling Markov chains, and the theory of nearly reducible systems}, SIAM Review \textbf{31} (1989) 240--272.
+\bibitem{Kac} M.~Kac, \emph{On the notion of recurrence in discrete stochastic processes}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{53} (1947) 1002--1010.
+\bibitem{LPW} D.~A.~Levin, Y.~Peres, E.~L.~Wilmer, \emph{Markov chains and mixing times}, American Mathematical Society.
+\bibitem{Ziegler} G.~M.~Ziegler, \emph{Lectures on $0/1$-polytopes}, in: Polytopes---Combinatorics and Computation, Birkh\"auser, 2000.
+\bibitem{CHY} F.~Cachazo, S.~He, E.~Y.~Yuan, arXiv:1309.0885 (double partial amplitudes).
+\bibitem{Mafra} C.~R.~Mafra, \emph{Berends--Giele recursion for double-color-ordered amplitudes}, arXiv:1603.09731.
+\end{thebibliography}}
+\end{document}

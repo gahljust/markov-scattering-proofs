@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{1.1ex plus .2ex}{0.4ex}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\parskip}{0.3em}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newenvironment{example}{\par\small\textit{Example.}\ }{\par}
+\newcommand{\status}[1]{\par{\small\textit{Status.} #1}\par}
+
+\newcommand{\E}{\varnothing}
+\newcommand{\Pf}{\mathcal B}
+\newcommand{\ret}{\mathcal R}
+
+\title{Massless electron-electron scattering as three observables\\ of one three-state Markov chain}
+\author{Author: [name to be added]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\small
+\noindent At tree level in QED with massless electrons, six of the sixteen helicity amplitudes of $e^-e^-\to e^-e^-$ are nonzero. We write down a Markov chain on three states, with two rates $-t$ and $-u$ built from the Mandelstam invariants, and show that in modulus the six amplitudes equal three numbers read off from its stationary law: the return odds (stationary mass off the empty state divided by the mass on it), the ratio of the stationary masses of the two other states, and the inverse ratio. The matrix is stochastic on the whole physical region because $tu\ge0$ there, and the three numbers are functions of $\tan^2(\theta/2)$ alone. The unpolarised cross-section can be written as a chain expression and equals the textbook ultra-relativistic M{\o}ller formula. The rates are ratios of squared spinor brackets (a kinematic identity). Given an amplitude of the form (term)$\,\pm\,$(term), the sign is the Fermi sign exactly when the equal-helicity amplitude is proportional to the return odds; this is an algebraic equivalence, not a derivation of the sign. For electron-positron scattering the chain read in its own channel is not stochastic on its physical region; the electron chain is stochastic there too, so that contrast depends on which chain is chosen. The standard Feynman amplitude is the input, and the rule that it equals a chain observable is a rule of the framework we start from and is not derived here.
+\end{abstract}
+
+\noindent\textit{This paper was prepared with AI assistance. The statements and proofs were produced by AI agents under human direction, and each was rebuilt independently by a second agent from the text alone. It has not yet been read by a specialist; that is the purpose of circulating it.}
+
+\section{Setting, notation and a running example}
+
+We study $e^-(p_1)\,e^-(p_2)\to e^-(p_3)\,e^-(p_4)$ with massless electrons, real momenta, all $p_i$ null with positive energy $E_i$ and $p_1+p_2=p_3+p_4$. The metric is $(+,-,-,-)$, $s=(p_1+p_2)^2$, $t=(p_1-p_3)^2$, $u=(p_1-p_4)^2$, so $s+t+u=0$. We take $s>0$ (the incoming momenta are not collinear). The coupling is $e$; amplitudes below are computed at $e=1$ and carry a factor $e^2$.
+
+\emph{Terms.} A \emph{leg} is an incoming or outgoing electron (the framework behind this paper calls a leg a ``walker''; we say leg). The chain of Section~\ref{sec:chain} has three states: the empty state $\E$ and two further states $(1),(2)$, called \emph{words} in the framework; here $(1)$ stands for the matching $1\to3,\ 2\to4$ of incoming to outgoing legs and $(2)$ for $1\to4,\ 2\to3$. A \emph{probability chain} is a chain whose matrix is stochastic (entries in $[0,1]$, rows summing to $1$). Its stationary law is $\mu$ (always written with a state subscript; Greek $\mu,\nu$ as superscripts are Lorentz indices), $T$ is the mean return time to $\E$, and the \emph{return odds} is $\ret=T-1$; since $T=1/\mu_\E$, $\ret=(1-\mu_\E)/\mu_\E$ is the stationary mass off $\E$ divided by the mass on $\E$. By an \emph{observable of the chain} we mean a number computed from the stationary law (or the rates) alone; the three used are $\ret$, $\mu_1/\mu_2$ and $\mu_2/\mu_1$. \emph{Status words:} Proved means a proof is given here; Checked means verified numerically by the check script at the stated points, with no proof; Reproduced means a second agent, working from the statement alone with its own code, found agreement.
+
+\emph{Spinors.} $\sigma^\mu=(1,\vec\sigma)$, $\bar\sigma^\mu=(1,-\vec\sigma)$, $\varepsilon(a,b)=a_1b_2-a_2b_1$ for 2-spinors. In the chiral basis a Dirac spinor is $u=(\psi_L;\psi_R)$, $\bar u=u^\dagger\gamma^0$ and $\gamma^\mu=\left(\begin{smallmatrix}0&\sigma^\mu\\ \bar\sigma^\mu&0\end{smallmatrix}\right)$, so $\bar u_a\gamma^\mu u_b=\psi_{aL}^\dagger\bar\sigma^\mu\psi_{bL}+\psi_{aR}^\dagger\sigma^\mu\psi_{bR}$. A massless spinor of helicity $+$ (R) is $u=(0;\lambda)$ with $\hat n\!\cdot\!\vec\sigma\,\lambda=\lambda$, of helicity $-$ (L) is $u=(\lambda;0)$ with $\hat n\!\cdot\!\vec\sigma\,\lambda=-\lambda$, where $\hat n=\vec p/E$ and $|\lambda|^2=2E$; then $\bar u\gamma^\mu u=2p^\mu$. Spinors carry a leg subscript ($u_1$), the Mandelstam variable $u$ does not. For four legs of one helicity write $\Pf=\overline{\varepsilon(\lambda_3,\lambda_4)}\,\varepsilon(\lambda_1,\lambda_2)$ (a product of two spinor brackets; the name is arbitrary).
+
+\emph{The amplitude (input).} Hypothesis (X1): tree level, Feynman gauge, one vector coupling, and
+\begin{equation}\label{eq:M}
+M=\frac{(\bar u_3\gamma^\mu u_1)(\bar u_4\gamma_\mu u_2)}{t}-\frac{(\bar u_4\gamma^\mu u_1)(\bar u_3\gamma_\mu u_2)}{u}\;=:\;\frac{A_t}{t}-\frac{A_u}{u}.
+\end{equation}
+This is the standard Feynman amplitude (the relative minus sign is the Fermi sign). It is used as the yardstick: the chains below reproduce it, they do not produce it (Section~\ref{sec:input}). Background: \cite{Weinzierl,ElvangHuang}.
+
+\emph{The framework.} The chain below belongs to a family used in the trace framework of Hoffman and co-authors \cite{HPC,FPP}, in which a Markov kernel is studied with its \emph{traces}: for a set $S$ of states with complement $U$ and $Q=\left(\begin{smallmatrix}a&b\\ d&c\end{smallmatrix}\right)$ (blocks indexed by $S,U$), the trace onto $S$ is the stochastic complement $a+b(1-c)^{-1}d$. Nothing else from the framework is used.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+$s,t,u$ & Mandelstam invariants & $h_i\in\{L,R\}$ & helicity ($-$, $+$) of leg $i$\\
+$\theta$ & angle of $\vec p_1,\vec p_3$ in the centre-of-mass frame & $\lambda_i$ & 2-spinor of leg $i$, $|\lambda_i|^2=2E_i$\\
+$y_1,y_2$ & rates of the chain, $C=y_1+y_2$ & $\varepsilon(a,b)$ & $a_1b_2-a_2b_1$\\
+$Q$ & transition matrix on $\{\E,(1),(2)\}$ & $\Pf$ & $\overline{\varepsilon(\lambda_3,\lambda_4)}\varepsilon(\lambda_1,\lambda_2)$\\
+$\mu$ & stationary law, $x_i=\mu_i/\mu_\E$ & $A_t,A_u$ & numerators in \eqref{eq:M}\\
+$T$, $\ret=T-1$ & mean return time to $\E$, return odds & $r,\ \alpha$ & $t/u=\tan^2(\theta/2)$, $e^2/4\pi$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}\textit{(running example)}
+Centre-of-mass frame, $E_i=1$, $\cos\theta=3/5$: $p_1=(1,0,0,1)$, $p_2=(1,0,0,-1)$, $p_3=(1,\tfrac45,0,\tfrac35)$, $p_4=(1,-\tfrac45,0,-\tfrac35)$. Then $s=4$, $t=-\tfrac45$, $u=-\tfrac{16}5$ and $r=t/u=\tfrac14=\tan^2(\theta/2)$.
+\end{example}
+
+\section{The chain}\label{sec:chain}
+
+\begin{definition}\label{def:Q}
+For reals $y_1,y_2$ with $C=y_1+y_2\neq0$, $Q(y_1,y_2)$ is the matrix on the three states $\E,(1),(2)$ with
+\[
+Q(\E,(i))=\tfrac12,\quad Q((i),\E)=\frac{y_i}{2C},\quad Q((i),(i))=1-\frac{y_i}{2C},\quad Q(\E,\E)=0,\quad\text{all other entries }0 .
+\]
+Rows sum to $1$. Put $x_i=C/y_i$ when $y_i\neq0$.
+\end{definition}
+
+\begin{theorem}[the chain]\label{thm:chain}
+(a) $Q$ is a stochastic matrix iff $y_1y_2\ge0$; for $y_1y_2\ge0$ it is irreducible iff $y_1y_2>0$ (if $y_i=0$ the state $(i)$ is absorbing).
+(b) If $y_1y_2>0$, the stationary law is $\mu=(1,x_1,x_2)/T$ with $T=1+C^2/(y_1y_2)$; $T$ is the mean return time to $\E$, and the return odds are $\ret=T-1=C(1/y_1+1/y_2)=r+2+1/r$ with $r=y_1/y_2$. Conditioned off $\E$ the law is $(y_2/C,\,y_1/C)$.
+(c) Along a long run, with probability one, (steps off $\E$)/(steps on $\E$) $\to\ret$ and (steps in $(1)$)/(steps in $(2)$) $\to\mu_1/\mu_2=y_2/y_1$.
+\end{theorem}
+\emph{Proof.} (a) The entries $y_i/(2C)$, $1-y_i/(2C)$ lie in $[0,1]$ iff $y_i/C\in[0,2]$; as $y_1/C+y_2/C=1$, if one ratio lies in $[0,2]$ and the other too, both lie in $[0,1]$ (a ratio in $(1,2]$ forces the other below $0$), i.e.\ iff $y_1y_2\ge0$. Every state reaches $\E$ iff $Q((i),\E)>0$ iff $y_i\ne0$, and $\E$ reaches both $(1)$ and $(2)$. (b) Put $\mu_\E=1$, $\mu_i=C/y_i$. There are no transitions between $(1)$ and $(2)$, and $\mu_\E Q(\E,(i))=\tfrac12=\mu_iQ((i),\E)$, so detailed balance holds and $\mu$ is stationary; the sum is $1+C(1/y_1+1/y_2)=1+C^2/(y_1y_2)=T$. By Kac's formula the mean return time to $\E$ is $1/\mu_\E=T$ (normalised). Also $C^2/(y_1y_2)=(y_1+y_2)^2/(y_1y_2)=r+2+1/r$, and $\mu_1/(\mu_1+\mu_2)=y_2/C$. (c) is the ergodic theorem for the irreducible finite chain (the fractions of time converge to $\mu$). \qed
+
+\begin{lemma}[traces]\label{lem:trace}
+Let $Q$ be a stochastic irreducible matrix with stationary law $\mu$, $S$ a set of states with complement $U$. Then $1-c$ is invertible, the trace $Q_S=a+b(1-c)^{-1}d$ is stochastic, and $\mu_S$ (the restriction of $\mu$) is stationary for $Q_S$.
+\end{lemma}
+\emph{Proof.} $c$ is substochastic with no closed class (irreducibility), so its spectral radius is $<1$ and $1-c$ is invertible. From $Q\mathbf 1=\mathbf 1$: $d\mathbf 1_S=(1-c)\mathbf 1_U$, so $Q_S\mathbf 1_S=a\mathbf 1_S+b\mathbf 1_U=\mathbf 1_S$. From $\mu Q=\mu$: $\mu_Sb+\mu_Uc=\mu_U$, so $\mu_U=\mu_Sb(1-c)^{-1}$, and $\mu_Sa+\mu_Ud=\mu_S$ gives $\mu_SQ_S=\mu_S$. \qed
+
+\begin{example}
+$y=(\tfrac45,\tfrac{16}5)$, $C=4$: $Q((1),\E)=\tfrac1{10}$, $Q((1),(1))=\tfrac9{10}$, $Q((2),\E)=\tfrac25$, $Q((2),(2))=\tfrac35$. Weights $(1,5,\tfrac54)$, so $\mu=(\tfrac4{29},\tfrac{20}{29},\tfrac5{29})$, $T=\tfrac{29}4$, $\ret=\tfrac{25}4=\tfrac14+2+4$.
+\end{example}
+
+
+\section{Massless M{\o}ller scattering is the chain at $(-t,-u)$}
+
+We need four standard lemmas, proved here.
+
+\begin{lemma}[kinematics]\label{lem:kin}
+(a) For null $p,p'$ of positive energy, $p\!\cdot\!p'=EE'(1-\cos\theta_{pp'})\ge0$, with equality iff collinear. Hence $s=2p_1\!\cdot\!p_2>0$, $t=-2p_1\!\cdot\!p_3\le0$, $u=-2p_1\!\cdot\!p_4\le0$. In the centre-of-mass frame ($\vec p_1+\vec p_2=0$) the four energies are equal (for null vectors $E_1=|\vec p_1|=|\vec p_2|=E_2$, and likewise $E_3=E_4$, with $E_3+E_4=E_1+E_2$), $s=4E^2$, $t=-s\sin^2(\theta/2)$, $u=-s\cos^2(\theta/2)$, strictly negative for $0<\theta<\pi$.
+(b) For four real null vectors summing to zero (all legs counted as incoming, so an outgoing momentum $p$ enters as $-p$), no two collinear, two have positive and two negative energy, and exactly one of the three channel invariants is positive.
+\end{lemma}
+\emph{Proof.} (a) is direct. (b) Three vectors of one energy sign sum to a vector $q$ with $q^2=2\sum p_i\!\cdot\!p_j>0$ (no two collinear), which cannot equal minus a null vector; four of one sign cannot sum to zero. With two legs $a,b$ of positive energy and $c,d$ of negative energy, $(p_a+p_b)^2=2p_a\!\cdot\!p_b>0$ while $(p_a+p_c)^2$ and $(p_a+p_d)^2$ are negative, by (a). \qed
+
+\begin{lemma}[Fierz identities]\label{lem:fierz}
+For 2-spinors $a,b,c,d$: (F1) $(a^\dagger\sigma^\mu b)(c^\dagger\sigma_\mu d)=2\,\overline{\varepsilon(a,c)}\,\varepsilon(b,d)$, the same with $\bar\sigma$ for both factors; (F2) $(a^\dagger\sigma^\mu b)(c^\dagger\bar\sigma_\mu d)=2\,(a^\dagger d)(c^\dagger b)$.
+\end{lemma}
+\emph{Proof.} Pauli completeness: $\sum_a\sigma^a_{ij}\sigma^a_{kl}=2\delta_{il}\delta_{jk}-\delta_{ij}\delta_{kl}$. With the metric, $\sum_\mu\sigma^\mu_{ij}\sigma_{\mu,kl}=\delta_{ij}\delta_{kl}-\sum_a\sigma^a_{ij}\sigma^a_{kl}=2(\delta_{ij}\delta_{kl}-\delta_{il}\delta_{kj})=2\epsilon_{ik}\epsilon_{jl}$, $\epsilon_{12}=1$; contract with $\bar a_ib_j\bar c_kd_l$ to get (F1). The $\bar\sigma\bar\sigma$ sum equals the $\sigma\sigma$ sum (two sign changes). For (F2), $\sum_\mu\sigma^\mu_{ij}\bar\sigma_{\mu,kl}=\delta_{ij}\delta_{kl}+\sum_a\sigma^a_{ij}\sigma^a_{kl}=2\delta_{il}\delta_{jk}$; contract. \qed
+
+\begin{lemma}[overlaps]\label{lem:overlap}
+Let $\lambda_i,\lambda_j$ be spinors of legs $i,j$ (positive energies) with $|\lambda|^2=2E$. If both have the same helicity, $|\varepsilon(\lambda_i,\lambda_j)|^2=2p_i\!\cdot\!p_j$. If they have opposite helicities, $|\lambda_i^\dagger\lambda_j|^2=2p_i\!\cdot\!p_j$.
+\end{lemma}
+\emph{Proof.} $|\varepsilon(a,b)|^2+|a^\dagger b|^2=|a|^2|b|^2$ (Lagrange). The unit spinors of helicity $+$ satisfy $|\chi_+(\hat n)^\dagger\chi_+(\hat n')|^2=\tfrac12(1+\hat n\!\cdot\!\hat n')$ (trace of two projectors), and $\chi_-(\hat n)=\chi_+(-\hat n)$ up to a phase. Hence for the same helicity $|\varepsilon|^2=4E_iE_j-2E_iE_j(1+\cos\theta_{ij})=2p_i\!\cdot\!p_j$, and for opposite helicities $|\lambda_i^\dagger\lambda_j|^2=2E_iE_j(1-\cos\theta_{ij})=2p_i\!\cdot\!p_j$. \qed
+
+\begin{theorem}[the six amplitudes as three observables]\label{thm:main}
+Assume (X1), massless real kinematics as above, $0<\theta<\pi$, and let $Q=Q(-t,-u)$, so $C=s$.
+
+(a) $Q$ is a stochastic, irreducible matrix at every such point. The stationary law conditioned off $\E$ is $(\cos^2\tfrac\theta2,\sin^2\tfrac\theta2)$; $T=1+s^2/(tu)$; $\ret=r+2+1/r=4/\sin^2\theta$ with $r=t/u=\tan^2(\theta/2)$. (At $\theta=0,\pi$, outside the hypothesis, $t$ or $u$ vanishes: $Q$ is still stochastic but reducible, and the amplitude below is singular.)
+
+(b) Exactly six of the sixteen helicity amplitudes are nonzero. With $h_i$ the helicities of legs $1,2,3,4$, call word $(1)$ allowed iff $h_3=h_1,h_4=h_2$ and word $(2)$ allowed iff $h_4=h_1,h_3=h_2$. Then $|M|/2e^2$ equals:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+configurations & allowed words & $|M|/2e^2$ & chain observable\\
+\midrule
+LLLL, RRRR & both & $T-1$ & return odds\\
+LRLR, RLRL & $(1)$ only & $\mu_1/\mu_2=u/t=1/r$ & ratio of the weights of $(1)$ and $(2)$\\
+LRRL, RLLR & $(2)$ only & $\mu_2/\mu_1=t/u=r$ & inverse ratio\\
+the other ten & none & $0$ & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three values are positive and are functions of the one number $r=\tan^2(\theta/2)$: $(r+2+1/r,\;1/r,\;r)$.
+
+(c) $\tfrac14\sum|M|^2=2e^4\big[(T-1)^2+(\mu_1/\mu_2)^2+(\mu_2/\mu_1)^2\big]=4e^4(T-2)^2$, which equals $2e^4\big[\tfrac{s^2+u^2}{t^2}+\tfrac{s^2+t^2}{u^2}+\tfrac{2s^2}{tu}\big]$. With the standard centre-of-mass normalisation $d\sigma/d\Omega=\langle|M|^2\rangle/(64\pi^2s)$ and $e^2=4\pi\alpha$,
+\[
+\frac{d\sigma}{d\Omega}=\frac{\alpha^2}{2s}\Big[(T-1)^2+\Big(\frac{\mu_1}{\mu_2}\Big)^2+\Big(\frac{\mu_2}{\mu_1}\Big)^2\Big]=\frac{\alpha^2(T-2)^2}{s}=\frac{\alpha^2}{s}\,\frac{(3+\cos^2\theta)^2}{\sin^4\theta}.
+\]
+\end{theorem}
+\status{(a) Proved. (b), (c) Proved given (X1) (the Fierz identities are proved above). Checked with explicit Dirac matrices and spinors at 90 points in centre-of-mass, rotated and boosted frames, and against the Dirac-trace spin sum. Reproduced independently by a second agent with its own code (Dirac representation, spinors from an explicit angle formula); the reproduction fixed the stochasticity condition to $tu\ge0$ ($tu>0$ is needed only for irreducibility).}
+
+\emph{Proof.} (a) By Lemma~\ref{lem:kin}(a), $y_1y_2=tu\ge0$, with $>0$ iff $0<\theta<\pi$; apply Theorem~\ref{thm:chain}. Then $y_2/C=-u/s=\cos^2\tfrac\theta2$, and $r+2+1/r=(\sin^2\tfrac\theta2\cos^2\tfrac\theta2)^{-1}=4/\sin^2\theta$.
+
+(b) \emph{Chirality.} Since $\gamma^\mu$ is block off-diagonal and $\bar u_a\gamma^\mu u_b=\psi_{aL}^\dagger\bar\sigma^\mu\psi_{bL}+\psi_{aR}^\dagger\sigma^\mu\psi_{bR}$, the current $\bar u_a\gamma^\mu u_b$ vanishes unless $a,b$ have the same helicity. So $A_t\neq0$ only if word $(1)$ is allowed and $A_u\ne0$ only if word $(2)$ is allowed. Counting the sixteen configurations: both words iff $h_3=h_1,h_4=h_2,h_4=h_1,h_3=h_2$, i.e.\ all four helicities equal (2 configurations); word $(1)$ only iff $h_3=h_1,h_4=h_2$ and not both, which forces $h_1\neq h_2$ (2 configurations), likewise word $(2)$ only (2 configurations), 4 in all; none otherwise (10). That the six moduli below are nonzero (so exactly six amplitudes are nonzero) follows from their values, positive for $0<\theta<\pi$.
+
+\emph{Both words.} With four legs of one hand, (F1) gives $A_t=2\Pf$ and $A_u=2\,\overline{\varepsilon(\lambda_4,\lambda_3)}\varepsilon(\lambda_1,\lambda_2)=-2\Pf$ (for helicity $+$ use the $\sigma$ form, for $-$ the $\bar\sigma$ form). Hence $M=2\Pf\,(1/t+1/u)$. By Lemma~\ref{lem:overlap}, $|\Pf|=\sqrt{2p_1\!\cdot\!p_2\,2p_3\!\cdot\!p_4}=s$, and $s=-t-u$ gives $|M|=2s|t+u|/(tu)=2s^2/(tu)=2(T-1)$.
+
+\emph{One word.} Let $h_3=h_1\ne h_2=h_4$ (word $(1)$), $h_1=R$. Then $A_t=(\lambda_3^\dagger\sigma^\mu\lambda_1)(\lambda_4^\dagger\bar\sigma_\mu\lambda_2)=2(\lambda_3^\dagger\lambda_2)(\lambda_4^\dagger\lambda_1)$ by (F2). If $h_1=L$ the factors are $(\lambda_3^\dagger\bar\sigma^\mu\lambda_1)(\lambda_4^\dagger\sigma_\mu\lambda_2)$; the contraction over $\mu$ is symmetric in the two factors, so (F2) applies with the factors in the other order and gives the same expression $2(\lambda_4^\dagger\lambda_1)(\lambda_3^\dagger\lambda_2)$. By Lemma~\ref{lem:overlap}, $|\lambda_3^\dagger\lambda_2|^2=2p_3\!\cdot\!p_2=-u$ and $|\lambda_4^\dagger\lambda_1|^2=2p_4\!\cdot\!p_1=-u$, so $|A_t|=2|u|$, $A_u=0$ and $|M|=2|u|/|t|=2\mu_1/\mu_2$, using $\mu_1/\mu_2=y_2/y_1=u/t$. For $h_4=h_1\ne h_2=h_3$ only $A_u$ survives: (F2) gives $A_u=2(\lambda_4^\dagger\lambda_2)(\lambda_3^\dagger\lambda_1)$ with $|\lambda_4^\dagger\lambda_2|^2=|\lambda_3^\dagger\lambda_1|^2=-t$, so $|A_u|=2|t|$ and $|M|=2|t|/|u|=2\mu_2/\mu_1$.
+
+(c) The sum is $\tfrac14\big[2(2(T-1))^2+2(2u/t)^2+2(2t/u)^2\big]$. Since $s=-(t+u)$, $s^2(1/t+1/u)^2=s^4/(tu)^2=(T-1)^2$ and $\frac{s^2+u^2}{t^2}+\frac{s^2+t^2}{u^2}+\frac{2s^2}{tu}=s^2(\tfrac1t+\tfrac1u)^2+\tfrac{u^2}{t^2}+\tfrac{t^2}{u^2}$. With $\ret=T-1$ and $r+1/r=\ret-2$: $\ret^2+r^2+r^{-2}=\ret^2+(\ret-2)^2-2=2(\ret-1)^2$. Finally $d\sigma/d\Omega=16\pi^2\alpha^2\cdot4(\ret-1)^2/(64\pi^2s)=\alpha^2(\ret-1)^2/s$ and $\ret-1=\tfrac4{\sin^2\theta}-1=\tfrac{3+\cos^2\theta}{\sin^2\theta}$. \qed
+
+The last form is the ultra-relativistic limit of the textbook M{\o}ller cross-section \cite{BLP}. The centre-of-mass formula as we recall it (the section number is not checked) reads $\frac{\alpha^2(2E^2-m^2)^2}{4E^2p^4}\big[\tfrac4{\sin^4\theta}-\tfrac3{\sin^2\theta}+\big(\tfrac{p^2}{2E^2-m^2}\big)^2\big(1+\tfrac4{\sin^2\theta}\big)\big]$; at $m=0$, $p=E$ it equals $\frac{\alpha^2}{E^2}\big[\tfrac4{\sin^4\theta}-\tfrac2{\sin^2\theta}+\tfrac14\big]=\frac{\alpha^2(3+\cos^2\theta)^2}{4E^2\sin^4\theta}$, which is the last form above with $s=4E^2$. Because that formula is quoted from memory, the comparison that carries weight in the script is the independent Dirac-trace spin sum of the four-fermion amplitude, which reproduces the bracket of (c) without any recalled formula. The normalisation $\langle|M|^2\rangle/(64\pi^2s)$ and $e^2=4\pi\alpha$ are standard inputs, not chain statements; the identical-particle factor $\tfrac12$ enters only when $d\sigma/d\Omega$ is integrated over the full sphere to a total cross-section, which is not done here.
+
+\begin{example}
+At the running point the three observables are $\ret=\tfrac{25}4$ (equal helicities), $\mu_1/\mu_2=4$ (LRLR, RLRL) and $\mu_2/\mu_1=\tfrac14$ (LRRL, RLLR). Then $\tfrac14\sum|M|^2=2[(\tfrac{25}4)^2+16+\tfrac1{16}]=\tfrac{441}4=4(T-2)^2$, and $d\sigma/d\Omega=\tfrac{441}{16}\,\alpha^2/s=\tfrac{441}{64}\alpha^2$. The script confirms the sixteen moduli with explicit spinors at this point.
+\end{example}
+
+\emph{Remark (what is and is not shown).} The proved content is that the moduli of the six amplitudes equal the three functions $(\ret,\mu_1/\mu_2,\mu_2/\mu_1)$ of the rates $(-t,-u)$. Which function goes with which helicity class is read off from the amplitudes; the chain does not select it. That the matrix is stochastic is a property of the kinematics ($t,u\le0$), not of the amplitude. The cross-section ``as a chain expression'' is a rewriting of a rational function of $t,u$.
+
+\emph{Remark (phases).} Each amplitude carries the phase of each of its four states: one angle $\alpha_{k,h}$ per (leg $k$, helicity $h$) and the phase of $M$. Requiring all six nonzero amplitudes real gives six linear conditions $\arg M_c+\sum_k\epsilon_k\alpha_{k,h_k}=0$ ($\epsilon_k=+1$ for legs $1,2$, $-1$ for $3,4$) on the eight angles. The coefficient rows satisfy $\mathrm{row}(LLLL)+\mathrm{row}(RRRR)=\mathrm{row}(LRLR)+\mathrm{row}(RLRL)=\mathrm{row}(LRRL)+\mathrm{row}(RLLR)$ (each sum is $\sum_k\epsilon_k(e_{k,L}+e_{k,R})$) and have rank $4$, so the system is solvable iff the three products $M_{LLLL}M_{RRRR}$, $M_{LRLR}M_{RLRL}$, $M_{LRRL}M_{RLLR}$ have one common phase. If the right-handed spinor of each leg is tied to the left-handed one by charge conjugation, $u_R=i\gamma^2u_L^*$, there is one angle per leg and the products are invariant under the leg phases. The rank is Checked numerically in the script (4, and 3 with the tie). That the three products are real and positive is Checked at 90 leg-phase choices; it is not proved here. Only moduli are claimed in this paper.
+
+\section{The rates as pairing weights of the legs' spinors}
+
+\begin{theorem}[rates as spinor products]\label{thm:eps}
+For legs of helicity $+$ write $p_i^\mu=\hat\lambda_i^\dagger\sigma^\mu\hat\lambda_i$ with $|\hat\lambda_i|^2=E_i$ (so $\lambda_i=\sqrt2\,\hat\lambda_i$). Then for any two null vectors $2p\!\cdot\!p'=4|\varepsilon(\hat\lambda,\hat\lambda')|^2$ exactly, with no energies left over. With $p_1+p_2=p_3+p_4$:
+\[
+s=4|\hat\varepsilon_{12}|^2=4|\hat\varepsilon_{34}|^2,\quad -t=4|\hat\varepsilon_{13}|^2=4|\hat\varepsilon_{24}|^2,\quad -u=4|\hat\varepsilon_{14}|^2=4|\hat\varepsilon_{23}|^2,\quad |\hat\varepsilon_{12}|^2=|\hat\varepsilon_{13}|^2+|\hat\varepsilon_{14}|^2,
+\]
+so $y_1/C=|\hat\varepsilon_{13}|^2/|\hat\varepsilon_{12}|^2$ and $y_2/C=|\hat\varepsilon_{14}|^2/|\hat\varepsilon_{12}|^2$, i.e.\ $Q((1),\E)=|\hat\varepsilon_{13}|^2/(2|\hat\varepsilon_{12}|^2)$. If $\hat\lambda_i\mapsto G\hat\lambda_i$ with $G\in SL(2,\mathbb C)$, the momenta undergo the corresponding Lorentz transformation and every $\varepsilon$ is unchanged, so the relations hold in every frame when $|\hat\lambda|^2$ is the energy in that frame; the unit-normalised $\hat\lambda/|\hat\lambda|$ do not have this property. Helicity $-$ legs use $\tilde\lambda=i\sigma^2\lambda^*$, for which $\tilde\lambda^\dagger\sigma^\mu\tilde\lambda=\lambda^\dagger\bar\sigma^\mu\lambda$; with $\hat\lambda$ replaced by $\tilde{\hat\lambda}$ the statements above hold for legs of either helicity.
+\end{theorem}
+\emph{Proof.} For null $p$, $\hat\lambda\hat\lambda^\dagger=\tfrac12(p^0+\vec p\!\cdot\!\vec\sigma)=:\tfrac12X(p)$. For two null vectors $\det(X(p)+X(p'))=(p^0+p'^0)^2-|\vec p+\vec p'|^2=2p\!\cdot\!p'$, and $X(p)+X(p')=2\Lambda\Lambda^\dagger$ with $\Lambda=[\hat\lambda\ \hat\lambda']$, so the determinant is $4|\det\Lambda|^2=4|\varepsilon(\hat\lambda,\hat\lambda')|^2$. The relations for $s,t,u$ follow from $p_1+p_2=p_3+p_4$ (e.g.\ $2p_1\!\cdot\!p_2=(p_3+p_4)^2=2p_3\!\cdot\!p_4$) and $s=-t-u$. Under $G$, $X(p)\mapsto GX(p)G^\dagger$, a Lorentz transformation of $p$, and $\varepsilon(Ga,Gb)=\det G\,\varepsilon(a,b)$. For the last statement, $(i\sigma^2\lambda^*)^\dagger\sigma^\mu(i\sigma^2\lambda^*)=\lambda^T\sigma^2\sigma^\mu\sigma^2\lambda^*$ and $\sigma^2\sigma^\mu\sigma^2=(\bar\sigma^\mu)^T$, which gives $\lambda^\dagger\bar\sigma^\mu\lambda$. \qed
+
+\status{Proved; Checked (60 kinematic points, random $SL(2,\mathbb C)$ elements); reproduced independently. What is proved is the identity; that the numbers $y_i/C$ are \emph{the legs' own} pairing weights is a reading of it, not an additional statement. The overall energy scale drops out of $y_i/C$: it is a parameter of the scattering datum, not supplied by the chain.}
+
+\begin{example}
+At the running point $(s,-t,-u)=4(|\hat\varepsilon_{12}|^2,|\hat\varepsilon_{13}|^2,|\hat\varepsilon_{14}|^2)$ gives the weights $(1,\tfrac15,\tfrac45)$, and $\tfrac15+\tfrac45=1$.
+\end{example}
+
+\section{The exchange sign}\label{sec:sign}
+
+Consider four legs of one helicity. Let $\rho_1=A_t$ be the numerator of word $(1)$ and $\rho_2=A_u$ the numerator of word $(2)$, i.e.\ $\rho_1$ with the outgoing legs $3,4$ relabelled; the relabelling $3\leftrightarrow4$ exchanges $(p_3,\lambda_3)$ with $(p_4,\lambda_4)$. By (F1) (Theorem~\ref{thm:main}(b), case ``both words''), $\rho_1=2\Pf$ and $\rho_2=-\rho_1$; this is the Fierz antisymmetry and is not part of the hypothesis below. Let $\eta=\pm1$ be the relative sign of the two words:
+\begin{hypothesis}[(E)]\label{hyp:E}
+The amplitude of a configuration with all four legs of one helicity has the form $M_\eta=\rho_1/t+\eta\rho_2/u$, with the chain $Q(-t,-u)$ attached to the two words (rates $y_1=-t$, $y_2=-u$, $C=s$); $t,u<0$, $t\ne u$, $\rho_1\ne0$. The Fermi sign is $\eta=-1$, as in \eqref{eq:M}.
+\end{hypothesis}
+
+Write $\tau_+=1+C/y_1$ and $\tau_-=1+C/y_2$ for the mean return times to $\E$ of the traces of $Q$ onto $\{\E,(1)\}$ and $\{\E,(2)\}$ (Lemma~\ref{lem:trace} and Kac's formula: the trace has stationary law $\mu$ restricted and renormalised, its two states communicate since $Q((i),\E)>0$, so the return time to $\E$ is $(\mu_\E+\mu_i)/\mu_\E=1+C/y_i$).
+
+\begin{theorem}[the Fermi sign is the return odds of one probability chain]\label{thm:sign}
+Under Hypothesis~(E), $M_\eta=\rho_1(1/t-\eta/u)$, and $M_\eta(3\leftrightarrow4)=\eta M_\eta$. The following are equivalent: (i) $\eta=-1$; (ii) $M_\eta$ is odd under $3\leftrightarrow4$; (iii) $M_\eta=-\rho_1\ret/C$, the return odds of the probability chain $Q(-t,-u)$ times a factor $-\rho_1/C$ of modulus $2$ that does not depend on $\eta$; (iv) $f_\eta(s,t,u):=M_\eta/\Pf$ is symmetric under $t\leftrightarrow u$. For $\eta=+1$ instead $M_{+1}=-\rho_1(\tau_+-\tau_-)/C$; this vanishes at $t=u$ and differs from $-\rho_1\ret/C$ by $2\rho_1/y_2$ at every point.
+\end{theorem}
+\emph{Proof.} Exchanging $3\leftrightarrow4$ sends $(\rho_1,t)\to(\rho_2,u)$ and $(\rho_2,u)\to(\rho_1,t)$, so $M_\eta(3\leftrightarrow4)=\rho_2/u+\eta\rho_1/t=\eta M_\eta$ (using $\eta^2=1$). As $M_{-1}=\rho_1(1/t+1/u)\ne0$ and $M_{+1}=\rho_1(1/t-1/u)\neq0$ for $t\ne u$, (i)$\Leftrightarrow$(ii). Since $1/t=-1/y_1$, $1/u=-1/y_2$ and $\ret=C(1/y_1+1/y_2)$: $M_\eta=-\rho_1(1/y_1-\eta/y_2)$, which equals $-\rho_1\ret/C$ iff $\eta=-1$ (as $y_2\ne0$): (i)$\Leftrightarrow$(iii); $|\rho_1|/C=2|\Pf|/s=2$. For (iv), $\Pf\mapsto-\Pf$ under $3\leftrightarrow4$ (antisymmetry of $\varepsilon$) and $\rho_1=2\Pf$, so $f_\eta=2(1/t-\eta/u)$ and $f_\eta(s,u,t)-f_\eta(s,t,u)=2(1+\eta)(1/u-1/t)$, zero iff $\eta=-1$. For $\eta=+1$: $M_{+1}=-\rho_1(1/y_1-1/y_2)$ and $\tau_+-\tau_-=C(1/y_1-1/y_2)$. The last statement is $M_{+1}-M_{-1}=-2\rho_1/u=2\rho_1/y_2$. \qed
+
+\emph{What the theorem is.} The equivalence is algebra. It shows that, with the rates fixed to $(-t,-u)$ and a proportionality factor $-\rho_1/C$ that is the same for both signs, only the Fermi sign gives an amplitude equal to the return odds; the other sign gives a difference of two traces' return times. It does not derive the sign from anything, and (iii) is a restatement of the Fierz antisymmetry $\rho_2=-\rho_1$ together with the formula for $\ret$.
+
+\emph{Hypothesis used.} Beyond (E) and the Fierz identity (F1) the equivalence uses nothing; in particular no parity assumption. In the form used by the framework, for four legs of one helicity the amplitude is $\Pf f(s,t,u)$ (here $f=2(1/t-\eta/u)$) and the hypothesis is (H*): $f(s,u,t)=f(s,t,u)$, the two words entering with the same weight; Theorem~\ref{thm:sign}(iv) is its form here. Since $\Pf\to-\Pf$, (H*) is equivalent to $M(3\leftrightarrow4)=-M$, the Fermi antisymmetry; so it restates the statistics rule, and what the framework adds is the reading that the symmetry means the two words enter one probability chain's return odds with the same weight. (H*) is not derived. The framework's notes state the same hypothesis for helicity $n/2$ and report it for $n=0,1,4$; those cases are not treated here.
+
+\status{Proved (algebra); Checked with explicit spinors at 40 points and with exact stochastic complements; reproduced independently. Opposite-helicity amplitudes contain one word only, so there the sign is an overall sign.}
+
+\begin{example}
+At the running point $y=(\tfrac45,\tfrac{16}5)$: $\tau_+=1+5=6$, $\tau_-=1+\tfrac54=\tfrac94$ (exact stochastic complements), $\tau_+-\tau_-=\tfrac{15}4$, against $\ret=\tfrac{25}4$ for the Fermi sign; the difference is $\tfrac{10}4=2C/y_2$. With $\eta=+1$ the spin-summed square is smaller by exactly the fraction $2\ret/(\ret-1)^2=\tfrac{200}{441}$ ($|M_{+1}|^2=4\ret(\ret-4)$ against $4\ret^2$ for each equal-helicity configuration, the other four nonzero configurations being unchanged); this fraction lies in $(0,\tfrac89]$ since $\ret\ge4$.
+\end{example}
+
+\section{Crossing: electron-positron scattering}
+
+For $e^-(p_1)e^+(p_2)\to e^-(p_3)e^+(p_4)$ the amplitude is $M_B=e^2\big[(\bar u_3\gamma^\mu u_1)(\bar v_2\gamma_\mu v_4)/t-(\bar v_2\gamma^\mu u_1)(\bar u_3\gamma_\mu v_4)/s\big]$, with antiparticle spinors $v=i\gamma^2u^*$ (charge conjugation of $u$) and helicity labels the physical helicities of the particles (the label of $v$ is the helicity of the $u$ it is built from; consistently, the $s$-channel term vanishes for equal helicities of $e^-$ and $e^+$, which the script checks). The two words are the channels $s$ and $t$: the channel chain is $Q(s,t)$, $C=s+t=-u$. Invariants are those of the same definitions as in Section~1, now with $p_2$ the positron momentum; Lemma~\ref{lem:kin}(b) is applied to the all-incoming set $p_1,p_2,-p_3,-p_4$, whose channel invariants are $s,t,u$.
+
+\begin{proposition}[Bhabha]\label{prop:bhabha}
+(a) By Theorem~\ref{thm:chain} the channel chain is stochastic iff $st\ge0$. In real kinematics exactly one of $s,t,u$ is positive (Lemma~\ref{lem:kin}), so $st>0$ iff $s,t<0$, $u>0$, a region that is the M{\o}ller region crossed. In the physical region $s>0>t,u$ it is not a probability chain: $Q((2),\E)=t/(2C)<0$.
+(b) Six amplitudes are nonzero: $|M_B|/2e^2=|s/t|$ for the equal-helicity pair (word $t$ only), $u^2/|st|$ for $h_1=h_3\ne h_2=h_4$ (both channels), $|t/s|$ for $h_1=-h_2$, $h_3=-h_4$, $h_3=-h_1$ (word $s$ only); ten vanish. The spin average is $2e^4\big[\tfrac{s^2+u^2}{t^2}+\tfrac{2u^2}{st}+\tfrac{u^2+t^2}{s^2}\big]$, the textbook value.
+(c) Put $r_B=y_1/y_2=s/t$ and $\ret_B=C^2/(y_1y_2)=u^2/(st)=r_B+2+1/r_B$ (both negative in the physical region). The three moduli of (b) are $|r_B|,\ |\ret_B|,\ 1/|r_B|$ on the classes (equal helicity, both channels, third class), where the M{\o}ller table of Theorem~\ref{thm:main}(b) has $(\ret,\ 1/r,\ r)$, $r=t/u$, on (equal helicity, word $(1)$ only, word $(2)$ only): as a list of three numbers read off the chain in its own channel, the Bhabha list is the M{\o}ller list moved one place cyclically. On fixed kinematic values, $s\leftrightarrow u$ sends the three numbers $(s^2/tu,\,u/t,\,t/u)$ to $(u^2/st,\,s/t,\,t/s)$, which are the Bhabha moduli (both channels, equal helicity, third class) up to the absolute values: the M{\o}ller equal-helicity value goes to the Bhabha both-channel value and the M{\o}ller $u/t$ to the Bhabha equal-helicity value, a transposition, with the third value kept.
+(d) The chain $Q(-t,-u)$ is stochastic on the whole Bhabha region, and the six moduli are the monomials $2x_1,\ 2x_1/x_2^2,\ 2/x_1$ in its weights $x_i=\mu_i/\mu_\E$ (for $\mu_\E=1$); which chain is ``the'' Bhabha chain is a choice.
+\end{proposition}
+\emph{Proof of (a), (c), the algebra of (d).} (a) is Theorem~\ref{thm:chain}(a) with $(y_1,y_2)=(s,t)$, $C=s+t=-u>0$ in the physical region. (c): $r_B+2+1/r_B=(s+t)^2/(st)=u^2/(st)$; the moduli are those of (b); the $s\leftrightarrow u$ statement is the substitution in $(s^2/tu,u/t,t/u)$ (the script does it symbolically). (d): with $\mu_\E=1$, $x_1=s/|t|$, $x_2=s/|u|$ (here $t,u<0$), so $2x_1=2|s/t|$, $2x_1/x_2^2=2(s/|t|)(u^2/s^2)=2u^2/|st|$ and $2/x_1=2|t|/s$.
+\status{(a), (c) Proved (algebra, given (b) for the moduli). (b) and the moduli in (d) are Checked, not proved here: sixteen amplitudes with explicit spinors at 60 points, the classes by helicity pattern, the spin average, the monomials; reproduced independently for Bhabha scattering. The helicity map under crossing is not worked out; (c) compares numbers only. The contrast with the electron chain depends on the choice in (d).}
+
+\begin{example}
+Same invariants $(s,t,u)=(4,-\tfrac45,-\tfrac{16}5)$ read for $e^-e^+$: $y=(4,-\tfrac45)$, $C=\tfrac{16}5=-u$, $r_B=-5$, $\ret_B=-\tfrac{16}5$, moduli $(5,\tfrac{16}5,\tfrac15)$. The entry $Q((2),\E)=-\tfrac18$ is negative.
+\end{example}
+
+\section{What is input}\label{sec:input}
+
+Stated as the framework's notes state it:
+\begin{itemize}\itemsep0pt
+\item The standard amplitude \eqref{eq:M} is the yardstick throughout. The chains reproduce it; they do not produce it. What stands in the place of the Feynman rules is a rule of the framework itself: \emph{the exchange observable is the return odds of the matching chain whose rates are the shell defects.} In the notes the shell defects are distances of the vertex energy to the two ends of the spectrum of the exchanged line; this paper does not use that construction, and the rates are set to $(-t,-u)$ by hand. The rule is not derived from anything prior. It is the first clause of the conjecture in Section~\ref{sec:conj}.
+\item Hypotheses: (X1); (H*), that the chain function is symmetric in its two words (Section~\ref{sec:sign}); the standard cross-section normalisation, with the overall phase cancelling in $|M|^2$. Parameters: the coupling $e$ (a weight of the exchanged class) and the overall energy scale, which drops out of $y_i/C$.
+\end{itemize}
+The notes list as attached by hand: the coupling $e^2$; the identification of the spinors with the legs' $\lambda$ and of the vector current with chain data; the assignment $(y_1,y_2)=(-t,-u)$, i.e.\ the identification of the two chain words with the two exchange channels and of the rates with the invariants (the chain's own data do not produce them); the relative Fermi sign $-1$ itself (it combines with the Fierz antisymmetry into a sum of the two words for equal helicities, Theorem~\ref{thm:sign}, but the $-1$ is input); the factor $2$ (equal to the Fierz constant, which is proved above) and the choice of Feynman gauge. The notes' table regroups these for the pieces that occur here:
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm}p{4.9cm}p{3.1cm}p{3.3cm}@{}}
+\toprule
+piece & now a chain or algebra statement & hypothesis, parameter & rule of the framework\\
+\midrule
+spinors, rates & rates are $\varepsilon$ weights, $2p\!\cdot\!p'=4|\varepsilon|^2$ (Thm.~\ref{thm:eps}) & overall energy scale (parameter) & rates are the shell defects\\
+$u$ channel, sign & $u$ channel is the second word, numerator relabelled; Fermi sign $\Leftrightarrow$ return odds (Thm.~\ref{thm:sign}) & (H*) & all words enter the return odds with the same weight\\
+coupling & weight of the exchanged class & parameter & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two further points. An observer that cannot tell the outgoing legs apart by helicity has the whole chain as its window; this identification of observer and window is a choice. The remark on phases in Section~3 states what is proved about reality of the amplitudes and what is only Checked.
+
+\section{What is not claimed}
+
+Tree level only: no loops, no emission ($e^-e^-\to e^-e^-\gamma$), no Compton scattering. Massless electrons only (massive electrons are not claimed here). The Feynman amplitude and the cross-section normalisation are inputs; (H*) is not derived. Theorem~\ref{thm:sign} is an equivalence, not a derivation of the Fermi sign. Amplitudes are compared in modulus; the reality and positivity of the three phase-invariant products is Checked, not proved. In Proposition~\ref{prop:bhabha} the moduli (b) and the monomials (d) are Checked, not proved, and the helicity map under crossing is not worked out. At $\theta=0,\pi$ the chain is reducible and the amplitude is singular. The mirror region $t,u>0>s$, where the chain is again stochastic, is not realised by real momenta. No claim is made that a Markov chain is the physical mechanism of scattering. The title's ``observables'' means only the three stationary-law numbers defined in Section~1.
+
+\section{Relation to the motivating conjecture}\label{sec:conj}
+
+The white paper \cite{WP} (Table~1, p.~8, Conjecture~7) asserts that scattering amplitudes arise from properties of relevant Markov chains, with the ABHY associahedra \cite{ABHY} appearing as subpolytopes of the Markov polytope. The white paper gives no definition beyond Table~1; the nearest statements of the authors are in \cite{FPP}, pp.~17--21 (maps from Markov chains to decorated permutations and amplituhedra), and, in their usage, a ``sub-polytope'' of the Markov polytope is the convex hull of a subset of its vertices (\cite{FPP}, pp.~30--31).
+
+The present paper concerns the first clause, for one process: the six nonzero tree-level amplitudes of massless electron-electron scattering have moduli given by the return odds and stationary weights of one explicit chain, given the rule of Section~\ref{sec:input}. The associahedron clause is not used. For it the notes report, and this paper does not prove: in the authors' usage of ``sub-polytope'' no associahedron of dimension two or more can occur, what holds is a face-for-face statement; this was Proved in the notes and reproduced for 4 to 7 particles.
+
+\appendix
+\section{How to check this paper}
+
+The file \texttt{check\_unit\_b.py} needs only Python 3 with \texttt{numpy} and \texttt{sympy} and imports nothing from elsewhere. Run
+\begin{center}\texttt{python3 check\_unit\_b.py}\end{center}
+in the folder that contains it (about \texttt{2} seconds on one machine; it is seeded and deterministic). The last line printed is
+\begin{center}\texttt{checks: 9241\ \ failures: 0}\end{center}
+The chain and the running example are computed in exact rational arithmetic (including the axes $y_i=0$ and exact stochastic complements). The textbook side is computed independently: explicit $4\times4$ Dirac matrices, spinors from diagonalising $\hat n\!\cdot\!\vec\sigma$ with random phases (their helicity is checked as the eigenvalue of the spin operator $\Sigma\!\cdot\!\hat n$), the sixteen amplitudes, the spin sum by Dirac traces, the closed M{\o}ller and Bhabha formulas, boosted frames and $SL(2,\mathbb C)$ transformations. The classification of the sixteen amplitudes into words is also an input to the script; it is validated by the requirement that exactly the predicted amplitudes are nonzero.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{WP} Trace Institute, \emph{A Science of Reality}, white paper, 8 October 2026, Table~1, p.~8.
+\bibitem{FPP} D.~D.~Hoffman, C.~Prakash, R.~Prentner, Fusions of consciousness, \emph{Entropy} \textbf{25}, 129 (2023).
+\bibitem{HPC} D.~D.~Hoffman, C.~Prakash, A.~Chattopadhyay, Traces of consciousness, preprint v1, 17 October 2024.
+\bibitem{Weinzierl} S.~Weinzierl, Tales of 1001 gluons, arXiv:1610.05318.
+\bibitem{ElvangHuang} H.~Elvang, Y.-t.~Huang, Scattering amplitudes, arXiv:1308.1697.
+\bibitem{ABHY} N.~Arkani-Hamed, Y.~Bai, S.~He, G.~Yan, Scattering forms and the positive geometry of kinematics, color and the worldsheet, arXiv:1711.09102.
+\bibitem{BLP} V.~B.~Berestetskii, E.~M.~Lifshitz, L.~P.~Pitaevskii, \emph{Quantum Electrodynamics} (Landau--Lifshitz course, vol.~4), section on M{\o}ller scattering (cited from memory; section number not checked).
+\end{thebibliography}
+\end{document}

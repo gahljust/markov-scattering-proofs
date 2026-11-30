@@ -27,4 +27,4 @@ The standalone Python tool computes exact expectations for count-dependent obser
 python3 -B tools/count-state-compression/verify.py
 ~~~
 
-Project sources are released under the [Apache License 2.0](LICENSE). Lean and Mathlib are upstream dependencies.
+Project Lean sources are released under the [Apache License 2.0](LICENSE). The [selected workbench documents](geometry-sources/) retain their GPLv3 license and source acknowledgments. Lean and Mathlib are upstream dependencies.
